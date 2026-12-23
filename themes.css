@@ -33,7 +33,7 @@
 #s-lines .g-bars li{background:repeating-linear-gradient(90deg,#0a0a0a 0 calc(var(--v)*.27px),#0000 calc(var(--v)*.27px) 9px);color:#0a0a0a}#s-lines .g-bars span,#s-lines .g-bars b{background:#fff;padding:8px 14px}#s-lines .sec::before{content:"";position:absolute;inset:0 0 auto;height:56px;background:repeating-linear-gradient(90deg,currentColor 0 2px,#0000 2px 9px)}#s-lines .tone-b::before{background:repeating-linear-gradient(90deg,currentColor 0 6px,#0000 6px 9px)}
 #s-lines .s-time li{background:repeating-linear-gradient(90deg,#0a0a0a 0 1px,#0000 1px 7px);color:#0a0a0a}#s-lines .s-time li>*{background:#fff;display:table;padding:2px 6px}#s-lines .p-grid div{background:none;box-shadow:0 0 0 2px}#s-lines .bar .t{color:#0a0a0a}
 #s-lines .end h2,#s-lines .end p{background:#fff;padding:6px 0;margin:0}#s-lines .end p{padding-bottom:16px}
-#s-lines .s-time small{opacity:1}
+#s-lines .s-time small{opacity:1}#s-lines .s-time li{padding:12px 3px}#s-lines .s-time li>*{padding:2px 4px}
 @media(max-width:600px){#s-lines .g-bars li{padding:0 10px}#s-lines .g-bars span,#s-lines .g-bars b{padding:8px 10px;white-space:nowrap}}
 /* 8 녹는 글자 */
 #s-chrome{--bg:#0b0c0e;--fg:#e9ecee;--b2:#c9ced2;--f2:#0b0c0e;--ac:#e9ecee;--ao:#0b0c0e;--b3:#ff5b24;--f3:#0b0c0e;--r:44px;--hf:400 clamp(40px,6vw,100px)/1.1 "Bagel Fat One",sans-serif;--hs:-.03em;--nf:400 1em/1 "Bagel Fat One",sans-serif;--k:#ff5b24;--ko:#0b0c0e;--ln:1px solid #8888}

@@ -14,5 +14,5 @@ export default { id: 'domino', tone: '화이트', name: '도미노', idea: '마�
     const sp = 2 * Math.PI * Rx / N, lean = Math.acos(clamp(d / sp * .98)) , ez = x => x * x;
     // 앞으로 넘어지는 물결(k)과 뒤따라 일어서는 물결이 같은 고리를 돈다
     return { draw(t) { const q = T.tall(), k = t * 7.5; for (let i = 0; i < N; i++) { const x = ((k - i) % N + N) % N; const down = ez(clamp(x / 3.2)), up = 1 - (1 - clamp((x - 34) / 5)) ** 2, L = clamp(lean, .9, 1.12); D[i].rotation.x = L * down * (1 - up) + (x > 39 && x < 45 ? Math.sin((x - 39) * 1.6) * .05 * (1 - (x - 39) / 6) : 0); }
-      const a = .5 + ptr.sx * .12 + Math.sin(t * .1) * .12; T.cam.position.set(Math.sin(a) * 15, q ? 12 : 6.1 - ptr.sy * .8, Math.cos(a) * 15); if (q) T.cam.position.multiplyScalar(1.75); T.S.fog.near = q ? 32 : 15; T.S.fog.far = q ? 60 : 27; T.cam.lookAt(q ? 0 : -1.1, q ? .9 : 1.35, 0); T.draw(); }, free: T.free };
+      const a = .5 + ptr.sx * .12 + Math.sin(t * .1) * .12; T.cam.position.set(Math.sin(a) * 15, q ? 12 : 6.1 - ptr.sy * .8, Math.cos(a) * 15); if (q) T.cam.position.multiplyScalar(1.75); T.S.fog.near = q ? 32 : 15; T.S.fog.far = q ? 60 : 27; T.cam.lookAt(q ? 0 : -1.1, q ? 2.8 : 1.35, 0); T.draw(); }, free: T.free };
   } };
