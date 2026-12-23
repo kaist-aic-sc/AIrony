@@ -16,7 +16,7 @@ col*=1.05-.3*length(uv-.5);C=vec4(col,1);}`);
     const F = '400 $px "Gasoek One"', E = '900 $px Archivo';
     const art = [
       ['#101010', '#f3f0e9', (x, w, h) => { fillText(x, 'AI가 만든', F, w * .04, h * .07, w * .92, h * .34); fillText(x, '문제', F, w * .04, h * .46, w * .92, h * .47); }],
-      ['#f0ede6', '#101010', (x, w, h) => { fillText(x, 'AIrony', E, w * .035, h * .12, w * .93, h * .6); fillText(x, '2027. 2. 2. – 2. 4. KAIST', '700 $px "Gothic A1"', w * .04, h * .84, w * .5, h * .06, false); }],
+      ['#f0ede6', '#101010', (x, w, h) => { fillText(x, 'AIrony', E, w * .035, h * .12, w * .93, h * .6); fillText(x, '2027. 2. 2. – 2. 4.', '700 $px "Gothic A1"', w * .04, h * .84, w * (h > w ? .5 : .35), h * .06, false); }],
       ['#d62b14', '#fff3ea', (x, w, h) => { fillText(x, 'AI로 푸는', F, w * .04, h * .07, w * .92, h * .34); fillText(x, '답', F, w * .04, h * .46, w * .92, h * .47); }],
       ['#101010', '#f0ede6', (x, w, h) => { for (let i = 0; i < 5; i++) fillText(x, 'AI SOLUTIONS FOR AI-MADE PROBLEMS', E, w * .03, h * (.05 + i * .186), w * .94, h * .15); }]];
     return { draw(t) { fit(c, 1.75, 2e6); const w = c.width, h = c.height, k = w + 'x' + h; if (k !== key) { key = k; X.forEach(x => gl.deleteTexture(x)); X = art.map(([b, f, d]) => texCanvas(gl, paper(w, h, (x, w, h) => { const n = 60 * h / c.clientHeight; x.translate(0, n); d(x, w, h - n); }, b, f))); }
