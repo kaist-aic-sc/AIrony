@@ -1,7 +1,7 @@
 import { gl2, prog, quad, fit, fbo, texCanvas, paper, VS, HEAD, NOISE, ptr, seg } from '../lib.js';
 // 첫눈 위에 눌린 글자. 눈이 내려 덮이고, 다시 찍힌다. 커서가 지나가면 자국이 남는다.
-export default { id: 'snow', still: 0, tone: '화이트', name: '첫눈', idea: '새해 첫눈 위의 발자국을 다시 눈이 덮음', light: 1,
-  html: `<h1 class="hid">AIrony</h1><p class="big">새해 첫 자국</p><p>AI가 남긴 자국을 AI로 덮는 겨울 해커톤.<br>눈 위를 그어 보세요.</p>`, css: `background:#dfe6f2;color:#16233f`, cls: 'lb',
+export default { id: 'snow', still: 0, tone: '화이트', name: '첫눈', idea: '눈에 찍힌 글자가 다시 눈으로 덮이는 화면', light: 1,
+  html: `<h1 class="hid">AIrony</h1><p class="big">AI가 만든 문제를<br>AI로 해결하는 해커톤</p><p>눈 위에 그림을 그려 보세요.</p>`, css: `background:#dfe6f2;color:#16233f`, cls: 'lb',
   sub: `.big{font:800 clamp(34px,4.4vw,70px)/1.1 Hahmlet;letter-spacing:-.045em;margin-bottom:10px}p{font-weight:500;font-size:clamp(16px,1.3vw,19px)}`,
   make(c) {
     const gl = gl2(c), Q = quad(gl);

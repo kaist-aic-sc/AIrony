@@ -1,6 +1,6 @@
 import { gl2, prog, quad, fit, texCanvas, paper, fillText, VS, HEAD, NOISE, ptr } from '../lib.js';
-export default { id: 'scan', tone: '다크', name: '스캔 오류', idea: '훑고 지나갈 때마다 다르게 틀리는 복사본',
-  html: `<h1 class="hid">AIrony</h1><p class="big">복사할수록 달라진다</p>`, css: `background:#0a0b0a;color:#f0f2ec`, cls: 'lb', bar: 1,
+export default { id: 'scan', tone: '다크', name: '스캔 오류', idea: '스캔할 때마다 글자가 다르게 깨지는 화면',
+  html: `<h1 class="hid">AIrony</h1><p class="big">AI가 만든 문제를<br>AI로 해결하는 해커톤</p>`, css: `background:#0a0b0a;color:#f0f2ec`, cls: 'lb', bar: 1,
   sub: `.big{font:900 clamp(22px,2.2vw,34px)/1.2 "Gothic A1";letter-spacing:-.05em}`,
   make(c) {
     const gl = gl2(c), Q = quad(gl); let X, key;
@@ -13,6 +13,6 @@ void main(){float new=step(y0,uv.y),k=ps-1.+new;float d=uv.y-y0;float v=pic(uv,k
 float ln=.94+.06*n(vec2(3.,uv.y*900.)),g=h(floor(gl_FragCoord.xy*.7)+k);vec3 pa=vec3(.035,.04,.037)+.02*fb(uv*vec2(ar,1.)*6.);vec3 col=mix(pa,vec3(.93,.95,.90),vec3(r,v,b))*ln;col+=(g-.5)*.05;col*=mix(.55,1.,new)+.0;
 col*=1.+.9*exp(-max(d,0.)*9.)*new;float l=exp(-abs(d)*260.),gl0=exp(-abs(d)*22.);col+=vec3(.80,1.,.86)*(l*1.5+gl0*.34*(.5+v))+vec3(.3,1.,.6)*exp(-abs(d+.004)*600.)*.6;
 C=vec4(pow(clamp(col,0.,1.),vec3(.92)),1);}`);
-    return { draw(t) { fit(c, 2, 2.6e6); const w = c.width, h = c.height, k = w + 'x' + h; if (k !== key) { key = k; if (X) gl.deleteTexture(X); X = texCanvas(gl, paper(w, h, x => { const q = h > w, n = q ? 5 : 2, H = h * .8 / n; for (let i = 0; i < n; i++) fillText(x, 'AIrony', '900 $px Archivo', w * .03, h * .12 + i * H + H * .05, w * .94, H * .88); })); }
+    return { draw(t) { fit(c, 2, 2.6e6); const w = c.width, h = c.height, k = w + 'x' + h; if (k !== key) { key = k; if (X) gl.deleteTexture(X); X = texCanvas(gl, paper(w, h, x => { const q = h > w, n = q ? 5 : 2, H = h * (q ? .7 : .8) / n; for (let i = 0; i < n; i++) fillText(x, 'AIrony', '900 $px Archivo', w * .03, h * .12 + i * H + H * .05, w * .94, H * .88); })); }
       const D = 4.6, u = (t + 2) / D, ps = Math.floor(u), f = u - ps; P.use(); gl.viewport(0, 0, w, h); P.tex({ X }); P.set({ t, ar: w / h, y0: 1.06 - f * 1.12, ps: ps % 50, mx: ptr.sx }); Q(); } };
   } };

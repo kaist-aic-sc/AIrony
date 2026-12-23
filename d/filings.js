@@ -1,6 +1,6 @@
 import { gl2, prog, fit, texCanvas, paper, ptr } from '../lib.js';
-export default { id: 'filings', tone: '다크', name: '철가루', idea: '흩어진 바늘이 같은 자석에 글자로 정렬',
-  html: `<h1 class="hid">AIrony</h1><p class="big">흩뜨린 힘으로<br>다시 정렬한다</p><p><span class="mo">커서가</span><span class="to">손끝이</span> 자석입니다.</p>`, css: `background:#0c0d0f;color:#e8e9ea`, cls: 'lb',
+export default { id: 'filings', tone: '다크', name: '철가루', idea: '철가루가 자석에 끌려 글자로 모이는 화면',
+  html: `<h1 class="hid">AIrony</h1><p class="big">AI가 만든 문제를<br>AI로 해결하는 해커톤</p><p><span class="mo">커서를 움직여 보세요.</span><span class="to">화면을 문질러 보세요.</span></p>`, css: `background:#0c0d0f;color:#e8e9ea`, cls: 'lb',
   sub: `.big{font:900 clamp(28px,3.4vw,54px)/1.2 "Gothic A1";letter-spacing:-.06em;margin-bottom:10px}p:last-child{width:fit-content;background:#0c0d0f;padding:3px 9px;margin-left:-9px}@media(hover:none){.mo{display:none}}@media(hover:hover){.to{display:none}}`,
   make(c) {
     const gl = gl2(c, { antialias: true }); let M, n, key;

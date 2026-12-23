@@ -1,7 +1,7 @@
 import { gl2, prog, quad, fit, VS, HEAD, NOISE, calm } from '../lib.js';
 import { HAND } from './handsdf.js';
-export default { id: 'captcha', tone: '화이트', name: '캡차', idea: '사람인지 AI에게 증명하는 화면', light: 1,
-  html: `<h1>AIrony</h1><p>AI에게 사람임을 증명하는 시대.<br>AI가 만든 문제를 AI로 풀어 봅니다.</p><div class="box"><div class="hd"><b>손가락이 여섯 개인 손</b><span>해당하는 사진을 모두 고르세요</span></div><div class="gw"><div class="grid"></div></div><div class="ft"><span role="status">여섯 개짜리는 몇 장일까요?</span><button class="ok">확인</button></div></div>`,
+export default { id: 'captcha', tone: '화이트', name: '캡차', idea: '손가락이 6개인 손을 고르는 캡차', light: 1,
+  html: `<h1>AIrony</h1><p>AI가 만든 문제를<br>AI로 해결하는 해커톤</p><div class="box"><div class="hd"><b>손가락이 6개인 손</b><span>해당하는 이미지를 모두 선택하세요</span></div><div class="gw"><div class="grid"></div></div><div class="ft"><span role="status">모두 선택한 뒤 확인을 누르세요.</span><button class="ok">확인</button></div></div>`,
   css: `background:#f1f0ee;color:#111`, cls: 'full',
   sub: `h1{position:absolute;left:var(--g);bottom:calc(var(--b) + 96px);font:900 clamp(60px,11.5vw,190px)/.8 Archivo;font-stretch:75%;letter-spacing:-.05em}h1+p{position:absolute;left:var(--g);bottom:var(--b);font-weight:500;font-size:clamp(16px,1.3vw,20px)}
 .box{position:absolute;right:var(--g);top:calc(50% + 26px);transform:translateY(-50%);width:min(44vw,calc(100vh - 340px),620px);background:#fff;box-shadow:0 0 0 1px #111,14px 14px 0 #111;padding:10px;pointer-events:auto}
@@ -19,9 +19,9 @@ vec2 u=vec2(f.x-.5,.5-f.y)*2.;u*=1.22+.12*h(vec2(s,2.));float a=(h(vec2(s,1.))-.
 vec2 q=shade(u/.98,rot((h(vec2(s,3.))-.5)*1.1+.12*sin(t*.6+s),(h(vec2(s,5.))-.5)*.4),e,.05*sin(t*.8+s*3.),.25*h(vec2(s,6.)));
 float b=mix(.16,.78,h(vec2(s,7.)));b*=1.05-.35*length(f-.5)+.12*(f.x-f.y);float sk=mix(.62,1.25,h(vec2(s,8.)));float v=mix(b,pow(q.x,.75)*sk+.03,q.y);v+=(h(floor(gl_FragCoord.xy)+floor(t*12.))-.5)*.09;C=vec4(vec3(v)*vec3(1.,.985,.96),1);}`);
     const deal = () => { six = Array.from({ length: 16 }, () => Math.random() < .36 ? 1 : 0); if (!six.includes(1)) six[5] = 1; seed = six.map(() => Math.random() * 50); for (const b of box.children) b.setAttribute('aria-pressed', 'false'); };
-    box.innerHTML = six.concat(Array(16).fill(0)).map((_, i) => `<button aria-pressed="false" aria-label="손 사진 ${i + 1}"></button>`).join(''); deal(); six = [0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0]; seed = six.map((_, i) => i * 3.7 + 1); box.children[1].setAttribute('aria-pressed', 'true'); box.children[7].setAttribute('aria-pressed', 'true');
+    box.innerHTML = six.concat(Array(16).fill(0)).map((_, i) => `<button aria-pressed="false" aria-label="손 이미지 ${i + 1}"></button>`).join(''); deal(); six = [0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0]; seed = six.map((_, i) => i * 3.7 + 1); box.children[1].setAttribute('aria-pressed', 'true'); box.children[7].setAttribute('aria-pressed', 'true');
     box.onclick = e => { const b = e.target.closest('button'); if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); };
-    el.querySelector('.ok').onclick = () => { const ok = [...box.children].every((b, i) => (b.getAttribute('aria-pressed') === 'true') === !!six[i]); st.textContent = ok ? '사람이 맞네요. 한 판 더 할까요?' : '틀렸어요. 다시 세어 보세요.'; deal(); if (calm) draw(3); };
+    el.querySelector('.ok').onclick = () => { const ok = [...box.children].every((b, i) => (b.getAttribute('aria-pressed') === 'true') === !!six[i]); st.textContent = ok ? '정답입니다. 사람이 맞네요!' : '틀렸습니다. 다시 선택해 보세요.'; deal(); if (calm) draw(3); };
     const draw = t => { fit(c, 1.5, 8e5); P.use(); gl.viewport(0, 0, c.width, c.height); P.set({ t }); gl.uniform1fv(P.u('six'), six); gl.uniform1fv(P.u('sd'), seed); Q(); };
     return { draw };
   } };

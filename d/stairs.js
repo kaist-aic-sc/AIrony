@@ -1,7 +1,7 @@
 import { THREE, stage, ptr } from '../lib.js';
 // 펜로즈 계단: 정사영에서만 이어져 보인다. 공은 영원히 올라간다.
-export default { id: 'stairs', tone: '화이트', name: '끝없는 계단', idea: '계속 오르는데 제자리인 계단', light: 1,
-  html: `<h1>AIrony</h1><p>오르고 또 올랐는데 제자리라면,<br>계단을 다시 설계할 때입니다.</p>`, css: `background:#f2b705;color:#17130a`, cls: 'lb',
+export default { id: 'stairs', tone: '화이트', name: '끝없는 계단', idea: '계속 올라가도 제자리로 돌아오는 계단', light: 1,
+  html: `<h1>AIrony</h1><p>AI가 만든 문제를<br>AI로 해결하는 해커톤</p>`, css: `background:#f2b705;color:#17130a`, cls: 'lb',
   sub: `h1{font:400 clamp(50px,7.4vw,124px)/.85 "Gasoek One","Black Han Sans";letter-spacing:0}p{margin-top:20px;font-weight:700;font-size:clamp(16px,1.35vw,20px)}`,
   make(c) {
     const T = stage(c, { bg: '#f2b705', ortho: true }), cells = []; T.R.toneMapping = THREE.NoToneMapping;

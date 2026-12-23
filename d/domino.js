@@ -1,6 +1,6 @@
 import { THREE, stage, paper, fillText, canvasTex, ptr, clamp } from '../lib.js';
-export default { id: 'domino', tone: '화이트', name: '도미노', idea: '마지막 조각이 첫 조각을 다시 넘어뜨리는 고리', light: 1,
-  html: `<h1>AIrony</h1><p>마지막 하나가<br>처음을 다시 넘어뜨립니다.</p>`, css: `background:#e9e7e3;color:#111`, cls: 'lt',
+export default { id: 'domino', tone: '화이트', name: '도미노', idea: '끝없이 넘어지는 원형 도미노', light: 1,
+  html: `<h1>AIrony</h1><p>AI가 만든 문제를<br>AI로 해결하는 해커톤</p>`, css: `background:#e9e7e3;color:#111`, cls: 'lt',
   sub: `h1{font:900 clamp(56px,8.6vw,146px)/.8 Archivo;font-stretch:88%;letter-spacing:-.055em}p{margin-top:24px;font-weight:500;font-size:clamp(16px,1.4vw,21px)}`,
   make(c) {
     const T = stage(c, { bg: '#e9e7e3', env: .55, fov: 24 }), S = 'AI-MADE PROBLEMS·AI SOLUTIONS·', N = 60, Rx = 5, w = .5, h = .98, d = .13;

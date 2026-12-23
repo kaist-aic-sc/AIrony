@@ -1,7 +1,7 @@
 import { gl2, prog, quad, fit, texFloat, sdf, paper, fillText, VS, HEAD, seg, ptr } from '../lib.js';
 // 앞에서 보면 '문제', 옆으로 돌리면 '해답'. 두 글자를 직각으로 뚫어 겹친 덩어리.
-export default { id: 'solid', still: 5.5, tone: '화이트', name: '두 얼굴', idea: '돌리면 문제가 해답으로 읽히는 조각', light: 1,
-  html: `<h1>AIrony</h1><p>같은 덩어리입니다.<br>보는 방향만 바꿨습니다.</p>`, css: `background:#dcdad5;color:#0b1a4a`, cls: 'split',
+export default { id: 'solid', still: 5.5, tone: '화이트', name: '돌아가는 글자', idea: '앞에서 보면 ‘문제’, 옆에서 보면 ‘해답’인 입체 글자', light: 1,
+  html: `<h1>AIrony</h1><p>AI가 만든 문제를<br>AI로 해결하는 해커톤</p>`, css: `background:#dcdad5;color:#0b1a4a`, cls: 'split',
   sub: `h1{font:800 clamp(38px,4.6vw,76px)/.9 Archivo;font-stretch:100%;letter-spacing:-.045em}p{font-weight:500;font-size:clamp(16px,1.35vw,20px)}`,
   make(c) {
     const gl = gl2(c), Q = quad(gl), n = 256, m = 16, tx = s => texFloat(gl, n, n, sdf(paper(n, n, x => fillText(x, s, '400 $px "Gasoek One"', m, m, n - m * 2, n - m * 2))));

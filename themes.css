@@ -3,7 +3,7 @@
 #s-mobius{--hf:850 clamp(40px,6.6vw,110px)/1.02 "Gothic A1",sans-serif}
 .strip{overflow:hidden;background:#ece6da;color:#12100e;padding:.12em 0;font:850 clamp(60px,10vw,170px)/1 Archivo;letter-spacing:-.05em;font-stretch:112%;white-space:nowrap}.strip div{display:inline-flex;animation:run 38s linear infinite}.strip span{padding-right:.42em}@keyframes run{to{transform:translateX(-50%)}}
 #s-mobius .plan{padding-top:60px}
-#s-mobius .end h2{max-width:4em}
+#s-mobius .end h2{max-width:5.2em}
 /* 2 두 얼굴 */
 #s-solid{--bg:#dcdad5;--fg:#0b1a4a;--b2:#1a3fd0;--f2:#f4f2ec;--ac:#1a3fd0;--ao:#fff;--b3:#0b1a4a;--f3:#dcdad5;--ink2:#f4f2ec;--k:#0b1a4a;--ko:#f4f2ec;--ln:2px solid currentColor;--hf:400 clamp(38px,5.8vw,96px)/1.12 "Gasoek One",sans-serif;--hs:.015em}
 #s-solid .t-flip .f,#s-solid .t-flip .k{box-shadow:none}#s-solid .g-stack li:nth-child(even){background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}#s-solid .s-time li:nth-child(even){background:#1a3fd0;color:#fff}

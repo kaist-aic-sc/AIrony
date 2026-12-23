@@ -1,6 +1,6 @@
 import { gl2, prog, quad, fit, texFloat, sdf, paper, fillText, VS, HEAD, NOISE, ptr } from '../lib.js';
-export default { id: 'lines', tone: '흑백 반반', name: '줄무늬', idea: '선 굵기만 바뀌며 문제가 해답으로 넘어감', light: 1,
-  html: `<h1>AIrony</h1><p>선은 그대로 두고 굵기만 바꿉니다.</p>`, css: `background:#fff;color:#0a0a0a`, cls: 'bar',
+export default { id: 'lines', tone: '흑백 반반', name: '줄무늬', idea: '선 굵기가 바뀌면서 ‘문제’가 ‘해답’으로 변하는 화면', light: 1,
+  html: `<h1>AIrony</h1><p><span style="display:inline-block">AI가 만든 문제를</span> <span style="display:inline-block">AI로 해결하는 해커톤</span></p>`, css: `background:#fff;color:#0a0a0a`, cls: 'bar',
   sub: `h1{font:850 clamp(30px,3.4vw,54px)/.9 Archivo;font-stretch:110%;letter-spacing:-.05em}p{font-weight:700;font-size:clamp(16px,1.3vw,19px)}`,
   make(c) {
     const gl = gl2(c), Q = quad(gl); let A, B, key;

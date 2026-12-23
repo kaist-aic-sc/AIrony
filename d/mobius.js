@@ -1,7 +1,7 @@
 import { THREE, stage, paper, fillText, canvasTex, ptr } from '../lib.js';
 // 한 면뿐인 띠. s 를 0..4π 로 돌려 앞뒤를 한 번씩 덮으면 글자가 뒤집히지 않고 이어진다.
-export default { id: 'mobius', tone: '다크', name: '뫼비우스', idea: '문제와 답이 같은 면 위에 있는 띠',
-  html: `<h1>AIrony</h1><p>따라가 보면 한 면입니다.<br>AI가 만든 문제와 AI로 푸는 답.</p>`,
+export default { id: 'mobius', tone: '다크', name: '뫼비우스', idea: '글자가 끝없이 이어지는 뫼비우스 띠',
+  html: `<h1>AIrony</h1><p>AI가 만든 문제를<br>AI로 해결하는 해커톤</p>`,
   css: `background:#0e0d0c;color:#ece6da`, cls: 'lb',
   sub: `h1{font:850 clamp(60px,9vw,150px)/.8 Archivo;font-stretch:112%;letter-spacing:-.055em}p{margin-top:clamp(24px,3vw,44px);font-size:clamp(17px,1.4vw,21px);font-weight:500}`,
   make(c) {

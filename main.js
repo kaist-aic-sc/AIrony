@@ -26,5 +26,5 @@ addEventListener('keydown', e => { if (cur === null || e.altKey || e.ctrlKey || 
 addEventListener('hashchange', route); if (calm) addEventListener('resize', () => cur !== null && still());
 // 점검용: 정한 시각의 화면으로 건너뛰기
 window.__shot = (t, dt = 1 / 30) => { cancelAnimationFrame(raf); if (api.warm) while (clock < t) step(dt); else { clock = t - dt; step(dt); } };
-const F = ['850 40px Archivo', '900 40px Archivo', '800 40px Hahmlet'].map(f => document.fonts.load(f, 'AIrony')).concat(['400 40px "Gasoek One"', '400 40px "Bagel Fat One"', '900 40px "Gothic A1"', '700 40px "Gothic A1"'].map(f => document.fonts.load(f, 'AIrony 문제해답가만든로푸는 0123456789.–')));
+const F = ['850 40px Archivo', '900 40px Archivo', '800 40px Hahmlet'].map(f => document.fonts.load(f, 'AIrony')).concat(['400 40px "Gasoek One"', '400 40px "Bagel Fat One"', '900 40px "Gothic A1"', '700 40px "Gothic A1"'].map(f => document.fonts.load(f, 'AIrony 문제해답가만든로찾은 0123456789.–')));
 await Promise.race([Promise.all(F), new Promise(r => setTimeout(r, 4000))]); route(); document.body.dataset.ready = 1;

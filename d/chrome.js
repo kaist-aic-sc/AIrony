@@ -1,6 +1,6 @@
 import { gl2, prog, quad, fit, texFloat, sdf, paper, VS, HEAD, NOISE, ptr } from '../lib.js';
-export default { id: 'chrome', tone: '다크', name: '녹는 글자', idea: '단단한 답이 녹았다가 다시 굳는 금속',
-  html: `<h1 class="hid">AIrony</h1><p class="big">굳은 답은 녹이고<br>다시 붓는다</p>`, css: `background:#08090a;color:#e9ecee`, cls: 'rb',
+export default { id: 'chrome', tone: '다크', name: '녹는 글자', idea: '녹았다가 다시 굳는 금속 글자',
+  html: `<h1 class="hid">AIrony</h1><p class="big">AI가 만든 문제를<br>AI로 해결하는 해커톤</p>`, css: `background:#08090a;color:#e9ecee`, cls: 'rb',
   sub: `.big{font:700 clamp(26px,2.9vw,46px)/1.25 "Gothic A1";letter-spacing:-.045em}`,
   make(c) {
     const gl = gl2(c), Q = quad(gl); let X, key;

@@ -1,8 +1,8 @@
 import { gl2, prog, quad, fit, fbo, texCanvas, paper, VS, HEAD, NOISE, ptr } from '../lib.js';
 // 양쪽에서 번져 온 불이 글자 위에서 만난다. 이전 프레임을 위로 흘려보내는 방식.
 const F = `float front(vec2 u,float ar,float k){float e=(fb(vec2(u.x*ar*3.,u.y*4.)+3.)-.5)*.34;return k-min(u.x,1.-u.x)*1.02+e;}`;
-export default { id: 'fire', tone: '다크', name: '맞불', idea: '양쪽에서 번진 불이 글자 위에서 만남',
-  html: `<h1 class="hid">AIrony</h1><p class="big">AI가 낸 불에<br>AI로 맞불을 놓다</p>`, cls: 'lb', css: `background:#060403;color:#ece6da;font-family:Hahmlet,serif`,
+export default { id: 'fire', tone: '다크', name: '맞불', idea: '양쪽에서 번진 불이 글자에서 만나는 화면',
+  html: `<h1 class="hid">AIrony</h1><p class="big">AI가 만든 문제를<br>AI로 해결하는 해커톤</p>`, cls: 'lb', css: `background:#060403;color:#ece6da;font-family:Hahmlet,serif`,
   sub: `.big{font-weight:800;font-size:clamp(32px,4.2vw,68px);line-height:1.15;letter-spacing:-.04em}`,
   make(c) {
     const gl = gl2(c), Q = quad(gl);

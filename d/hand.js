@@ -1,7 +1,7 @@
 import { gl2, prog, quad, fit, fbo, VS, HEAD, ptr, seg, calm } from '../lib.js';
 import { HAND } from './handsdf.js';
-export default { id: 'hand', tone: '다크', name: '여섯 손가락', idea: 'AI 그림의 가장 유명한 실수',
-  html: `<h1>AIrony</h1><p class="big">손가락을 세어 보세요</p><p>AI가 만든 문제를 AI로 고치는 2박 3일 해커톤</p>`, cls: 'lb', css: `background:#17100f;color:#ffd9cf`,
+export default { id: 'hand', tone: '다크', name: '여섯 손가락', idea: '손가락이 5개에서 6개로 늘어나는 손',
+  html: `<h1>AIrony</h1><p class="big">손가락이 몇 개일까요?</p><p>AI가 만든 문제를 AI로 해결하는 2박 3일 해커톤</p>`, cls: 'lb', css: `background:#17100f;color:#ffd9cf`,
   sub: `h1{font:900 clamp(72px,13.5vw,230px)/.78 Archivo;font-stretch:62%;letter-spacing:-.03em}.big{font:400 clamp(27px,3vw,48px)/1.2 "Black Han Sans";margin:28px 0 12px}`,
   make(c) {
     const gl = gl2(c), Q = quad(gl);
