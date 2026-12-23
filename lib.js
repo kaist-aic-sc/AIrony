@@ -4,6 +4,7 @@ export { THREE };
 export const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 export const ptr = { x: 0, y: 0, sx: 0, sy: 0, on: false };
 addEventListener('pointermove', e => { ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = 1 - e.clientY / innerHeight * 2; ptr.on = true; });
+for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => { if (e.pointerType !== 'mouse') ptr.on = false; });
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const ease = x => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); };
 export const seg = (t, a, b) => ease((t - a) / (b - a));

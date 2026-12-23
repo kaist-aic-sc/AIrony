@@ -7,7 +7,8 @@ export default { id: 'domino', tone: '화이트', name: '도미노', idea: '마�
     const body = T.mat({ color: '#121110', roughness: .32, clearcoat: .7, clearcoatRoughness: .25 }), face = {}, D = [];
     for (const s of new Set(S)) { const t = canvasTex(paper(256, 512, x => { if (s === '·') { x.beginPath(); x.arc(128, 256, 30, 0, 7); x.fill(); } else if (s === '-') x.fillRect(70, 236, 116, 40); else if (s !== ' ') { x.font = '900 236px Archivo'; x.textAlign = 'center'; x.fillText(s, 128, 340); } }, '#121110', '#f4f1ea')); face[s] = T.mat({ map: t, roughness: .32, clearcoat: .7, clearcoatRoughness: .25 }); }
     const g = new THREE.BoxGeometry(w, h, d); g.translate(0, h / 2, -d / 2);
-    for (let i = 0; i < N; i++) { const f = face[S[i % S.length]], m = new THREE.Mesh(g, [body, body, body, body, f, f]); m.castShadow = m.receiveShadow = true; const o = new THREE.Group(), a = -i / N * Math.PI * 2; o.position.set(Math.cos(a) * Rx, 0, Math.sin(a) * Rx); o.rotation.y = -a + Math.PI; o.add(m); T.S.add(o); D.push(m); }
+    // 고리 뒤쪽 절반은 글자 순서를 뒤집어야 카메라에서 바로 읽힌다
+    for (let i = 0; i < N; i++) { const f = face[S[Math.sin(-i / N * 6.2832) * Math.cos(.5) + Math.cos(i / N * 6.2832) * Math.sin(.5) < 0 ? S.length - 1 - i % S.length : i % S.length]], m = new THREE.Mesh(g, [body, body, body, body, f, f]); m.castShadow = m.receiveShadow = true; const o = new THREE.Group(), a = -i / N * Math.PI * 2; o.position.set(Math.cos(a) * Rx, 0, Math.sin(a) * Rx); o.rotation.y = -a + Math.PI; o.add(m); T.S.add(o); D.push(m); }
     const F = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: .34 })); F.rotation.x = -Math.PI / 2; F.receiveShadow = true; T.S.add(F);
     T.sun(-5, 8, 3, 2.6, 7.5); T.S.fog = new THREE.Fog('#e9e7e3', 15, 27);
     const sp = 2 * Math.PI * Rx / N, lean = Math.acos(clamp(d / sp * .98)) , ez = x => x * x;

@@ -1,6 +1,6 @@
 import { THREE, stage, paper, fillText, canvasTex, ptr, clamp, ease } from '../lib.js';
 // 켜면 스스로 끄는 상자(섀넌과 민스키의 '쓸모없는 기계'). 켜져 있는 동안만 화면이 하얗다.
-export default { id: 'switch', tone: '화이트 ↔ 다크', name: '스스로 끄는 기계', idea: '켜는 순간 손이 나와 다시 끄는 상자',
+export default { id: 'switch', play: 5, tone: '화이트 ↔ 다크', name: '스스로 끄는 기계', idea: '켜는 순간 손이 나와 다시 끄는 상자',
   html: `<h1>AIrony</h1><p>켜 보세요. 화면 아무 곳이나 누르면 됩니다.</p>`, css: `background:#0b0b0c;color:var(--k,#e9e7e3)`, cls: 'split',
   sub: `h1{font:800 clamp(44px,5.6vw,94px)/.9 Archivo;font-stretch:100%;letter-spacing:-.05em}p{font-weight:500;font-size:clamp(16px,1.35vw,20px)}`,
   make(c, el) {

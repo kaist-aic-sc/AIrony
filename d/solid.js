@@ -1,6 +1,6 @@
 import { gl2, prog, quad, fit, texFloat, sdf, paper, fillText, VS, HEAD, seg, ptr } from '../lib.js';
 // 앞에서 보면 '문제', 옆으로 돌리면 '해답'. 두 글자를 직각으로 뚫어 겹친 덩어리.
-export default { id: 'solid', tone: '화이트', name: '두 얼굴', idea: '돌리면 문제가 해답으로 읽히는 조각', light: 1,
+export default { id: 'solid', still: 5.5, tone: '화이트', name: '두 얼굴', idea: '돌리면 문제가 해답으로 읽히는 조각', light: 1,
   html: `<h1>AIrony</h1><p>같은 덩어리입니다.<br>보는 방향만 바꿨습니다.</p>`, css: `background:#dcdad5;color:#0b1a4a`, cls: 'split',
   sub: `h1{font:800 clamp(38px,4.6vw,76px)/.9 Archivo;font-stretch:100%;letter-spacing:-.045em}p{font-weight:500;font-size:clamp(16px,1.35vw,20px)}`,
   make(c) {
@@ -11,10 +11,10 @@ const float S=.88;
 float g(sampler2D s,vec2 p){vec2 u=p/(2.*S)*(1.-32./256.)+.5;vec2 k=clamp(u,.01,.99);return texture(s,k).r*2.*S/(1.-32./256.)+length(u-k)*2.*S;}
 vec2 ro2(vec2 p,float a){float c=cos(a),s=sin(a);return vec2(c*p.x-s*p.y,s*p.x+c*p.y);}
 float sx(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return max(a,b)+h*h*k*.25;}
-float one(vec3 p,sampler2D f,sampler2D s,float an){p.xz=ro2(p.xz,an);float o=max(max(abs(p.x),abs(p.y)),abs(p.z))-S-.1;if(o>.25)return o;float hy=abs(p.y)-S+.03;return sx(min(g(f,p.xy),max(abs(p.x-.1)-.045,hy)),min(g(s,vec2(-p.z,p.y)),max(abs(p.z+.1)-.045,hy)),.02);}
+float one(vec3 p,sampler2D f,sampler2D s,float an){p.xz=ro2(p.xz,an);float o=max(max(abs(p.x),abs(p.y)),abs(p.z))-S-.1;if(o>.25)return o;float hy=abs(p.y)-S+.03;return sx(min(g(f,p.xy),max(abs(p.x-.1)-.045,hy)),min(g(s,vec2(p.z,p.y)),max(abs(p.z-.1)-.045,hy)),.02);}
 float map(vec3 p){vec3 q=p,r=p;if(tall>.5){q.y-=1.03;r.y+=1.03;}else{q.x+=1.12;r.x-=1.12;}return min(one(q,a,b,A1),one(r,c,d,A2));}
 float fl(){return tall>.5?-1.93:-.9;}
-void main(){vec2 u=(uv*2.-1.)*vec2(ar,1.);float z0=tall>.5?1.55/ar*.94:1.28;if(tall<.5)z0=max(1.28,2.75/ar);u*=z0;
+void main(){vec2 u=(uv*2.-1.)*vec2(ar,1.);float z0=tall>.5?max(1.55/ar*.94,3.15):1.28;if(tall<.5)z0=max(1.28,2.75/ar);u*=z0;
 float el=.13-m.y*.05,az=m.x*.12;vec3 f=normalize(vec3(sin(az)*cos(el),sin(el),cos(az)*cos(el))),r=normalize(cross(vec3(0,1,0),f)),w=cross(f,r);
 vec3 ro=f*12.+(r*u.x+w*u.y)*.8+vec3(0,tall>.5?-.42:.12,0),rd=normalize(-f*12.+(r*u.x+w*u.y)*.2);
 float z=8.,D=1.;bool hit=false;for(int i=0;i<90;i++){D=map(ro+rd*z);if(D<.0015){hit=true;break;}z+=D*.8;if(z>17.)break;}

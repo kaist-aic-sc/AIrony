@@ -5,7 +5,7 @@ const dayAll = f => m(C.days, f);
 const sch = {
   cols: () => `<div class="s-cols">${dayAll(([d, w, n, r]) => `<article><h3>${d}<small>${w}요일, ${n}</small></h3><ol>${m(r, ([t, a, b]) => `<li><time>${t}</time><p>${a}${b ? `<small>${b}</small>` : ''}</p></li>`)}</ol></article>`)}</div>`,
   rows: () => `<div class="s-rows">${dayAll(([d, w, n, r]) => `<article><h3>${d}<small>${w}요일<br>${n}</small></h3><ol>${m(r, ([t, a, b]) => `<li><time>${t}</time><b>${a}</b><span>${b}</span></li>`)}</ol></article>`)}</div>`,
-  time: () => `<div class="s-time" tabindex="0" role="region" aria-label="시간표, 옆으로 넘겨 보기">${dayAll(([d, w, n, r], i) => `<article><h3>${d}<small>${w}요일, ${n}</small></h3><ol>${m(r, ([t, a, b], j) => { const s = +t.slice(0, 2), e = r[j + 1] ? +r[j + 1][0].slice(0, 2) : i < 2 ? 24 : 18; return `<li style="--s:${s - 10};--l:${e - s}"><time>${t}</time><b>${a}</b>${b ? `<small>${b}</small>` : ''}</li>`; })}</ol></article>`)}</div>`,
+  time: () => `<div class="s-time">${dayAll(([d, w, n, r], i) => `<article><h3>${d}<small>${w}요일, ${n}</small></h3><ol>${m(r, ([t, a, b], j) => { const s = +t.slice(0, 2), e = r[j + 1] ? +r[j + 1][0].slice(0, 2) : i < 2 ? 24 : 18; return `<li style="--s:${s - 10};--l:${e - s}"><time>${t}</time><b>${a}</b>${b ? `<small>${b}</small>` : ''}</li>`; })}</ol></article>`)}</div>`,
   tabs: () => `<div class="s-tabs"><div class="tb" role="tablist">${dayAll(([d, w], i) => `<button role="tab" aria-selected="${!i}" data-tab="${i}">${d}<small>${w}</small></button>`)}</div>${dayAll(([d, w, n, r], i) => `<article role="tabpanel"${i ? ' hidden' : ''}><h3>${n}</h3><ol>${m(r, ([t, a, b]) => `<li><time>${t}</time><b>${a}</b><span>${b}</span></li>`)}</ol></article>`)}</div>`,
   path: () => `<div class="s-path"><svg class="thread" aria-hidden="true" preserveAspectRatio="none"><path/></svg>${dayAll(([d, w, n, r]) => `<article><h3>${d}<small>${w}요일, ${n}</small></h3><ol>${m(r, ([t, a, b]) => `<li><time>${t}</time><b>${a}</b><small>${b}</small></li>`)}</ol></article>`)}</div>`,
   tiles: () => `<div class="s-tiles">${dayAll(([d, w, n, r]) => `<article><h3>${d}<small>${w}요일, ${n}</small></h3><ol>${m(r, ([t, a, b], i) => `<li style="--i:${i}"><time>${t}</time><b>${a}</b><small>${b}</small></li>`)}</ol></article>`)}</div>`,
@@ -13,12 +13,12 @@ const sch = {
 const th = {
   rows: () => `<ul class="t-rows">${m(C.pairs, ([k, p, s]) => `<li><b>${k}</b><p>${p}</p><p>${s}</p></li>`)}</ul>`,
   big: () => `<ul class="t-big">${m(C.pairs, ([k, p, s]) => `<li><b>${k}</b><div><p>${p}</p><p>${s}</p></div></li>`)}</ul>`,
-  flip: () => `<ul class="t-flip">${m(C.pairs, ([k, p, s]) => `<li><button aria-pressed="false"><span class="f"><b>${k}</b><i>${p}</i></span><span class="k"><b>이렇게 풀면</b><i>${s}</i></span></button></li>`)}</ul>`,
+  flip: () => `<ul class="t-flip">${m(C.pairs, ([k, p, s]) => `<li><button aria-pressed="false"><span class="f"><b>${k}</b><i>${p}</i><em>눌러서 해결책 보기</em></span><span class="k"><b>이렇게 풀면</b><i>${s}</i></span></button></li>`)}</ul>`,
   two: () => `<div class="t-two"><div><h3>AI가 만든 문제</h3><ul>${m(C.pairs, x => `<li>${x[1]}</li>`)}</ul></div><div><h3>AI로 푸는 방법</h3><ul>${m(C.pairs, x => `<li>${x[2]}</li>`)}</ul></div></div>`,
 };
 const jo = {
   cols: () => `<div class="j-cols">${m(C.facts, ([a, b, c]) => `<div><h3>${a}</h3><b>${b}</b><p>${c}</p></div>`)}</div>`,
-  nums: () => `<div class="j-nums">${m(C.facts, ([a, b, c, n]) => `<div><strong>${n}</strong><h3>${a}</h3><p>${c}</p></div>`)}</div>`,
+  nums: () => `<div class="j-nums">${m(C.facts, ([a, b, c, n]) => `<div><strong>${n}</strong><h3>${a}</h3><p>${b.includes(n) ? '' : `<b>${b}</b><br>`}${c}</p></div>`)}</div>`,
   text: () => `<p class="j-text"><b>KAIST 재학생</b>이면 전공과 상관없이 신청할 수 있습니다. 팀은 첫날 현장에서 <b>3~4명</b>으로 만들고, <b>2박 3일</b> 동안 <b>동작하는 데모</b>를 완성합니다. 개발에 쓸 <b>API 크레딧과 GPU</b>, 현업 멘토링은 저희가 준비합니다.</p>`,
   check: () => `<ul class="j-check">${m(C.facts, ([a, b, c]) => `<li><label><input type="checkbox"><span><b>${a === '참가 대상' ? 'KAIST 재학생입니다' : a === '팀 구성' ? '현장에서 팀을 만나고 싶습니다' : a === '결과물' ? '동작하는 데모를 만들겠습니다' : 'API 크레딧과 GPU가 필요합니다'}</b>${c}</span></label></li>`)}</ul>`,
 };
@@ -48,7 +48,7 @@ export const P = {
   filings: { h: ['흩어진 문제에<br>방향을 준다', '끌려올 사람', '사흘의 자기장', '어디로 향하는가', '힘을 보태는 곳', '붙지 않는 질문', '끌리면 오세요'], v: ['two', 'cols', 'tabs', 'bars', 'names'], tone: 'ababaa' },
   captcha: { h: ['사람이 풀어야 할<br>문제를 고르세요', '해당하는 항목을 모두 고르세요', '시간표를 확인하세요', '채점 기준', '인증 기관', '로봇도 자주 묻는 질문', '사람이라면 신청하세요'], v: ['flip', 'check', 'cols', 'stack', 'grid'], tone: 'abacab' },
   hand: { h: ['하나 더 많은 것을<br>찾아내는 일', '손을 보탤 사람', '사흘을 꼽아 보면', '네 손가락으로 채점', '손잡은 곳', '손들고 질문', '손 모자랍니다'], v: ['big', 'nums', 'rows', 'huge', 'names'], tone: 'acabab' },
-  fire: { h: ['끄지 못한 불에는<br>맞불을 놓는다', '불 앞에 설 사람', '사흘 밤의 불', '무엇이 끝까지 타는가', '장작을 대는 곳', '연기가 걷히면', '불씨를 가져오세요'], v: ['rows', 'text', 'cols', 'huge', 'names'], tone: 'abaaba' },
+  fire: { h: ['끄지 못한 불에는<br>맞불을 놓는다', '불 앞에 설 사람', '사흘의 불', '무엇이 끝까지 타는가', '장작을 대는 곳', '연기가 걷히면', '불씨를 가져오세요'], v: ['rows', 'text', 'cols', 'huge', 'names'], tone: 'abaaba' },
   posters: { h: ['벽에 붙은<br>문제를 뜯어라', '벽 앞에 모일 사람', '붙이는 순서', '무엇이 눈에 띄나', '풀칠하는 곳', '낙서처럼 묻기', '이 위에 붙이세요'], v: ['big', 'cols', 'tiles', 'stack', 'grid'], tone: 'bacabc' },
   scan: { h: ['원본에 없던 오류를<br>찾습니다', '원본을 가져올 사람', '사흘을 훑으면', '선명한 순서', '전원을 꽂은 곳', '다시 읽기', '다음 장을 넣어 주세요'], v: ['two', 'text', 'time', 'bars', 'names'], tone: 'aababa' },
 };
@@ -56,10 +56,10 @@ const pick = (o, k) => o[k]();
 export function body(id) {
   const p = P[id], [T, J, S, G, A] = p.v, s = (i, n, x) => `<section class="sec ${n} tone-${p.tone[i]}" id="${id}-${n}"><h2>${p.h[i]}</h2>${x}</section>`, win = '<div class="win" aria-hidden="true"></div>';
   const strip = p.strip ? `<div class="strip" aria-hidden="true"><div>${'<span>AI-MADE PROBLEMS</span><span>AI SOLUTIONS</span>'.repeat(6)}</div></div>` : '';
-  return s(0, 'theme', `<p class="intro">${C.intro}</p>${pick(th, T)}`) + s(1, 'join', pick(jo, J)) + strip + s(2, 'plan', pick(sch, S)) + win + s(3, 'judge', pick(ju, G) + pz()) + s(4, 'with', pick(pa, A)) + s(5, 'ask', faq())
-    + `<section class="end"><h2>${p.h[6]}</h2><p>신청 기간 ${C.apply}</p><a class="cta" href="#${id}" data-stay>참가 신청하기</a></section><footer><b>AIrony</b><span>AI Solutions for AI-made Problems</span><span>${C.date}</span><span>${C.place}</span></footer>`;
+  return s(0, 'theme', `<p class="intro"><b>${C.date}</b><br>${C.intro}</p>${pick(th, T)}`) + s(1, 'join', pick(jo, J)) + strip + s(2, 'plan', pick(sch, S)) + win + s(3, 'judge', pick(ju, G) + pz()) + s(4, 'with', pick(pa, A)) + s(5, 'ask', faq())
+    + `<section class="end"><h2>${p.h[6]}</h2><p>신청 기간 ${C.apply}</p><a class="cta" id="${id}-apply" href="#${id}" data-stay>참가 신청하기</a></section><footer><b>AIrony</b><span>AI Solutions for AI-made Problems</span><span>${C.date}</span><span>${C.place}</span></footer>`;
 }
-export const nav = id => `<nav class="top"><b>AIrony</b><span class="mn"><a data-to="${id}-theme">주제</a><a data-to="${id}-plan">일정</a><a data-to="${id}-judge">심사</a><a data-to="${id}-ask">질문</a></span><a class="ap" data-stay>참가 신청</a></nav>`;
+export const nav = id => `<nav class="top"><b>AIrony</b><span class="mn"><a href="#${id}" data-to="${id}-theme">주제</a><a href="#${id}" data-to="${id}-plan">일정</a><a href="#${id}" data-to="${id}-judge">심사</a><a href="#${id}" data-to="${id}-ask">질문</a></span><a class="ap" href="#${id}" data-to="${id}-apply">참가 신청</a></nav>`;
 export function wire(el) {
   const off = [];
   el.addEventListener('click', e => { const a = e.target.closest('[data-to],[data-stay]'); if (a) { e.preventDefault(); if (a.dataset.to) document.getElementById(a.dataset.to).scrollIntoView({ behavior: 'smooth' }); }
@@ -68,7 +68,7 @@ export function wire(el) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: el.querySelector('.pg'), threshold: .18 });
   el.querySelectorAll('.sec h2,.s-tiles li,.g-bars li,.g-stack,.g-rise li,.t-rows li,.t-big li,.t-flip li,.s-cols article,.s-rows article').forEach(x => io.observe(x)); off.push(() => io.disconnect());
   const sv = el.querySelector('.thread'); if (sv && el.id === 's-yarn') { const pg = el.querySelector('.pg'), w = sv.parentNode, p = sv.firstElementChild; let L = 0;
-    const lay = () => { const R = w.getBoundingClientRect(), li = [...w.querySelectorAll('li')]; const wide = R.width > 600; let d = `M ${-R.left - 60} 30`, px = wide ? 0 : 8, py = 30; li.forEach((x, i) => { const r = x.getBoundingClientRect(), X = r.left - R.left - 24 + (i % 2 ? -8 : 4), Y = r.top - R.top + 17, k = (Y - py) * .5; d += i ? ` C ${px} ${py + k}, ${X} ${Y - k}, ${X} ${Y}` : ` C ${px} 30, ${X} ${Y - 90}, ${X} ${Y}`; px = X; py = Y; if (wide && i % 4 === 2) { d += ` c 0 40, -46 42, -46 14 c 0 -26, 46 -22, 46 22`; py += 36; } }); d += ` C ${px} ${py + 120}, ${R.width * .4} ${R.height}, ${R.width * .55} ${R.height + 90}`; sv.setAttribute('viewBox', `0 0 ${R.width} ${R.height}`); p.setAttribute('d', d); L = p.getTotalLength(); p.style.strokeDasharray = L; upd(); };
+    const lay = () => { const R = w.getBoundingClientRect(), li = [...w.querySelectorAll('li')]; const wide = R.width > 600; let d = `M ${-R.left - 60} 30`, px = wide ? 0 : 8, py = 30; li.forEach((x, i) => { const r = x.getBoundingClientRect(), X = r.left - R.left - 24 + (i % 2 ? -8 : 4), Y = r.top - R.top + 17, k = (Y - py) * .5; d += i ? ` C ${px} ${py + k}, ${X} ${Y - k}, ${X} ${Y}` : ` C ${px} 30, ${X} ${Y - 90}, ${X} ${Y}`; px = X; py = Y; if (wide && i % 4 === 2) { d += ` c 0 40, -46 42, -46 14 c 0 -26, 46 -22, 46 22`; py += 36; } }); d += ` C ${px} ${py + 120}, ${px + 74} ${R.height}, ${px + 126} ${R.height + 90}`; sv.setAttribute('viewBox', `0 0 ${R.width} ${R.height}`); p.setAttribute('d', d); L = p.getTotalLength(); p.style.strokeDasharray = L; upd(); };
     const upd = () => { const R = w.getBoundingClientRect(), k = Math.min(1, Math.max(0, (pg.clientHeight * .72 - R.top) / R.height)); p.style.strokeDashoffset = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : L * (1 - k); }; pg.addEventListener('scroll', upd, { passive: true }); const ro = new ResizeObserver(lay); ro.observe(w); off.push(() => ro.disconnect()); }
   return () => off.forEach(f => f());
 }

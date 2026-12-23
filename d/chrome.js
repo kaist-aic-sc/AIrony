@@ -9,7 +9,7 @@ float sm(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h
 float am(float x){float a=n(vec2(x*9.,3.)),b=n(vec2(x*21.,8.));return pow(smoothstep(.45,1.,a*.65+b*.45),1.4);}
 float f(vec2 p){vec2 q=p;q+=(vec2(n(p*4.+vec2(0,t*.25)),n(p*4.+9.-vec2(0,t*.2)))-.5)*.035*melt;float A=am(q.x)*melt*.42;float b=yb;if(q.y<b){float s=clamp((b-q.y)/max(A,.001),0.,1.);q.y=min(b,q.y+A);q.y-=0.;}
 vec2 u=vec2(q.x/ar,q.y);float d=texture(X,u).r;d+=.012*smoothstep(yb,yb-.4,p.y)*melt;
-for(int i=0;i<7;i++){float k=float(i),x=(.12+.76*h(vec2(k,3.)))*ar,a=am(x),cy=fract(t*.13+h(vec2(k,7.)));float y=yb-a*.42*melt-cy*cy*.8;float r=.016*(1.-.3*cy)*melt*smoothstep(0.,.1,cy);d=sm(d,length((p-vec2(x,y))*vec2(1.,.75))-r,.05);}
+for(int i=0;i<7;i++){float k=float(i),x=(.12+.76*h(vec2(k,3.)))*ar,a=am(x),cy=fract(t*.13+h(vec2(k,7.)));float y=yb-a*.42*melt-cy*cy*.8;float r=.016*(1.-.3*cy)*melt*smoothstep(0.,.1,cy);d=sm(d,length((p-vec2(x,y))*vec2(1.,.75))-r+step(ar,1.)*.12*smoothstep(.27,.19,y),.05);}
 return d;}
 float H(vec2 p){float r=.1*sz,d=clamp(-f(p)/r,0.,1.);return sqrt(1.-(1.-d)*(1.-d))*r;}
 vec3 env(vec3 r){float y=r.y+.12*sin(r.x*3.+t*.25)+.05*sin(r.x*9.-t*.4);vec3 c=mix(vec3(.015,.018,.022),vec3(.30,.33,.36),smoothstep(-.2,-.95,y));c=mix(c,vec3(.96,.98,1.),smoothstep(.02,.07,y)*smoothstep(.62,.2,y));c=mix(c,vec3(.10,.12,.14),smoothstep(.55,.75,y));c+=vec3(1.1)*smoothstep(.06,.0,abs(y-.86))*.8;c+=vec3(1.)*smoothstep(.05,.02,abs(r.x*.8+r.y*.5-.62-.1*m.x));c+=vec3(1.,.36,.12)*smoothstep(.16,.0,abs(y+.42))*.55;return c;}
