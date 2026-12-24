@@ -127,10 +127,10 @@ dialog{border:0;padding:28px;width:min(420px,calc(100vw - 32px));color:#000}dial
 @media(min-width:901px){
   /* 첫 화면도 본문과 같은 세 칸 격자다. 왼쪽 한 칸은 그림, 두 칸은 문장, 아래 줄은 행사 정보 */
   :root{--top:clamp(64px,min(5.9vw,9.6svh),140px);--col:calc((100% - 2*var(--gap))/3)}
-  .hero{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:var(--bar) repeat(3,1fr) auto;gap:var(--gap);height:max(640px,calc(100svh - var(--top)));max-height:1600px;--bar:clamp(80px,10.6svh,170px);--big:min(calc(66vw/5.2),calc((100svh - var(--top) - var(--bar) - clamp(142px,18.4svh,280px))/3*.88))}
+  .hero{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:var(--bar) repeat(3,1fr) auto;gap:var(--gap);--h:max(520px,calc(100svh - var(--top)));height:var(--h);max-height:1600px;--bar:clamp(80px,10.6svh,170px);--big:min(calc(66vw/5.2),calc(((var(--h) - var(--bar) - clamp(142px,18.4svh,280px))/3 - 2*var(--in))*1.037))}
   h1{position:absolute;left:0;top:0;width:var(--col);height:calc(var(--top) - var(--gap));grid-template-columns:repeat(6,1fr)}.l{--in:clamp(6px,.55vw,12px);--ck:clamp(22px,1.8vw,42px)}
   .pic{position:relative;grid-area:1/1/5/2;background:var(--y);overflow:hidden;container-type:size}.pic .king{left:50%;bottom:0;transform:translateX(-50%);width:100%;width:min(100cqw,86.96cqh)}
-  .play{grid-area:1/2/5/4;grid-template-rows:var(--bar) 1fr 1fr 1fr;grid-template-rows:subgrid}.ask{padding:0 var(--m)}
+  .play{grid-area:1/2/5/4;grid-template-rows:var(--bar) 1fr 1fr 1fr;grid-template-rows:subgrid}.ask{padding:0 var(--m)}.ask h2{font-size:clamp(24px,min(2.7vw,4.32svh),54px)}.got{font-size:min(4.3vw,calc(var(--bar)*.65))}
   .facts{background:repeating-linear-gradient(90deg,var(--y) 0 var(--col),#fff 0 calc(var(--col) + var(--gap)));grid-area:5/1/6/4;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:clamp(6px,1.1svh,16px) var(--gap);padding:clamp(12px,2svh,32px) 0 clamp(16px,2.4svh,38px)}.info{display:contents}.facts p,.who .act{padding:0 var(--m)}.facts .act p{padding:0}
   .lead{grid-area:1/1/3/2;display:flex;flex-direction:column;justify-content:space-between;font-size:clamp(20px,min(2.25vw,3.6svh),60px);line-height:1.25}.who p>span{display:block}
   .date{grid-area:1/2;align-self:end;white-space:nowrap;font-size:clamp(28px,min(3.15vw,5.2svh),84px);line-height:1.12}.date small{font-size:max(15px,.38em)}
