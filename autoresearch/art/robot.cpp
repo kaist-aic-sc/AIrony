@@ -43,7 +43,7 @@ static float glyph(float u, float v) { float cu = clampf(u, 0, .9999f), cv = cla
 
 enum { SHELL, BODY, METAL, DARK, SCREEN, GLOVE, BADGE, NOSE, BACK };
 struct H { float d; int m; };
-static int S = 0; static V BG = {.96f, .635f, .004f}; static bool EMPTY = false; static int PART = 0; /* 0 코 없이, 1 코만, 2 모두 */ static float NL = 4.4f, WAVE = 0; static bool MIR = false;
+static int S = 0; static V BG = {.96f, .635f, .004f}; static bool EMPTY = false; static int PART = 0; /* 0 코 없이, 1 코만, 2 모두 */ static float NL = 4.4f, NT = .215f /* 코의 길이와 코끝의 반지름 */, WAVE = 0; static bool MIR = false;
 static inline H un(H a, H b) { return a.d < b.d ? a : b; }
 // 모서리가 둥근 네모 판(가로 hw, 세로 hh, 두께 t, 모퉁이 r, 가장자리 e)
 static float plate(V p, float hw, float hh, float r, float t, float e) { float x = fabsf(p.x) - hw + r, y = fabsf(p.y) - hh + r, d = hypotf(fmaxf(x, 0), fmaxf(y, 0)) + fminf(fmaxf(x, y), 0) - r + e, z = fabsf(p.z) - t + e; return fminf(fmaxf(d, z), 0) + hypotf(fmaxf(d, 0), fmaxf(z, 0)) - e; }
@@ -62,7 +62,7 @@ static H headh(V q) {
   { V n = q - v3(0, NY, FZ + .1f); float c = smax(cyl(n, .32f, .14f, .06f), -cyl(n - v3(0, 0, .2f), .23f, .3f, .02f), .04f); h = un(h, {c, METAL}); } // 코가 드나드는 구멍 테
   return h;
 }
-static float nose(V q) { V a = v3(0, NY, FZ - .3f), b = v3(0, NY, FZ + NL); return cap(q, a, b, .2f, .215f); }
+static float nose(V q) { V a = v3(0, NY, FZ - .3f), b = v3(0, NY, FZ + NL); return cap(q, a, b, .2f, NT); }
 // ---------- 몸 ----------
 static const V A2 = {-1.42f, -1.95f, -.1f}, B2 = {-2.1f, -2.95f, .5f}, C2 = {-1.98f, -1.98f, 1.4f}; // 맹세하는 팔
 static const V A1 = {1.02f, -1.95f, -.1f}, B1 = {1.86f, -3.05f, .15f}, C1 = {1.2f, -3.95f, .8f};        // 허리에 얹은 팔
@@ -102,6 +102,11 @@ static int faceat(float x, float y) {
     for (int k = -1; k <= 1; k += 2) { int a = eye(x - k * .56f, y - .27f, .29f, .31f, 1, 0, -.1f, .1f, .15f); if (a >= 0) return a; if (arc(x, y, k * .56f, .32f, .38f, 1.05f, 2.1f, .042f) < 0) return 1; }
     float m = hypotf(x + .02f, y + .635f); if (m < .12f && m > .05f) return 1; // 휘파람
     return 0;
+  }
+  if (S == 2) { // 들켰다: 눈을 질끈 감고, 볼이 붉어지고, 입이 떨린다
+    for (int k = -1; k <= 1; k += 2) { float ex = (x - k * .56f) * -k, ey = y - .24f, bx = x - k * .78f, by = y + .14f; if (seg(ex, ey, -.2f, .19f, .17f, 0, .062f) < 0 || seg(ex, ey, -.2f, -.19f, .17f, 0, .062f) < 0) return 1; if ((bx * bx) / (.2f * .2f) + (by * by) / (.115f * .115f) < 1) return 2; }
+    float d = 9; for (int i = -6; i <= 6; i++) { float v = clampf(clampf(x, -.3f, .3f) + i * .02f, -.3f, .3f); d = fminf(d, hypotf(x - v, y + .65f - .05f * sinf(v * 15.70795f))); }
+    return d < .05f ? 1 : 0;
   }
   for (int k = -1; k <= 1; k += 2) { if (arc(x, y, k * .56f, .2f, .25f, .15f, 2.99f, .064f) < 0) return 1; float bx = x - k * .78f, by = y + .1f; if ((bx * bx) / (.18f * .18f) + (by * by) / (.105f * .105f) < 1) return 2; }
   if (arc(x, y, 0, -.24f, .42f, -2.45f, -.69f, .05f) < 0) return 1;
@@ -146,7 +151,7 @@ static V path(V o, V d, R& r) {
 }
 static float tone(float x) { x = fmaxf(x, 0); x = x * (1 + x * .02f) / (1 + x * .24f) * 1.13f; x = clampf(x, 0, 1); return x <= .0031308f ? 12.92f * x : 1.055f * powf(x, 1 / 2.4f) - .055f; }
 int main(int c, char** v) {
-  S = atoi(v[1]); EMPTY = getenv("EMPTY"); if (getenv("PART")) PART = atoi(getenv("PART")); MIR = getenv("MIRROR"); if (getenv("NL")) NL = atof(getenv("NL")); if (getenv("YAW")) YAW = atof(getenv("YAW")); if (getenv("PIT")) PIT = atof(getenv("PIT")); if (getenv("WAVE")) WAVE = atof(getenv("WAVE")); float cx0 = 0, cy0 = 0, cx1 = 1, cy1 = 1; if (getenv("CROP")) sscanf(getenv("CROP"), "%f,%f,%f,%f", &cx0, &cy0, &cx1, &cy1); int W = 0, H_ = 0; sscanf(v[2], "%dx%d", &W, &H_); int spp = atoi(v[3]); const float asp = float(W) / H_; if (c > 5) loadGlyph(v[5]);
+  S = atoi(v[1]); EMPTY = getenv("EMPTY"); if (getenv("PART")) PART = atoi(getenv("PART")); MIR = getenv("MIRROR"); if (getenv("NL")) NL = atof(getenv("NL")); if (getenv("NT")) NT = atof(getenv("NT")); if (getenv("YAW")) YAW = atof(getenv("YAW")); if (getenv("PIT")) PIT = atof(getenv("PIT")); if (getenv("WAVE")) WAVE = atof(getenv("WAVE")); float cx0 = 0, cy0 = 0, cx1 = 1, cy1 = 1; if (getenv("CROP")) sscanf(getenv("CROP"), "%f,%f,%f,%f", &cx0, &cy0, &cx1, &cy1); int W = 0, H_ = 0; sscanf(v[2], "%dx%d", &W, &H_); int spp = atoi(v[3]); const float asp = float(W) / H_; if (c > 5) loadGlyph(v[5]);
   V ro = {0, 0, 8}, ta = {0, 0, 0}; const float shx = getenv("SHX") ? atof(getenv("SHX")) : 0, shy = getenv("SHY") ? atof(getenv("SHY")) : 0; float fov = .3f, ap = .03f, fd = 0, ex = 1; V lt = {0, 0, 0};
   ro = {0, .2f, 13}; ta = {0, -1.05f, 0}; fov = getenv("FOV") ? atof(getenv("FOV")) : .262f; LC = {-5.2f, 5.6f, 6.6f}; LS = 1.7f; LE = 21; ENV = .5f; lt = {0, -1, 0}; ap = .02f; fd = 11.6f; if (getenv("TAY")) ta.y = atof(getenv("TAY")); if (getenv("AP")) ap = atof(getenv("AP"));
   LN = nrm(lt - LC); LU = nrm(cross(LN, v3(0, 1, 0))); LW = cross(LU, LN); if (!fd) fd = len(ta - ro); V f = nrm(ta - ro), s = nrm(cross(f, v3(0, 1, 0))), u = cross(s, f);

@@ -11,19 +11,20 @@ cc() { g++ -Ofast -march=native -fopenmp "$ART/$1.cpp" -o "$1"; }
 pgm() { for f in "$@"; do "$PY" -c "import sys; from PIL import Image; Image.open(sys.argv[1]).save(sys.argv[2])" "$ART/$f.png" "$f.pgm"; done; }
 
 case $WHAT in
-robot)  # 로봇: 0 시치미 떼는 얼굴, 1 웃는 얼굴. 코는 따로 그려 화면에서 늘인다
+robot)  # 로봇: 0 시치미 떼는 얼굴, 1 웃는 얼굴(마지막 구역), 2 들켜서 민망한 얼굴(고친 뒤). 코는 따로 그려 화면에서 늘인다
   cc robot; pgm tx
   r() { ./robot "$1" "$2" "$3" "$4.ppm" tx.pgm "${5:-.045}" >/dev/null; }
-  # 컴퓨터 화면: 노란 벽 앞에 선 온몸(다리는 세로로 긴 창에서만 보인다). 웃는 얼굴은 바뀌는 곳만 그린다
-  export TAY=-1.02 SHX=-.04 FOV=.46541615 SHY=-.1838882 PART=0
-  EMPTY=1 r 0 160x327 "$(n 200)" we .02; r 0 1120x2288 "$(n 36)" w0; ALPHA=1 r 0 1120x2288 4 m0; CROP=.37,.083,.73,.286 r 1 1120x2288 "$(n 40)" w1
-  FOV=.262 SHY=0 SHX=-.4092 ALPHA=1 PART=3 NL=4.8 AP=.004 CROP=.25,.1,1,.4 r 0 1820x1288 "$(n 32)" ns
+  # 컴퓨터 화면: 노란 벽 앞에 선 온몸(다리는 세로로 긴 창에서만 보인다). 고개를 숙여 코가 아랫줄의 틀린 말을 향한다. 들킨 얼굴은 바뀌는 곳만 그린다
+  export TAY=-1.02 SHX=-.04 FOV=.46541615 SHY=-.1838882 PART=0 PIT=.27
+  EMPTY=1 r 0 160x327 "$(n 200)" we .02; r 0 1120x2288 "$(n 36)" w0; ALPHA=1 r 0 1120x2288 4 m0; CROP=.33,.13,.76,.33 r 2 1120x2288 "$(n 40)" w1
+  FOV=.262 SHY=0 SHX=-.472941 ALPHA=1 PART=3 NL=6.15 NT=.17 AP=.004 CROP=.25,.28,1,1 r 0 2040x1288 "$(n 32)" ns
   # 마지막 구역: 코가 짧고 왼쪽을 본다
+  unset PIT
   export MIRROR=1 SHX=.04 FOV=.27176398 SHY=.00976398 PART=2 NL=.12
   EMPTY=1 r 1 160x191 "$(n 200)" web .02; r 1 1120x1336 "$(n 36)" wb; ALPHA=1 r 1 1120x1336 4 mb
   # 휴대폰: 바탕이 투명하고 왼쪽을 본다
   export ALPHA=1 TAY=-.5 SHX=-.02 FOV=.22455556 SHY=.00955556
-  for s in 0 1; do PART=0 r $s 540x564 "$(n 48)" p$s; done; r 1 540x564 "$(n 48)" pb
+  for s in 0 2; do PART=0 r $s 540x564 "$(n 48)" p$s; done; r 1 540x564 "$(n 48)" pb
   FOV=.215 SHY=0 SHX=.388 PART=3 NL=4.8 AP=.004 CROP=0,.1,.75,.5 r 0 900x540 "$(n 40)" np
   "$PY" "$ART/robot.py" "$OUT" ;;
 topics)  # 주제 구역 여섯 장: 4 가면, 3 연필, 1 2+2=5, 8·9·10 은 각각의 해결
