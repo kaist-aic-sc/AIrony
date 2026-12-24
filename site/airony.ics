@@ -11,7 +11,7 @@ DTEND;VALUE=DATE:20270205
 SUMMARY:AIrony 해커톤
 DESCRIPTION:AI가 만든 문제를 AI로 해결하는 2박 3일 해커톤
  . 첫날 체크인 14:00.
-URL:https://kaist-aic-sc.github.io/AIrony/site/
+URL:https://airony.kaist.ac.kr/site/
 TRANSP:OPAQUE
 END:VEVENT
 END:VCALENDAR

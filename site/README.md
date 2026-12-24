@@ -28,7 +28,7 @@ python3 autoresearch/fonts.py site
 
 ## 주소를 바꿀 때
 
-공유 미리보기와 캘린더에는 전체 주소가 들어갑니다. 지금은 `https://kaist-aic-sc.github.io/AIrony/site/`입니다. 주소가 바뀌면 `index.html`과 `airony.ics`에서 `AIrony/site/`와 `AIrony%2Fsite%2F`를 모두 찾아 바꾸세요.
+공유 미리보기와 캘린더에는 전체 주소가 들어갑니다. 지금은 `https://airony.kaist.ac.kr/site/`입니다. 주소가 바뀌면 `index.html`과 `airony.ics`에서 `airony.kaist.ac.kr/site/`와 `airony.kaist.ac.kr%2Fsite%2F`를 모두 찾아 바꾸세요.
 
 ## 고친 뒤 검사
 
