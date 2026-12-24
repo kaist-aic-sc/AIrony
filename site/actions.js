@@ -1,7 +1,7 @@
 // 캘린더 선택 창과 공유. 자바스크립트가 꺼져 있으면 '캘린더에 추가'는 airony.ics 파일로 바로 이어지고 공유 버튼은 숨는다.
 //   <a data-cal href="airony.ics">   누르면 <dialog id="cal"> 을 연다
-//   <button data-copy="문구">        문구와 페이지 주소를 복사한다
-//   <button data-share hidden>       휴대폰 공유 창을 열고, 없으면 주소를 복사한다
+//   <button data-copy="문구">        문구와 페이지 링크를 복사한다
+//   <button data-share hidden>       휴대폰 공유 창을 열고, 없으면 링크를 복사한다
 (() => {
   const url = document.querySelector('link[rel=canonical]')?.href || location.href, all = (s, f) => document.querySelectorAll(s).forEach(f), dlg = document.getElementById('cal');
   const say = (b, t) => { b.dataset.was ||= b.textContent; b.textContent = t; clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = b.dataset.was; }, 2200); };
@@ -9,5 +9,5 @@
   all('[data-copy],[data-share]', b => b.setAttribute('aria-live', 'polite'));
   if (dlg?.showModal) { all('[data-cal]', a => a.addEventListener('click', e => { e.preventDefault(); dlg.showModal(); })); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); }
   all('[data-copy]', b => b.addEventListener('click', async () => say(b, await copy(`${b.dataset.copy}\n${url}`) ? '복사했습니다' : '복사하지 못했습니다')));
-  all('[data-share]', b => { b.hidden = false; b.addEventListener('click', async () => { if (navigator.share) { try { await navigator.share({ title: document.title, text: 'AI가 만든 문제를 AI로 해결하는 KAIST 2박 3일 해커톤', url }); return; } catch (e) { if (e.name === 'AbortError') return; } } say(b, await copy(url) ? '주소를 복사했습니다' : '복사하지 못했습니다'); }); });
+  all('[data-share]', b => { b.hidden = false; b.addEventListener('click', async () => { if (navigator.share) { try { await navigator.share({ title: document.title, text: 'AI가 만든 문제를 AI로 해결하는 KAIST 2박 3일 해커톤', url }); return; } catch (e) { if (e.name === 'AbortError') return; } } say(b, await copy(url) ? '링크를 복사했습니다' : '복사하지 못했습니다'); }); });
 })();

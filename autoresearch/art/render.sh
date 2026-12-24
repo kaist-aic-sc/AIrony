@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # 사이트의 그림을 처음부터 다시 그린다. 외부 모델이나 사진은 쓰지 않고 이 폴더의 코드로만 그린다.
-#   bash render.sh <king|topics|crowd|mentor> <출력 폴더> [표본 배율. 기본 1, 빠르게 확인할 때는 0.1]
+#   bash render.sh <robot|topics|crowd|mentor> <출력 폴더> [표본 배율. 기본 1, 빠르게 확인할 때는 0.1]
 # 준비물: g++ (OpenMP), python3 와 numpy, pillow (다른 파이썬을 쓰려면 PY=<경로>)
-# 4코어에서 배율 1이면 king 은 15분쯤, 나머지는 몇 분 걸린다.
+# 4코어에서 배율 1이면 robot 은 15분쯤, 나머지는 몇 분 걸린다.
 set -euo pipefail
 WHAT=$1; mkdir -p "$2"; OUT=$(cd "$2" && pwd); K=${3:-1}; PY=${PY:-python3}; ART=$(cd "$(dirname "$0")" && pwd)
 W=$(mktemp -d); trap 'rm -rf "$W"' EXIT; cd "$W"
@@ -11,21 +11,21 @@ cc() { g++ -Ofast -march=native -fopenmp "$ART/$1.cpp" -o "$1"; }
 pgm() { for f in "$@"; do "$PY" -c "import sys; from PIL import Image; Image.open(sys.argv[1]).save(sys.argv[2])" "$ART/$f.png" "$f.pgm"; done; }
 
 case $WHAT in
-king)  # 세종대왕: 0 노트북, 1 책과 웃는 얼굴
-  cc king; pgm tx
-  # 컴퓨터 화면: 노란 벽 앞. 바뀌는 곳(책, 얼굴, 손)만 따로 그려 붙인다
-  export FOV=.294 TAY=-1.24 SHX=-.168; Z=1120x1288
-  ./king 0 $Z "$(n 40)" w0.ppm tx.pgm .045; EMPTY=1 ./king 0 160x96 "$(n 300)" we.ppm tx.pgm .02
-  CROP=.56,.30,1,.80 ./king 1 $Z "$(n 40)" w1.ppm tx.pgm .045; CROP=.22,.12,.56,.52 ./king 1 $Z "$(n 44)" wf.ppm tx.pgm .045
-  CROP=0,.33,.27,.70 HANDS=1 ./king 0 $Z "$(n 40)" wn.ppm tx.pgm .045
-  ALPHA=1 ./king 0 $Z 4 m0.ppm tx.pgm .045; ALPHA=1 CROP=.56,.30,1,.80 ./king 1 $Z 4 m1.ppm tx.pgm .045; ALPHA=1 CROP=0,.33,.27,.70 HANDS=1 ./king 0 $Z 4 mn.ppm tx.pgm .045
-  i=0; for a in -.42 -.28 0 .28 .55; do ALPHA=1 HANDS=2 WAVE=$a CROP=0,.33,.31,.70 ./king 0 $Z "$(n 36)" vh$i.ppm tx.pgm .045; i=$((i+1)); done
-  # 휴대폰 화면: 바탕이 투명하다
-  export FOV=.255 TAY=-.6 SHX=-.13
-  for s in 0 1; do ALPHA=1 ./king $s 540x540 "$(n 56)" p$s.ppm tx.pgm .045; done; cp p1.ppm.f32 pf.ppm.f32; cp p1.ppm.a32 pf.ppm.a32
-  ALPHA=1 HANDS=1 CROP=0,.42,.28,.80 ./king 0 540x540 "$(n 56)" pn.ppm tx.pgm .045
-  i=0; for a in -.55 -.28 0 .28 .55; do ALPHA=1 HANDS=2 WAVE=$a CROP=0,.42,.32,.80 ./king 1 1000x1000 "$(n 30)" uh$i.ppm tx.pgm .045; i=$((i+1)); done
-  "$PY" "$ART/king.py" "$OUT" ;;
+robot)  # 로봇: 0 시치미 떼는 얼굴, 1 웃는 얼굴. 코는 따로 그려 화면에서 늘인다
+  cc robot; pgm tx
+  r() { ./robot "$1" "$2" "$3" "$4.ppm" tx.pgm "${5:-.045}" >/dev/null; }
+  # 컴퓨터 화면: 노란 벽 앞에 선 온몸(다리는 세로로 긴 창에서만 보인다). 웃는 얼굴은 바뀌는 곳만 그린다
+  export TAY=-1.02 SHX=-.04 FOV=.46541615 SHY=-.1838882 PART=0
+  EMPTY=1 r 0 160x327 "$(n 200)" we .02; r 0 1120x2288 "$(n 36)" w0; ALPHA=1 r 0 1120x2288 4 m0; CROP=.37,.083,.73,.286 r 1 1120x2288 "$(n 40)" w1
+  FOV=.262 SHY=0 SHX=-.4092 ALPHA=1 PART=3 NL=4.8 AP=.004 CROP=.25,.1,1,.4 r 0 1820x1288 "$(n 32)" ns
+  # 마지막 구역: 코가 짧고 왼쪽을 본다
+  export MIRROR=1 SHX=.04 FOV=.27176398 SHY=.00976398 PART=2 NL=.12
+  EMPTY=1 r 1 160x191 "$(n 200)" web .02; r 1 1120x1336 "$(n 36)" wb; ALPHA=1 r 1 1120x1336 4 mb
+  # 휴대폰: 바탕이 투명하고 왼쪽을 본다
+  export ALPHA=1 TAY=-.5 SHX=-.02 FOV=.22455556 SHY=.00955556
+  for s in 0 1; do PART=0 r $s 540x564 "$(n 48)" p$s; done; r 1 540x564 "$(n 48)" pb
+  FOV=.215 SHY=0 SHX=.388 PART=3 NL=4.8 AP=.004 CROP=0,.1,.75,.5 r 0 900x540 "$(n 40)" np
+  "$PY" "$ART/robot.py" "$OUT" ;;
 topics)  # 주제 구역 여섯 장: 4 가면, 3 연필, 1 2+2=5, 8·9·10 은 각각의 해결
   cc topics; pgm g5n g4n p3 p9
   for s in 4 3 1 8 9 10; do
@@ -43,6 +43,6 @@ mentor)  # 일정표의 멘토와 팀
   MENTOR=1 ME=-1 MX=2.62 MZ=-.4 MA=-2.2 ./crowd 1 1040x500 "$(n 70)" men.ppm .045
   ./crowd 0 104x50 "$(n 400)" floor.ppm .02
   "$PY" "$ART/mentor.py" "$OUT" ;;
-*) echo "king, topics, crowd, mentor 가운데 하나를 고르세요"; exit 1 ;;
+*) echo "robot, topics, crowd, mentor 가운데 하나를 고르세요"; exit 1 ;;
 esac
 ls -la "$OUT"
