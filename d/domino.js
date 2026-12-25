@@ -3,7 +3,7 @@ import { THREE, stage, paper, fillText, canvasTex, ptr, room } from '../lib.js';
 const S = 'AI SOLUTIONS·' + [...'AI-MADE PROBLEMS'].reverse().join('') + '·', N = S.length;
 export default { id: 'domino', eye: .6, still: 4.5, tone: '화이트', name: '도미노', idea: '끝없이 넘어지는 원형 도미노', light: 1,
   css: `background:#e9e7e3;color:#111`, cls: 'lt',
-  sub: `h1{font:900 clamp(58px,8.6vw,146px)/.8 Archivo;font-stretch:88%;letter-spacing:-.055em}`,
+  sub: `h1{font:900 var(--name,58px)/.8 Archivo;font-stretch:88%;letter-spacing:-.055em}`,
   make(c, el) {
     const at0 = room(el), tx = el.querySelector('.hero .t'), T = stage(c, { bg: '#e9e7e3', env: .8, fov: 24 }), A = Math.PI * 2 / N, R = 5, w = 1.55, h = 2, d = .22, b = .035, roughness = .55, ink = '#1b1a18', D = [], face = {};
     // 몸통. 모서리 깎인 면만 밝게 칠해, 겹쳐 누워도 한 장씩 갈라져 보인다
@@ -19,10 +19,10 @@ export default { id: 'domino', eye: .6, still: 4.5, tone: '화이트', name: '�
     T.sun(4.5, 8, 4, 2.6, 6.4).shadow.mapSize.set(1024, 1024); T.S.add(new THREE.AmbientLight('#fff', 1.4)); T.cam.near = 4;
     // 앞 도미노가 a 만큼 기울었을 때 뒤 도미노가 그 등에 기대는 각도. 간격이 가장 좁은 안쪽 모서리가 먼저 닿는다
     const gap = (R - w / 2) * Math.sin(A), lean = a => { const x = Math.cos(A) * Math.cos(a), y = Math.sin(a); return Math.atan2(y, x) + Math.asin((gap * Math.cos(a) - d - .01) / h / Math.hypot(x, y)); }, hit = lean(0); let was;
-    return { draw(t) { const r = at0(), q = r.tall, k = 6.2 + t * 3.75, L = Math.floor(k), u = k - L; let a = hit * (.75 + .25 * u) * u;
+    return { draw(t) { const r = at0(), q = r.tall, z = q || r.side && r.side.h > r.side.w, k = 6.2 + t * 3.75, L = Math.floor(k), u = k - L; let a = hit * (.75 + .25 * u) * u;
       // 물결 앞머리(L)부터 뒤로 가며 차례로 기대고, 스물네 개 뒤에서는 다시 일어선다
       for (let j = 0; j < N; j++) { const s = Math.max(0, j + u - 24) * 1.1; D[((L - j) % N + N) % N].rotation.x = a * Math.exp(-s) * (Math.cos(s) + Math.sin(s)); a = lean(a); }
       // 가로 화면에서는 글 오른쪽의 빈 자리에 맞춘다
-      if (r !== was) { was = r; const l = q ? 0 : tx.offsetLeft, x = q ? 0 : l + tx.offsetWidth; T.cam.zoom = 18 / T.frame({ x, y: r.y, w: r.w - x - l, h: r.h }, 13.4, q ? 12.2 : 9.75, .94); T.cam.updateProjectionMatrix(); }
-      const y = q ? -.57 : -.32; T.cam.position.setFromSphericalCoords(18, (q ? .52 : .84) + ptr.sy * .04, .1 + ptr.sx * .1 + Math.sin(t * .3) * .05).y += y; T.cam.lookAt(0, y, 0); T.draw(); }, free: T.free };
+      if (r !== was) { was = r; const l = q ? 0 : tx.offsetLeft, x = q ? 0 : l + tx.offsetWidth + (r.side ? r.w * .016 : 0); T.cam.zoom = 18 / T.frame({ x, y: r.y, w: r.w - x - l, h: r.h }, 13.4, z ? 12.2 : 9.75, .94); T.cam.updateProjectionMatrix(); }
+      const y = z ? -.57 : -.32; T.cam.position.setFromSphericalCoords(18, (z ? .52 : .84) + ptr.sy * .04, .1 + ptr.sx * .1 + Math.sin(t * .3) * .05).y += y; T.cam.lookAt(0, y, 0); T.draw(); }, free: T.free };
   } };

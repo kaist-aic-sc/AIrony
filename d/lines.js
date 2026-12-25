@@ -10,7 +10,7 @@ const G = {
 };
 export default { id: 'lines', tone: '흑백 반반', name: '줄무늬', idea: '선 굵기가 바뀌면서 ‘문제’가 ‘해답’으로 변하는 화면', light: 1, still: 2,
   css: `background:#fff;color:#0a0a0a`, cls: 'bar',
-  sub: `h1{font:850 clamp(52px,3.6vw,58px)/.9 Archivo;font-stretch:110%;letter-spacing:-.05em}.t{padding-top:18px;background:none}`,
+  sub: `h1{font:850 var(--name,52px)/.9 Archivo;font-stretch:110%;letter-spacing:-.05em}.t{padding-top:calc(var(--u,7.2px)*2.5);background:none}`,
   make(c, el) {
     const gl = gl2(c), Q = quad(gl), at0 = room(el), txt = el.querySelector('.hero .t'); let A, B, key;
     // 검은 줄의 굵기 W 만으로 그린다. 글자와 검은 반쪽은 굵고, 둘이 겹치면 다시 가늘다. 3.3초 멈췄다가 1.3초 동안 왼쪽부터 바뀐다

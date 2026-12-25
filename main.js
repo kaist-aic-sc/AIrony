@@ -1,4 +1,4 @@
-import { ptr, calm, room } from './lib.js';
+import { ptr, calm, room, slim } from './lib.js';
 import { body, hero, nav, wire } from './pages.js';
 const ids = ['mobius', 'solid', 'switch', 'snow', 'domino', 'yarn', 'lines', 'chrome', 'stairs', 'filings', 'captcha', 'hand', 'fire', 'posters', 'scan', 'pencil'];
 const rough = ['pencil0', 'ext', 'crack', 'zipper', 'vacuum', 'plug', 'bricks']; // 초안. 나머지 초안은 draft/list.js 에 있다
@@ -13,13 +13,12 @@ const pic = d => `<picture><source media="(max-width:600px)" srcset="thumb/${d.i
 const tile = ([d, ...v]) => `<div><a href="#${d.id}">${pic(d)}<b>${d.no}. ${d.name}</b><span>${d.idea.replace(/’(?=[가-힣])/g, '’\u2060')}</span><em>${d.tone}</em></a>${v.length ? `<p>${v.map(x => `<a href="#${x.id}" title="${x.name}">${pic(x)}<b>${x.no}</b></a>`).join('')}</p>` : ''}</div>`;
 const done = G.filter(([d]) => ids.includes(d.id)); list.innerHTML = done.map(tile).join(''); $('#rough').innerHTML = G.slice(done.length).map(tile).join('');
 if (location.hash === '#draft') $('#draft').scrollIntoView();
-const slim = matchMedia('(max-width:600px)');
 let unwire = null, holes = [], cur = null, api = null, el = null, cv = null, free = null, clock = 0, last = 0, raf = 0, stop = 0, listY = 0;
 function close() { cancelAnimationFrame(raf); unwire?.(); unwire = null; if (api) { api.free ? api.free() : cv.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext(); } api = null; view.querySelector('.stage,.page')?.remove(); cur = null; }
 function open(i) {
-  close(); cur = i; const d = D[i]; $('#nm').textContent = `${d.no}. ${d.name}`; if (d.page) return frame(d); el = document.createElement('section'); el.className = 'stage ' + d.cls + (d.light ? ' light' : ''); el.id = 's-' + d.id;
+  close(); cur = i; const d = D[i]; $('#nm').textContent = `${d.no}. ${d.name}`; if (d.page) return frame(d); el = document.createElement('section'); el.className = 'stage ' + d.cls + (d.named ? ' named' : '') + (d.light ? ' light' : ''); el.id = 's-' + d.id;
   el.innerHTML = `<canvas></canvas><div class="pg" tabindex="0"><div class="hero">${hero(d)}</div>${nav(d)}${body(d.id)}</div>`;
-  view.prepend(el); unwire = wire(el); holes = [...el.querySelectorAll('.hero,.win,.pic,.end')]; ptr.el = cv = el.firstElementChild; free = room(el); el.querySelector('.pg').focus({ preventScroll: true });
+  view.prepend(el); unwire = wire(el); holes = [...el.querySelectorAll('.hero,.win,.pic,.end')]; ptr.el = cv = el.firstElementChild; free = room(el); place(); el.querySelector('.pg').focus({ preventScroll: true });
   try { api = d.make(cv, el); } catch (e) { console.error(e); el.classList.add('nogl'); api = { draw() {}, free() {} }; }
   clock = 0; last = 0; if (!calm) { raf = requestAnimationFrame(loop); return; }
   still(); el.querySelector('.pg').addEventListener('scroll', () => place() && step(1 / 60), { passive: true }); if (d.play) el.addEventListener('click', () => { stop = clock + d.play; last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); });
@@ -31,11 +30,12 @@ function frame(d) {
     // 안에서 메뉴를 누를 때마다 방문 기록이 쌓이면 뒤로 가기가 여러 번 헛돈다
     w.addEventListener('click', c => { const a = c.target.closest?.('a[href^="#"]'); if (a && !c.defaultPrevented) { c.preventDefault(); w.location.replace(a.href); } }); };
 }
-// 휴대폰에서는 그림을 뒤에 고정하지 않고 지금 보이는 칸에 넣는다. 글과 함께 움직여 서로 겹치지 않고, 칸 가운데에 그림이 온다.
+// 그림을 뒤에 고정하지 않고 지금 보이는 칸에 넣는다. 글과 함께 움직여 서로 겹치지 않는다.
+// 휴대폰은 본문 중간과 끝의 칸에 그림 일부를 칸 가운데에 맞춰 보여 주고, 넓은 화면은 첫 화면과 맨 끝에 그림 전체를 보여 준다.
 function place() {
-  const d = D[cur]; if (d.box) return false; let to = el, y = '';
-  if (slim.matches) { const near = x => { const r = x.getBoundingClientRect(); return r.height && r.bottom > -200 && r.top < innerHeight + 200; };
-    to = holes.find(x => !x.matches('.end') && near(x)) ?? (cv.parentNode === el ? holes[0] : cv.parentNode); if (to !== holes[0]) { const r = free(); y = Math.round(to.clientHeight / 2 - r.y - r.h * (d.eye ?? .5)) + 'px'; } }
+  const d = D[cur]; if (d.box) return false; const near = x => { const r = x.getBoundingClientRect(); return r.height && r.bottom > -200 && r.top < innerHeight + 200; };
+  const to = holes.find(x => !(slim.matches && x.matches('.end')) && near(x)) ?? (cv.parentNode === el ? holes[0] : cv.parentNode); let y = '';
+  if (slim.matches && to !== holes[0]) { const r = free(); y = Math.round(to.clientHeight / 2 - r.y - r.h * (d.eye ?? .5)) + 'px'; }
   if (cv.parentNode === to && cv.style.top === y) return false; if (cv.parentNode !== to) to.prepend(cv); cv.style.top = y; return true;
 }
 // 움직임 줄이기 설정에서는 시안마다 정한 시각(still)의 한 장면만 그린다

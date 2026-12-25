@@ -32,7 +32,7 @@ function block(A, B, right) {
 }
 export default { id: 'solid', still: 1.5, tone: '화이트', name: '돌아가는 글자', idea: '앞에서 보면 ‘문제’, 옆에서 보면 ‘해답’인 입체 글자', light: 1,
   css: `background:#dcdad5;color:#0b1a4a`, cls: 'split',
-  sub: `h1{font:800 clamp(52px,4.6vw,76px)/.9 Archivo;font-stretch:100%;letter-spacing:-.045em}`,
+  sub: `h1{font:800 var(--name,52px)/.9 Archivo;font-stretch:100%;letter-spacing:-.045em}`,
   make(c, el) {
     const at0 = room(el), T = stage(c, { bg: '#dcdad5', fov: 11 }), tx = el.querySelector('.hero .t'), ln = tx.querySelector('.ln'); T.R.toneMapping = THREE.NoToneMapping; T.cam.near = 5;
     const G = [block(L.문, L.해), block(L.제, L.답, 1)], s = new THREE.DirectionalLight('#fff', 1.7); s.position.set(-1.2, 5, 5); T.S.add(...G, s, new THREE.HemisphereLight('#fff', '#bcc8ff', 2.2));

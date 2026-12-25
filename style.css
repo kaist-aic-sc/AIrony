@@ -70,7 +70,7 @@ footer{position:relative;display:flex;flex-wrap:wrap;gap:8px 32px;padding:28px v
 .t-flip span{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,2vw,34px);backface-visibility:hidden;border-radius:var(--r)}.t-flip .f{background:var(--ink);color:var(--inkon)}.t-flip .k{background:var(--k,var(--f2));color:var(--ko,var(--b2));transform:rotateY(180deg)}.t-flip b{font:var(--hf);font-size:clamp(28px,3.5vw,58px);letter-spacing:var(--hs)}.t-flip .k b{font-size:19px;letter-spacing:-.02em;line-height:1.3;font-family:"Gothic A1"}.t-flip i{font-size:clamp(17px,1.45vw,22px);line-height:1.45}.t-flip .k i{font-size:clamp(20px,2.1vw,33px);font-weight:700;letter-spacing:-.04em;line-height:1.32}.t-flip button[aria-pressed=true]{transform:rotateY(180deg)}.t-flip .f i{margin-top:auto}.t-flip em{margin-top:14px;font-style:normal;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px}@media(hover:hover){.t-flip li:hover button{transform:rotateY(180deg)}}
 /* 안내 */
 .j-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}.j-cols>div{border-top:var(--ln);padding-top:18px}.j-cols h3{font-weight:500;font-size:17px}.j-cols b{display:block;margin:clamp(24px,4vw,64px) 0 10px;font-size:clamp(24px,2.3vw,37px);line-height:1.2;letter-spacing:-.05em}
-.j-nums{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:40px 24px}.j-nums>div{min-width:min-content}.j-nums p{max-width:17em}.j-nums strong i{font:700 .42em/1 "Gothic A1";letter-spacing:0;margin-left:.06em}.j-nums h3{margin-bottom:14px}.j-nums strong{display:block;font:var(--hf);font-size:clamp(50px,7.4vw,124px);line-height:1;letter-spacing:var(--hs);white-space:nowrap;margin-bottom:20px}
+.j-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 24px}.j-nums>div{min-width:min-content}.j-nums p{max-width:17em}.j-nums strong i{font:700 .42em/1 "Gothic A1";letter-spacing:0;margin-left:.06em}.j-nums h3{margin-bottom:14px}.j-nums strong{display:block;font:var(--hf);font-size:clamp(50px,7.4vw,124px);line-height:1;letter-spacing:var(--hs);white-space:nowrap;margin-bottom:20px}
 .j-text{font-size:clamp(26px,3.7vw,60px);line-height:1.42;letter-spacing:-.05em;font-weight:500;max-width:22em}.j-text b{color:var(--hl,inherit);font-weight:900;white-space:nowrap}
 .j-check{display:grid;grid-template-columns:1fr 1fr;gap:12px}.j-check li{position:relative;padding:22px 24px 22px 78px;background:var(--p1,#fff);color:#111}.j-check li::before{content:"";position:absolute;left:24px;top:24px;width:34px;height:34px;border-radius:50%;background:var(--ac)}.j-check li::after{content:"";position:absolute;left:37px;top:31px;width:8px;height:15px;border:solid var(--ao);border-width:0 3px 3px 0;transform:rotate(42deg)}.j-check b{display:block;font-size:clamp(21px,2.1vw,32px);letter-spacing:-.05em;line-height:1.3}
 /* 일정 */
@@ -128,3 +128,39 @@ footer{position:relative;display:flex;flex-wrap:wrap;gap:8px 32px;padding:28px v
 @media(max-width:349px){.go{gap:8px}.go p{font-size:14px;letter-spacing:-.04em}.go b{white-space:nowrap}.go .cta{padding:0 12px;font-size:16px}}
 /* WebGL을 쓸 수 없을 때는 숨겨 둔 제목을 글자로 보여 준다 */
 .nogl .hid{position:static;width:auto;height:auto;clip-path:none;font:850 clamp(60px,9vw,150px)/1 Archivo,sans-serif;letter-spacing:-.05em}.nogl :is(.box,.tip){display:none!important}
+
+/* ---------- 넓은 화면 ---------- */
+/* 세로로 긴 창(휴대폰의 '데스크톱 사이트')에서도 가로로 넓은 첫 화면이 되게 높이를 폭에 묶는다.
+   첫 화면 글은 모두 --u 의 배수다. 폭을 따라 함께 커지고, 창이 낮으면 함께 줄어 넘치지 않는다. */
+@media(min-width:601px){
+.stage{--hh:min(100vh - 56px,72vw);--u:min(var(--hh)/45,1.28vw,max(.54vw + 7px,.9vw + 1.8px));--nv:calc(var(--u)*3 + 40px);--name:calc(var(--u)*var(--nu,9.5));--line:calc(var(--u)*var(--lu,3));--s:max(16px,var(--u)*1.45 + 1px);--tw:max(318px,var(--u)*31)}
+@supports(height:1svh){.stage{--hh:min(100svh - 56px,72vw)}}
+.hero{height:var(--hh)}
+.top{height:var(--nv);padding:0 var(--g);font-size:max(16px,var(--u)*.9 + 8px)}.top b{font-size:calc(var(--u)*1.1 + 13px)}.mn{margin-right:-12px}
+.tip{top:0;height:var(--nv);display:flex;align-items:center;font-size:max(16px,var(--u)*.9 + 8px)}.named .tip{left:calc(var(--g) + var(--u)*3.7 + 62px)}
+/* 글은 왼쪽 가운데, 그림은 그 오른쪽 */
+.stage .t{inset:var(--nv) auto calc(var(--g)*.8) var(--g);height:fit-content;margin:auto 0;text-align:left}.stage .t h1{margin-bottom:calc(var(--u)*1.9)}
+.ln,.hid+.ln{font-size:var(--line);line-height:1.3}
+.stage .go{margin-top:calc(var(--u)*1.3);gap:calc(var(--u)*1.6);font-size:var(--s);text-align:left}.go p{white-space:nowrap}.go .cta{min-height:calc(var(--s)*1.9 + 22px);padding:0 calc(var(--u)*1.9);font-size:var(--s)}
+/* 그림이 이름이거나 가로로 긴 시안은 그림을 폭 가득 놓고, 글을 그 아래 한 줄로 편다 */
+.named{--lu:3.6;--s:max(16px,var(--u)*1.6 + 2px)}:is(.split,.bar):not(.named){--nu:8.4}
+.stage:is(.named,.split,.bar) .t{inset:auto 0 0;margin:0;padding:calc(var(--u)*1.5) var(--g) calc(var(--g)*.9);display:flex;align-items:flex-end;gap:calc(var(--u)*2.4)}.stage:is(.named,.split,.bar) :is(h1,.ln){flex:none;margin:0;text-align:left}.stage:is(.named,.split,.bar) .go{margin:0 0 0 auto}
+/* 맨 끝은 첫 화면과 같은 크기로 그림 전체를 다시 보여 준다. 메뉴가 없으니 그 자리만 덜어 낸다 */
+.win{display:none}.end>:not(canvas){position:relative}.end canvas{inset:auto 0 0;height:var(--hh)}
+.stage .end{height:calc(var(--hh) - var(--nv)*.7);padding:calc(var(--nv)*.3) var(--g) calc(var(--g)*.8);justify-content:center;background:none}.stage .end h2{max-width:5.2em;margin:0 0 .3em;font-size:calc(var(--u)*6.8*var(--hz,1));line-height:1.08}.end :is(p,.cta){flex:none;white-space:nowrap}.end p{font-size:max(16px,var(--u)*1.7);margin:0 0 calc(var(--u)*1.7)}.end .cta{min-height:calc(var(--s)*2 + 26px);padding:0 calc(var(--u)*2.3);font-size:calc(var(--s)*1.08)}
+.stage:is(.named,.split,.bar) .end{flex-flow:row;align-items:flex-end;justify-content:flex-start;gap:calc(var(--u)*2.4);padding:0 var(--g) calc(var(--g)*.9)}.stage:is(.named,.split,.bar) .end h2{max-width:none;margin:0 auto 0 0;font-size:calc(var(--u)*5.8*var(--hz,1))}.stage:is(.named,.split,.bar) .end p{margin:0 0 calc(var(--u)*1.1)}
+/* 본문: 보통 글은 --p, 작은 글은 --q. 아래 em 은 모두 --p 의 배수다 */
+.stage{--p:clamp(19px,.55vw + 14.5px,28px);--q:calc(var(--p)*.86)}
+.sec,footer{font-size:var(--p)}.sec{--sp:clamp(64px,8.5vw,150px);padding:var(--sp) var(--g)}.sec h2{margin-bottom:clamp(32px,4vw,64px);font-size:calc(clamp(48px,4.4vw + 22px,112px)*var(--hz,1))}
+.sec :is(.j-nums,.p-names,.p-grid) h3{font-size:1em}.sec small,.sec :is(.s-cols,.s-rows,.s-tiles,.s-path) h3 small,.sec :is(.s-rows,.s-tabs) span,.t-flip em,footer{font-size:var(--q)}
+.intro{font-size:1.12em;margin-bottom:clamp(36px,4vw,64px)}
+.t-rows li,.t-flip i,.s-cols li{font-size:1em}.t-rows b{font-size:min(1.75em,3.7vw)}.t-big div,.t-two p:first-child{font-size:1.04em}.t-two p,.t-flip .k i{font-size:1.32em}.t-rows li,.t-two p,.s-rows span{text-wrap:balance}.t-two p:first-child small{font-size:1.65em}.t-flip b{font-size:clamp(28px,4.2vw,64px)}.t-flip i{text-wrap:balance}.t-flip .k b{font-size:1em}
+.j-nums{column-gap:2.2em}.j-nums p{text-wrap:balance}/* 옆 칸 글과 한 문장처럼 이어 읽히지 않게 벌린다 */.j-cols h3{font-size:.92em}.j-check b{font-size:1.4em}
+.s-rows li,.s-tabs li,.s-path li,.s-tabs h3{font-size:1.08em}.s-rows li{grid-template-columns:minmax(4.2em,.6fr) 1.5fr 1.5fr}/* 셋째 칸이 좁으면 브라우저에 따라 글이 두 줄이 된다 */.s-time article{grid-template-columns:clamp(150px,10.4vw,266px) minmax(0,1fr)}.s-time h3{font-size:clamp(56px,3.9vw,100px)}.s-time h3 small{font-size:max(17px,.3em)}.s-time li{font-size:clamp(16px,1.15vw,28px)}.s-time li small{font-size:1em}.s-tiles li b{font-size:1em}.sec .tb small{font-size:max(var(--q),.3em)}
+.g-bars li{font-size:1.25em}.g-huge{gap:24px 12px}.g-huge span,.g-stack span,.g-rise span{font-size:1.05em}
+.p-grid div{font-size:1.1em}.faq summary{font-size:1.14em}.ask h2{max-width:4.8em;text-wrap:wrap}
+/* 바탕색이 같은 구역이 이어지면 위아래 여백이 두 번 겹친다. 메뉴로 내려왔을 때는 앞 구역의 여백만큼 위를 남겨 제목이 창 끝에 붙지 않게 한다 */
+.tone-a+.tone-a,.tone-b+.tone-b,.tone-c+.tone-c,.tone-a+.win+.tone-a,.tone-b+.win+.tone-b,.tone-c+.win+.tone-c{padding-top:0;scroll-margin-top:var(--sp)}
+}
+/* 이름, 소개, 날짜가 한 줄에 다 들어가지 않는 폭에서는 이름 옆에 소개와 날짜를 두 줄로 쌓는다. 낮고 긴 창은 글도 작아 한 줄에 들어간다 */
+@media(min-width:601px) and (max-width:1399px) and (max-aspect-ratio:199/100){.stage:is(.split,.bar):not(.named) .t{display:grid;grid-template-columns:1fr auto;gap:calc(var(--u)*1.3) 20px}.stage:is(.split,.bar):not(.named) .go{margin:0}.stage:is(.named,.split,.bar) .end h2{font-size:min(var(--u)*5.2,11vw - 35px)}}

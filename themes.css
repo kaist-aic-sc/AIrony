@@ -31,9 +31,8 @@
 #s-lines{--bg:#fff;--fg:#0a0a0a;--b2:#0a0a0a;--f2:#fff;--ac:#0a0a0a;--ao:#fff;--hf:900 clamp(40px,6.4vw,106px)/1.05 "Gothic A1",sans-serif;--ln:3px solid currentColor}
 #s-lines .g-bars li{--bar:repeating-linear-gradient(90deg,#0a0a0a 0 calc(var(--v)*.22px),#0000 calc(var(--v)*.22px) 9px)}#s-lines .sec::before{content:"";position:absolute;inset:0 0 auto;height:56px;background:repeating-linear-gradient(90deg,currentColor 0 2px,#0000 2px 9px)}#s-lines .tone-b::before{background:repeating-linear-gradient(90deg,currentColor 0 6px,#0000 6px 9px)}
 #s-lines .s-time li{background:repeating-linear-gradient(90deg,#0a0a0a 0 1px,#0000 1px 7px);color:#0a0a0a}#s-lines .s-time li>*{background:#fff;display:table;padding:2px 6px}#s-lines .p-grid div{background:none;box-shadow:0 0 0 2px}#s-lines .bar .t{color:#0a0a0a}
-#s-lines .end h2,#s-lines .end p{background:#fff;padding:6px 0;margin:0}#s-lines .end p{padding-bottom:16px}
 #s-lines .s-time small{opacity:1}#s-lines .s-time li{padding:12px 3px}#s-lines .s-time li>*{padding:2px 4px}
-@media(max-width:600px){#s-lines .sec{padding-top:104px}#s-lines .s-time li{background:none;border-top:3px solid;padding:12px 0}#s-lines .s-time li>*{background:none;display:block;padding:0}}
+@media(max-width:600px){#s-lines .end h2,#s-lines .end p{padding:6px 0;margin:0}#s-lines .end p{padding-bottom:16px}#s-lines .sec{padding-top:104px}#s-lines .s-time li{background:none;border-top:3px solid;padding:12px 0}#s-lines .s-time li>*{background:none;display:block;padding:0}}
 /* 8 녹는 글자 */
 #s-chrome{--bg:#0b0c0e;--fg:#e9ecee;--b2:#c9ced2;--f2:#0b0c0e;--ac:#e9ecee;--ao:#0b0c0e;--b3:#ff5b24;--f3:#0b0c0e;--r:44px;--hf:400 clamp(40px,6vw,100px)/1.1 "Bagel Fat One",sans-serif;--hs:-.03em;--nf:400 1em/1 "Bagel Fat One",sans-serif;--k:#ff5b24;--ko:#0b0c0e;--ln:1px solid #8888}
 #s-chrome .sec time{font-family:Archivo;font-weight:700}#s-chrome .t-flip .f{background:#1b1e22;color:#e9ecee;box-shadow:inset 0 2px 0 #fff3,inset 0 -30px 60px #0008}
@@ -45,14 +44,12 @@
 @media(max-width:900px){#s-stairs .s-tiles li{margin:0;box-shadow:none;min-height:150px}}
 @media(max-width:600px){#s-stairs .s-tiles li{min-height:0;border-top-width:8px;margin-left:calc(var(--i)*10px)}#s-stairs .s-tiles ol{gap:0}#s-domino .s-tiles li b::before{display:none}#s-domino .s-tiles time{margin:0}}
 #s-stairs .s-tiles li small{opacity:1}#s-stairs .g-rise li.in{height:calc(var(--v)/30*100%)}
-@media(max-aspect-ratio:6/5){#s-stairs .hero .t{top:88px;bottom:auto}}
-@media(max-width:600px){#s-stairs .hero .t{top:26px}}
-#s-posters .hero .t{background:#101010;color:#f0ede6}@media(min-width:601px){#s-posters .hero .t{padding-bottom:38px}#s-posters .hero .ln{text-align:left}}
+@media(max-width:600px){#s-stairs .hero .t{top:26px}}@media(max-width:600px) and (max-aspect-ratio:6/5){#s-stairs .hero .t{bottom:auto}}
+#s-posters .hero .t{background:#101010;color:#f0ede6}
 
 /* 10 철가루 */
 #s-filings{--bg:#0c0d0f;--fg:#e8e9ea;--b2:#d4d6d9;--f2:#0c0d0f;--ac:#e8e9ea;--ao:#0c0d0f;--hf:900 clamp(38px,5.6vw,92px)/1.12 "Gothic A1",sans-serif;--ln:1px solid #8a8d92}
 #s-filings .g-bars{--bar:repeating-linear-gradient(105deg,currentColor 0 3px,#0000 4px 10px)}#s-filings .t-two p:first-child{background:#191b1e}
-@media(min-width:901px) and (min-aspect-ratio:1/1){#s-filings .end{--eb:calc(clamp(43px,6.3vw,104px) + 112px);display:grid;grid-template-columns:1fr auto;align-content:end;align-items:end;gap:0 32px}#s-filings .end p{grid-row:2;margin:0}#s-filings .end .cta{grid-area:1/2/3/3}}
 /* 11 캡차 */
 #s-captcha{--bg:#f1f0ee;--fg:#111;--b2:#1c4dff;--f2:#fff;--ac:#111;--ao:#fff;--b3:#111;--f3:#fff;--ink2:#fff;--k:#111;--ko:#fff;--p1:#fff;--hf:900 clamp(36px,5vw,82px)/1.14 "Gothic A1",sans-serif;--ln:2px solid currentColor}
 #s-captcha .s-cols article{background:#fff;color:#111;padding:24px;box-shadow:12px 12px 0 #111}#s-captcha .plan{background:#d9e0f7;color:#111}#s-captcha .g-stack{padding:10px;background:#fff;gap:10px}#s-captcha .g-stack li{background:#111;color:#fff}#s-captcha .g-stack li:nth-child(-n+2){background:#1c4dff}#s-captcha .p-grid div{background:#fff2}#s-captcha .p-grid{gap:8px}#s-captcha .with .p-grid div{background:#fff;box-shadow:0 0 0 1px #111}
@@ -67,7 +64,7 @@
 /* 14 뜯긴 벽보 */
 #s-posters{--bg:#f0ede6;--fg:#101010;--b2:#101010;--f2:#f0ede6;--ac:#d62b14;--ao:#fff3ea;--ink2:#f0ede6;--hf:400 clamp(43px,7.4vw,124px)/1.08 "Black Han Sans",sans-serif;--hs:-.01em;--nf:900 1em/1 Archivo;--ln:4px solid currentColor}
 #s-posters .sec::before{content:"";position:absolute;inset:-14px -20px auto;height:34px;background:inherit;filter:url(#torn);box-shadow:0 -5px 0 #fff}#s-posters .s-tiles li{transform:rotate(calc((var(--i) - 2)*.9deg))}#s-posters .s-tiles li{color:#101010}#s-posters .s-tiles li:nth-child(even){transform:rotate(calc((2 - var(--i))*1.1deg))}#s-posters .g-stack li:nth-child(even){background:#d62b14;color:#fff3ea}
-#s-posters .end h2{background:#101010;color:#f0ede6;padding:8px 16px;margin:0 0 14px}#s-posters .end p{color:#101010}
+@media(max-width:600px){#s-posters .end h2{background:#101010;color:#f0ede6;padding:8px 16px;margin:0 0 14px}#s-posters .end p{color:#101010}}
 #s-posters .s-tiles small{opacity:1}
 /* 15 스캔 오류 */
 #s-scan{--bg:#0a0b0a;--fg:#f0f2ec;--b2:#dfe6da;--f2:#0a0b0a;--ac:#c9ffd6;--ao:#0a0b0a;--ink2:#0a0b0a;--hf:900 clamp(40px,6vw,100px)/1.1 "Gothic A1",sans-serif;--ln:1px solid #7f8a80}
@@ -81,7 +78,7 @@
 
 #s-switch .end h2,#s-switch .end p{color:#e9e7e3}
 /* 좁은 화면의 시간표: 시간 비례 막대 대신 칸으로 줄바꿈 */
-@media(min-width:601px) and (max-width:1300px){.s-time{overflow:visible}.s-time article{grid-template-columns:150px minmax(0,1fr)}.s-time h3{position:static}.s-time ol{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.s-time li{grid-column:auto;padding:12px 9px;font-size:17px}}
+@media(min-width:601px) and (max-width:1400px){.s-time{overflow:visible}.s-time article{grid-template-columns:150px minmax(0,1fr)}.s-time h3{position:static}.s-time ol{grid-template-columns:repeat(auto-fill,minmax(max(140px,19.4%),1fr))}.s-time li{grid-column:auto;padding:12px 9px;font-size:18px}}
 #s-captcha .end{height:auto;padding-top:clamp(72px,10vw,150px)}
 @media(max-width:600px){#s-hand :is(.tone-b,.tone-c){padding-top:112px}#s-mobius .end h2{max-width:none}#s-captcha .pic{display:none}#s-captcha .end{padding-top:72px}:is(#s-solid,#s-lines,#s-pencil0,#s-ext,#s-crack,#s-zipper,#s-vacuum,#s-plug,#s-bricks) :is(.win,.pic){height:calc(100vh - 285px);height:calc(100svh - 285px)}}
 /* 글이 위에 있는 두 시안은 아래쪽을 그림이 채운다 */
@@ -96,5 +93,11 @@
 #s-vacuum{--bg:#9fd4f7;--fg:#0d1420;--b2:#0d1420;--f2:#9fd4f7;--ac:#0d1420;--ao:#ffffff}
 #s-plug{--bg:#ff5a1f;--fg:#140a05;--b2:#140a05;--f2:#ff5a1f;--ac:#140a05;--ao:#ff5a1f}
 #s-bricks{--bg:#efeee9;--fg:#15151a;--b2:#15151a;--f2:#efeee9;--ac:#15151a;--ao:#ffffff}
-/* 금과 거품이 메뉴 글자를 지나가도 읽히게 */
-@media(min-width:601px){:is(#s-plug,#s-ext) .top .mn{background:var(--bg)}}
+
+/* ---------- 넓은 화면 ---------- */
+/* --nu: 이름의 폭을 그 아래 날짜 줄의 폭과 맞춘다. 글꼴마다 폭이 달라 크기도 다르다. --hz: 구역 제목의 배율 */
+#s-mobius{--nu:8.7}#s-switch{--nu:9.7}#s-domino{--nu:10}#s-stairs{--nu:8}#s-captcha{--nu:11.4}#s-hand{--nu:12.6}#s-lines{--nu:7.65}
+:is(#s-mobius,#s-hand,#s-lines){--hz:1.1}#s-posters{--hz:1.2}#s-yarn{--hz:.92}
+@media(min-width:601px){#s-lines .sec{padding-top:calc(56px + clamp(48px,6vw,104px));scroll-margin-top:0}#s-posters .end{color:#f0ede6}/* 첫 화면과 첫 구역은 바탕색이 같아 찢긴 선만 덩그러니 남는다 */#s-posters .top+.sec::before{display:none}/* 계단 기둥이 딛고 설 바닥 */#s-stairs footer{background:var(--b2);color:var(--f2)}/* 손목이 올라오는 자리. 선이 없으면 바탕색이 같은 다음 칸에서 손목이 잘린 것처럼 보인다 */#s-hand :is(.theme,footer){border-top:var(--ln)}/* 그림이 없는 끝은 한 줄로 */#s-captcha .end{flex-flow:row;align-items:flex-end;gap:calc(var(--u)*2.4)}#s-captcha .end h2{max-width:none;margin:0 auto 0 0;font-size:min(var(--u)*5.2,11vw - 35px)}#s-captcha .end p{margin:0 0 calc(var(--u)*1.1)}}
+/* 지퍼의 천은 첫 화면 끝까지 깔린다. 바탕색이 같은 옆 구역에 닿는 위아래에서만 바탕색으로 서서히 묻는다 */
+@media(min-width:601px){#s-zipper{--no:color-mix(in srgb,var(--bg) 0%,transparent)}#s-zipper :is(.hero,.end)::after,#s-zipper .end::before{content:"";position:absolute;inset:auto 0 0;height:9%;background:linear-gradient(0deg,var(--bg),var(--no));pointer-events:none}#s-zipper .end::before{inset:0 0 auto;height:12%;z-index:1;background:linear-gradient(var(--bg),var(--no))}#s-zipper :is(.t,.end>:not(canvas)){z-index:1}}

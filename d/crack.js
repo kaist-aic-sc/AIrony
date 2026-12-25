@@ -53,7 +53,7 @@ float gl=heal*exp(-abs(r-F)*6.5);c+=vec3(1.)*gl*(k==0?.25:.12+1.1*(1.-smoothstep
 C=vec4(c,1.-smoothstep(-px,px,o));}`;
 
 export default { id: 'crack', still: 1.5, play: 3, tone: '화이트', name: '유리 깨는 버튼', idea: '누르면 유리를 깨뜨리고, 또 누르면 도로 붙이는 AI 버튼', css: `background:#e6ecef;color:#121417`, cls: '',
-  sub: `touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;h1{font:850 clamp(52px,5.4vw,92px)/.85 Archivo;letter-spacing:-.055em}`,
+  sub: `touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;h1{font:850 var(--name,52px)/.85 Archivo;letter-spacing:-.055em}`,
   make(c, el) {
     const T = stage(c, { fov: 22, bg: '#e6ecef', env: .9 }), { S, cam } = T, free = room(el), hero = el.querySelector('.hero'), list = shards(), N = list.length;
     // 조각마다 변(법선, 거리, 굵기) 여덟 칸과 기울기, 중심을 표로 넘긴다
@@ -97,7 +97,7 @@ export default { id: 'crack', still: 1.5, play: 3, tone: '화이트', name: '유
       // 조각: 금이 지나가면 튀어 어긋나고, 돌아오면 제자리에 맞물린다
       list.forEach((s, i) => { if (!i) return; const r = Math.hypot(s.c.x, s.c.y), to = F > r ? 1 : 0; for (let j = 0; j < 6; j++) { V[i] += ((to - D[i]) * (to ? 700 * s.go : 3200) - V[i] * (to ? 20 : 95)) * h; D[i] += V[i] * h; } if (!to && D[i] < .002) D[i] = V[i] = 0; U.D.value[i] = D[i]; });
       shake *= Math.exp(-dt * 9); U.F.value = F; U.heal.value = mode ? 0 : Math.min(1, F * 2); U.wave.value = wave; U.press.value = clamp(depth); U.look.value.set(ptr.sx * .5, ptr.sy * .3);
-      const r = free(), tilt = .44, d = r.tall ? T.frame({ ...r, y: r.y - r.h * .02 }, W, H, .91) : T.frame({ ...r, x: c.clientWidth * .36, w: c.clientWidth * .62 }, W, H * .93, .88);
+      const r = free(), tilt = .44, d = r.tall ? T.frame({ ...r, y: r.y - r.h * .02 }, W, H, .91) : T.frame(r.side || { ...r, x: c.clientWidth * .36, w: c.clientWidth * .62 }, W, H * .93, .88);
       cam.position.set(0, -Math.sin(tilt) * d, Math.cos(tilt) * d); cam.lookAt(0, 0, 0); cam.rotateZ(Math.sin(t * 71) * shake * .012); cam.position.x += Math.sin(t * 83) * shake * .06; cam.position.y += Math.cos(t * 67) * shake * .06; T.draw();
     }, free() { for (const k of ['pointerup', 'pointercancel']) removeEventListener(k, up); T.free(); } };
   } };

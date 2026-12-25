@@ -5,7 +5,7 @@ const BG = '#13204a', CX = -1.62, V = (x, y, z = 0) => new THREE.Vector3(x, y, z
 const FIRE = .3, SHOCK = 1.2, FOAM = 1.5, CLEAN = 2.75, FADE = 4.45, END = 5.4;
 const NF = 17, NB = 446, AUTO = 200;
 export default { id: 'ext', still: 1.5, play: 4, tone: '남색', name: '불 뿜는 소화기', idea: '불을 뿜었다가 제 거품으로 끄는 AI 소화기', css: `background:${BG};color:#ffffff`, cls: '',
-  sub: `touch-action:pan-y;h1{font:850 clamp(52px,5.4vw,92px)/.85 Archivo;letter-spacing:-.055em}`,
+  sub: `touch-action:pan-y;h1{font:850 var(--name,52px)/.85 Archivo;letter-spacing:-.055em}`,
   make(c, el) {
     let sd = 7; const rnd = (a = 0, b = 1) => { sd = (sd * 16807) % 2147483647; return a + (b - a) * sd / 2147483647; };
     const at0 = room(el), hero = el.querySelector('.hero'), T = stage(c, { bg: BG, env: .75, fov: 16 }), { S, cam } = T; cam.near = 5; cam.far = 60;
@@ -116,5 +116,5 @@ export default { id: 'ext', still: 1.5, play: 4, tone: '남색', name: '불 뿜�
       let vol = 0; B.forEach((b, i) => { const r = b.r * Math.max(0, b.k) * (1 + .025 * Math.sin(now * 3 + b.r * 40)); vol += r / 50; B0.setXYZW(i, b.x, b.y, b.z, r); }); B0.needsUpdate = true; bg.instanceCount = B.length; pool.material.opacity = clamp(vol) * .6;
 
       // 카메라
-      const r = at0(), q = r.tall, W = c.clientWidth, d = q ? T.frame(r, 5.5, 6, 1) : T.frame({ x: W * .36, y: r.y, w: W * .62, h: r.h }, 6.4, 5.9, 1); cam.position.set(0, 2.62 + d * .1, d * .995); cam.lookAt(0, 2.62, 0); T.draw(); }, free: T.free };
+      const r = at0(), z = r.side, W = c.clientWidth, d = r.tall ? T.frame(r, 5.5, 6, 1) : z ? T.frame(z, 6.8, 7.2, 1) : T.frame({ x: W * .36, y: r.y, w: W * .62, h: r.h }, 6.4, 5.9, 1), x = z ? .5 : 0, y = z ? 3.5 : 2.62; cam.position.set(x, y + d * .1, d * .995); cam.lookAt(x, y, 0); T.draw(); }, free: T.free };
   } };

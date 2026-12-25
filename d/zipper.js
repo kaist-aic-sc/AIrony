@@ -14,7 +14,7 @@ function balloon(W = 196, H = 126) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setIndex(I); // 아래쪽과 옆면에는 주황빛이 되비치고, 왼쪽 위에는 풍선 같은 윤이 난다
   const w = new THREE.Color('#e0dae5'), o = new THREE.Color('#ff7a35'), q = new THREE.Color(), C = []; for (let i = 0; i < N.length; i += 3) { const l = hypot(N[i], N[i + 1], N[i + 2]); q.copy(w).lerp(o, clamp(.05 + .5 * (1 - N[i + 2] / l) - .55 * N[i + 1] / l) * .8); const g = .55 * ease(((-.3 * N[i] + .42 * N[i + 1] + .857 * N[i + 2]) / l - .965) / .03); C.push(q.r + g, q.g + g, q.b + g); } g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); return { g, P, N };
 }
-export default { id: 'zipper', still: 1.4, play: 2.5, tone: '파랑', name: '터졌다 잠기는 지퍼', idea: '열리면 문제가 드러나고, 도로 잠기면 사라지는 AI 지퍼', css: `background:${BLUE};color:#ffffff`, cls: '', sub: `touch-action:pan-y;h1{font:850 clamp(52px,5.4vw,92px)/.85 Archivo;letter-spacing:-.055em}@media(max-height:560px) and (min-width:601px){.t{background:${BLUE};box-shadow:0 0 0 14px ${BLUE}}}`,
+export default { id: 'zipper', still: 1.4, play: 2.5, tone: '파랑', name: '터졌다 잠기는 지퍼', idea: '열리면 문제가 드러나고, 도로 잠기면 사라지는 AI 지퍼', css: `background:${BLUE};color:#ffffff`, cls: '', sub: `touch-action:pan-y;h1{font:850 var(--name,52px)/.85 Archivo;letter-spacing:-.055em}`,
   make(c, el) {
     const at0 = room(el), hero = el.querySelector('.hero'), T = stage(c, { bg: BLUE, env: 1, fov: 18 }), { S, R } = T, M = o => T.mat(o); R.toneMapping = THREE.NoToneMapping;
     const add = (g, m, p = S, z = 0, cast = true) => { const o = new THREE.Mesh(g, m); o.position.z = z; o.castShadow = cast; o.receiveShadow = true; o.frustumCulled = false; p.add(o); return o; };
@@ -30,16 +30,18 @@ export default { id: 'zipper', still: 1.4, play: 2.5, tone: '파랑', name: '터
     // 이의 끝줄(v=0)에서 천 쪽으로 멀어지는 거리. 지퍼 띠, 도톰한 솔기, 박음질 골, 넓은 천 차례
     const V = [.03, .1, .17, .22, .25, .27, .29, .32, .37, .43, .47, .5, .53, .58, .66, .76, .88, 1, 1.12, 1.24, 1.36, 1.5, 1.64, 1.8, 1.96, 2.14, 2.34, 2.56, 2.8, 3.1, 3.5, 4.2, 5.2, 6.5, 8], NX = 104, bump = v => v < .26 ? 0 : .11 * ease((v - .25) / .09) - .05 * exp(-(((v - .5) / .045) ** 2)) - .035 * ease((v - .5) / .5);
     const half = [1, -1].map(k => { const g = new THREE.PlaneGeometry(1, 1, NX, V.length - 1); if (k < 0) { const a = g.index.array; for (let i = 0; i < a.length; i += 3) [a[i], a[i + 1]] = [a[i + 1], a[i]]; } const n = NX + 1, C = V.flatMap(v => { const q = new THREE.Color('#2754ff').multiplyScalar(v < .26 ? .54 : 1.1 - .3 * exp(-(((v - .5) / .05) ** 2)) - .18 * exp(-(v - .26) * 22)); return Array(n).fill(q.toArray()).flat(); }); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); return { k, g, m: add(g, cloth) }; });
+    const rr = (p, w, h, r, y = 0) => { const a = w / 2 - r, b = h / 2 - r; p.absarc(a, y + b, r, 0, PI / 2); p.absarc(-a, y + b, r, PI / 2, PI); p.absarc(-a, y - b, r, PI, PI * 1.5); p.absarc(a, y - b, r, PI * 1.5, PI * 2); p.closePath(); return p; }, ex = (s, depth, b, n = 4) => new THREE.ExtrudeGeometry(s, { depth, bevelSize: b, bevelThickness: b, bevelSegments: n, curveSegments: 14 });
     // 이: 끝이 볼록한 굵은 블록
     const ts = new THREE.Shape(); [[-.05, .2], [-.052, .05], [-.036, .02], [-.05, -.045], [-.03, -.075], [.03, -.075], [.05, -.045], [.036, .02], [.052, .05], [.05, .2]].forEach(([x, y], i) => i ? ts.lineTo(x, y) : ts.moveTo(x, y));
     const tg = new THREE.ExtrudeGeometry(ts, { depth: .06, bevelSize: .018, bevelThickness: .03, bevelSegments: 2 }), teeth = new THREE.InstancedMesh(tg, tooth, 200); teeth.castShadow = teeth.receiveShadow = true; teeth.frustumCulled = false; S.add(teeth);
     const st = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.0135, .07, 3, 6).rotateZ(PI / 2), M({ color: '#dfe6ff', roughness: .7, envMapIntensity: .3 }), 320); st.receiveShadow = true; st.frustumCulled = false; S.add(st);
+    // 넓은 화면은 왼쪽이 글이라 지퍼가 거기서 끝난다. 끝막이 쇠와, 끝을 반 바퀴 도는 솔기
+    const stop = add(ex(rr(new THREE.Shape(), .07, .4, .035), .1, .03), steel);
     // 주머니 속
     const deep = add(new THREE.PlaneGeometry(16, 3.4), M({ color: '#ff5a0a', roughness: .8, envMapIntensity: .2, emissive: '#ff4a00', emissiveIntensity: .25 }), S, -.42, false);
     const B = balloon(), puff = M({ vertexColors: true, roughness: .4, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: .5 }), word = add(B.g, puff); word.receiveShadow = false;
     const bits = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.036, .13, 4, 8), new THREE.MeshBasicMaterial({ color: '#ffffff' }), 11); bits.frustumCulled = false; S.add(bits);
     // 손잡이
-    const rr = (p, w, h, r, y = 0) => { const a = w / 2 - r, b = h / 2 - r; p.absarc(a, y + b, r, 0, PI / 2); p.absarc(-a, y + b, r, PI / 2, PI); p.absarc(-a, y - b, r, PI, PI * 1.5); p.absarc(a, y - b, r, PI * 1.5, PI * 2); p.closePath(); return p; }, ex = (s, depth, b, n = 4) => new THREE.ExtrudeGeometry(s, { depth, bevelSize: b, bevelThickness: b, bevelSegments: n, curveSegments: 14 });
     const pull = new THREE.Group(), tab = new THREE.Group(); S.add(pull); pull.add(tab);
     const bs = new THREE.Shape(); bs.moveTo(-.42, -.2); bs.quadraticCurveTo(-.42, -.3, -.32, -.32); bs.lineTo(.34, -.42); bs.quadraticCurveTo(.48, -.43, .48, -.3); bs.lineTo(.48, .3); bs.quadraticCurveTo(.48, .43, .34, .42); bs.lineTo(-.32, .32); bs.quadraticCurveTo(-.42, .3, -.42, .2); bs.closePath();
     add(ex(bs, .1, .055), steel, pull, .1); add(ex(rr(new THREE.Shape(), .62, .15, .07), .05, .045), chrome, pull, .5); for (const x of [-.27, .27]) add(new THREE.BoxGeometry(.12, .14, .36), chrome, pull, .34).position.x = x;
@@ -51,7 +53,7 @@ export default { id: 'zipper', still: 1.4, play: 2.5, tone: '파랑', name: '터
     const plate = add(new THREE.PlaneGeometry(pw, ph), M({ map: canvasTex(ink), transparent: true, roughness: .5, envMapIntensity: .25 }), tab, .493, false); plate.position.y = py;
 
     // 상태: q 는 저절로 도는 시간표의 시각, mode 는 auto(시간표), drag(손끝), shut(스스로 잠금), peek(잠겼을 때 톡)
-    let mode = 'auto', q = 0, s = 1.2, v = 0, a = 0, va = 0, goal = 0, pk = 0, air = 0, vair = 0, live = false, pop = 9, click = 9, px = 0, hit = 9, k = 100, ox = 180, oy = 190, r0, L = -1.2, E = 1.2, xr = 1.8, vw = 2.2, vl = -2.2, jx = 0, down = null, was = '';
+    let mode = 'auto', q = 0, s = 1.2, v = 0, a = 0, va = 0, goal = 0, pk = 0, air = 0, vair = 0, live = false, pop = 9, click = 9, px = 0, hit = 9, k = 100, ox = 180, oy = 190, r0, L = -1.2, E = 1.2, xr = 1.8, vw = 2.2, vl = -2.2, jx = 0, down = null, was = '', side = false;
     const o = new THREE.Object3D(), toX = e => (e.clientX - c.getBoundingClientRect().left - ox) / k, amp = () => { const e = clamp((E - s) / 1.9); return e * e * (3 - 2 * e); };
     const gap = (x, A) => { const d = x - s; if (d <= 0) return 0; const p = d * d; return A * p / (p + .5); };
     const ev = { pointerdown(e) { if (e.target.closest('a,button')) return; down = { x: e.clientX, y: e.clientY }; hit = 0; navigator.vibrate?.(15); }, pointermove(e) { if (!down) return; if (mode !== 'drag' && abs(e.clientX - down.x) > 6) { mode = 'drag'; hero.setPointerCapture?.(e.pointerId); }; goal = toX(e); }, pointerup() { if (!down) return; if (mode === 'drag' || E - s > .05) mode = 'shut'; else { mode = 'peek'; pk = 0; } down = null; }, pointercancel() { if (down && mode === 'drag') mode = 'shut'; down = null; } };
@@ -76,10 +78,12 @@ export default { id: 'zipper', still: 1.4, play: 2.5, tone: '파랑', name: '터
       // 천 위의 한 점: x 는 가로 자리, d 는 이의 끝줄에서 떨어진 거리, K 는 위(1) 아래(-1)
       const P = (x, d, K) => { const f = gap(x, A), t = (gap(x + .02, A) - gap(x - .02, A)) / .04, l = hypot(1, t), n = exp(-d * 2.6), e = 1 - n + n / l, y = f * exp(-d * .42 / max(.5, A)) + d * e, crease = f * .1 * exp(-(((d - 1) / .55) ** 2)) * sin(x * 6.5 + d * 2.4 * K);
         o.position.set(x - d * n * t / l, K * y, bump(d) + f * .16 * exp(-d * 1.6) + crease + wave(x, K * y)); o.rotation.set(0, 0, K * Math.atan(t)); return o.position; };
-      const key = [s, vl, vw, click > 1.2].join(); if (key !== was || click <= 1.2) { was = key;
-      for (const { k: K, g } of half) { const p = g.attributes.position, u = g.attributes.uv; let i = 0; for (const d of V) for (let j = 0; j <= NX; j++, i++) { const x = vl + W * j / NX, b = P(x, d, K); p.setXYZ(i, b.x, b.y, b.z); u.setXY(i, x, d * K); } p.needsUpdate = u.needsUpdate = true; g.computeVertexNormals(); }
-      let n = 0; o.scale.setScalar(1); for (const K of [1, -1]) for (let x = Math.floor(vl / PITCH) * PITCH + (K < 0 ? PITCH / 2 : 0); x < vw; x += PITCH) { P(x, 0, K); o.position.z += .02; if (K < 0) o.rotation.z += PI; o.updateMatrix(); teeth.setMatrixAt(n++, o.matrix); } teeth.count = n; teeth.instanceMatrix.needsUpdate = true;
-      n = 0; for (const K of [1, -1]) for (let x = Math.floor(vl / .15) * .15; x < vw; x += .15) { P(x, .5, K); o.position.z += .012; o.updateMatrix(); st.setMatrixAt(n++, o.matrix); } st.count = n; st.instanceMatrix.needsUpdate = true;
+      const key = [s, vl, vw, L, click > 1.2].join(); if (key !== was || click <= 1.2) { was = key;
+      for (const { k: K, g } of half) { const p = g.attributes.position, u = g.attributes.uv; let i = 0; for (const d of V) for (let j = 0; j <= NX; j++, i++) { if (side && j < 40) { const f = PI * (1 - j / 80), e = d > 7 ? 30 : d, x = L + e * cos(f), y = K * e * sin(f); p.setXYZ(i, x, y, bump(d) + wave(x, y)); u.setXY(i, x, y); continue; }
+        const x = side ? L + (vw - L) * (j - 40) / (NX - 40) : vl + W * j / NX, b = P(x, d, K); p.setXYZ(i, b.x, b.y, b.z); u.setXY(i, x, d * K); } p.needsUpdate = u.needsUpdate = true; g.computeVertexNormals(); }
+      let n = 0; o.scale.setScalar(1); for (const K of [1, -1]) for (let x = (side ? L + .06 : Math.floor(vl / PITCH) * PITCH) + (K < 0 ? PITCH / 2 : 0); x < vw; x += PITCH) { P(x, 0, K); o.position.z += .02; if (K < 0) o.rotation.z += PI; o.updateMatrix(); teeth.setMatrixAt(n++, o.matrix); } teeth.count = n; teeth.instanceMatrix.needsUpdate = true;
+      n = 0; for (const K of [1, -1]) for (let x = side ? L + .15 : Math.floor(vl / .15) * .15; x < vw; x += .15) { P(x, .5, K); o.position.z += .012; o.updateMatrix(); st.setMatrixAt(n++, o.matrix); }
+      if (side) for (let i = 0; i <= 10; i++) { const f = PI * (.5 + i / 10), x = L + .5 * cos(f), y = .5 * sin(f); o.position.set(x, y, bump(.5) + wave(x, y) + .012); o.rotation.set(0, 0, f - PI / 2); o.updateMatrix(); st.setMatrixAt(n++, o.matrix); } st.count = n; st.instanceMatrix.needsUpdate = true;
       }
       // 글자는 벌어진 틈의 높이에 맞춰 눌린다
       word.visible = live; if (live) { const p = B.g.attributes.position, m = B.g.attributes.normal, x0 = s + .6, w = xr - .1 - x0, u = amp(), hy = X => max(.07, min(gap(x0 + w * X, A) * 1.12, .98 * u + .05)) * (.3 + .7 * air), h1 = hy(.26), h2 = hy(.76);
@@ -90,6 +94,8 @@ export default { id: 'zipper', still: 1.4, play: 2.5, tone: '파랑', name: '터
       const kick = click < .4 ? exp(-click * 12) : 0, tap = exp(-hit * 11); pull.position.set(s, sin(s / PITCH * PI * 2) * .012 * min(1, abs(v)), wave(s, 0) * .5); pull.scale.setScalar(1 + .05 * kick - .07 * tap); tab.rotation.z = a;
     }
     return { warm: true, draw(t, dt) {
-      const r = at0(); if (r !== r0 || T.w !== c.clientWidth || T.h !== c.clientHeight) { r0 = r; const W = c.clientWidth, H = c.clientHeight, b = r.tall ? r : { ...r, x: W * .4, w: W * .6 }, D = T.frame(b, 3.6, 3.94, 1); k = min(b.w / 3.6, b.h / 3.94); ox = b.x + b.w / 2; oy = b.y + b.h / 2; T.cam.position.set(0, -.3, D); T.cam.near = D - 4; T.cam.far = D + 4; T.cam.updateProjectionMatrix(); T.w = 0; xr = (W - ox) / k; vl = -ox / k - .5; vw = xr + .5; E = xr - .66; L = E - 2.3; Object.assign(sun.shadow.camera, { left: vl - .5, right: vw + .5, bottom: -7 }); sun.shadow.camera.updateProjectionMatrix(); if (mode === 'auto') s = E; }
+      const r = at0(); if (r !== r0 || T.w !== c.clientWidth || T.h !== c.clientHeight) { r0 = r; const W = c.clientWidth, H = c.clientHeight, x = r.side ? r.side.x : W * .4, b = r.tall ? r : { ...r, x, w: W - x }, bw = r.side ? 3.8 : 3.6, D = T.frame(b, bw, 3.94, 1); k = min(b.w / bw, b.h / 3.94); ox = b.x + b.w / 2; oy = b.y + b.h / 2; T.cam.position.set(0, -.3, D); T.cam.near = D - 4; T.cam.far = D + 4; T.cam.updateProjectionMatrix(); T.w = 0; // 넓은 화면에서는 글자와 손잡이가 페이지 여백 안에 머물고, 자리가 남는 만큼 길게 연다
+        const m = r.side ? (W - r.side.x - r.side.w) / k : 0; side = !!r.side; xr = (W - ox) / k - m; vl = -ox / k - .5; vw = xr + m + .5; E = xr - .66; L = E - (side ? min(3.3, max(2.3, E - (r.side.x - ox) / k - .62)) : 2.3); stop.visible = side; stop.position.set(L - .05, 0, .02);
+        Object.assign(sun.shadow.camera, { left: vl - .5, right: vw + .5, bottom: -7 }); sun.shadow.camera.updateProjectionMatrix(); if (mode === 'auto') s = E; }
       if (dt > 0) move(min(dt, .034)); shape(); T.draw(); }, free() { for (const n in ev) hero.removeEventListener(n, ev[n]); pm.dispose(); T.free(); } };
   } };

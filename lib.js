@@ -56,12 +56,15 @@ export function sdf(k) {
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; r[(h - 1 - y) * w + x] = (Math.sqrt(a[i]) - Math.sqrt(b[i])) / h; }
   return r;
 }
+// 휴대폰 배치인지. style.css 의 경계와 같아야 한다
+export const slim = matchMedia('(max-width:600px)');
 // 첫 화면에서 글을 뺀 빈 자리(CSS px). 세로 화면이면 글 위나 아래의 넓은 쪽, 가로 화면이면 메뉴 아래 전체. 그림은 여기에 맞춘다.
+// 넓은 화면은 첫 화면이 창보다 낮을 수 있어 .hero 를 재고, 글 오른쪽에 남는 자리도 side 로 알려 준다. 휴대폰에는 side 가 없다.
 export function room(el) {
-  const t = el.querySelector('.hero .t'), n = el.querySelector('.top'), p = el.querySelector('.tip'); let r = null, k; new ResizeObserver(() => r = null).observe(t);
-  return () => { const W = el.clientWidth, H = el.clientHeight, q = W + 'x' + H; if (r && q === k) return r; k = q;
-    const top = Math.max(getComputedStyle(n).position === 'sticky' ? 0 : n.offsetHeight, p ? p.offsetTop + p.offsetHeight : 0), a = t.offsetTop, b = a + t.offsetHeight, tall = H > W;
-    return r = !tall ? { x: 0, y: top, w: W, h: H - top, tall } : a > H - b ? { x: 0, y: top, w: W, h: a - top, tall } : { x: 0, y: b, w: W, h: H - b, tall }; };
+  const s = el.querySelector('.hero'), t = s.querySelector('.t'), n = el.querySelector('.top'), p = el.querySelector('.tip'); let r = null, k; new ResizeObserver(() => r = null).observe(t);
+  return () => { const e = slim.matches ? el : s, W = e.clientWidth, H = e.clientHeight, q = W + 'x' + H; if (r && q === k) return r; k = q;
+    const top = Math.max(getComputedStyle(n).position === 'sticky' ? 0 : n.offsetHeight, p ? p.offsetTop + p.offsetHeight : 0), a = t.offsetTop, b = a + t.offsetHeight, tall = H > W, g = t.offsetLeft, x = g + t.offsetWidth + W * .035;
+    return r = !tall ? { x: 0, y: top, w: W, h: H - top, tall, side: e === s && { x, y: top, w: W - g - x, h: H - top - g * .8 } } : a > H - b ? { x: 0, y: top, w: W, h: a - top, tall } : { x: 0, y: b, w: W, h: H - b, tall }; };
 }
 // three.js 무대: 소프트박스 조명 환경, 그림자, 톤매핑
 export function stage(c, { fov = 30, bg = '#100f0e', env = .5, ortho = false, exposure = 1 } = {}) {

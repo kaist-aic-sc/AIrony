@@ -2,7 +2,7 @@ import { gl2, prog, fit, paper, sdf, ptr, clamp, ease, room } from '../lib.js';
 // 글자 가루는 둘레와 글자 속을 오가고, 바깥 가루는 제자리에서 자석의 결만 옅게 보여 준다. 길이는 모두 CSS px, y 는 위로.
 export default { id: 'filings', still: 4, tone: '다크', name: '철가루', idea: '철가루가 자석에 끌려 글자로 모이는 화면',
   named: 1, tip: '<span class="mo">커서를 움직여 보세요.</span><span class="to">화면을 문질러 보세요.</span>', css: `background:#0c0d0f;color:#e8e9ea`, cls: 'lb',
-  sub: `touch-action:pan-y pinch-zoom;.ln{font-weight:900;letter-spacing:-.06em}@media(hover:none){.mo{display:none}}@media(hover:hover){.to{display:none}}@media(min-width:601px){.tip{top:72px}}@media(min-width:720px){.tip{top:26px;left:calc(var(--g) + 96px)}}`,
+  sub: `touch-action:pan-y pinch-zoom;.ln{font-weight:900;letter-spacing:-.06em}@media(hover:none){.mo{display:none}}@media(hover:hover){.to{display:none}}`,
   make(c, el) {
     const gl = gl2(c, { antialias: true }), at0 = room(el), tx = el.querySelector('.hero .t'); let n, key, V, was = 0, live = 0, hold = 0;
     // q: 제자리, 흩어진 자리 / e: 글자가 당기는 쪽, 차례, 밝기(음수면 바깥 가루) / s: 글자에 붙은 정도

@@ -2,7 +2,7 @@ import { gl2, prog, quad, fit, texCanvas, paper, fillText, clamp, room, VS, HEAD
 // 벽에 겹쳐 붙인 포스터 석 장. 위 장을 두 번에 뜯어내면 아래 장이 나오고, 가장자리에는 뜯긴 조각이 남는다.
 export default { id: 'posters', eye: .305, tone: '흑백 혼합', name: '찢어진 포스터', idea: '포스터가 찢어지면서 다음 포스터가 나오는 화면', still: 1.5,
   named: 1, css: `background:#111;color:#fff`, cls: 'bar',
-  sub: `.t{padding-top:18px}`,
+  sub: `.t{padding-top:calc(var(--u,7.2px)*2.5)}`,
   make(c, el) {
     const gl = gl2(c), Q = quad(gl), at0 = room(el), bar = el.querySelector('.hero .t'), HOLD = 3, RIP = 1.15; let X = [], key, shown;
     const LIB = NOISE + `uniform vec2 sz,c0,ax;uniform float j;
@@ -63,7 +63,8 @@ k=flap(k,q,D1,s1,-1.);k=flap(k,q,D0,s0,1.);C=vec4(y.a>.55?y.rgb:k,1);}`);
     return { draw(t) {
       fit(c, 1.75, 2e6); const w = c.width, h = c.height, CW = c.clientWidth, CH = c.clientHeight, r = at0(), y1 = bar.offsetTop, k = [w, h, r.y, y1].join(), ah = Math.max(40, y1 - r.y), U = Math.sqrt(CW * ah), geo = { sz: [CW / U, CH / U], c0: [CW / 2 / U, (CH - r.y - ah / 2) / U], ax: [CW / 2 / U, ah / 2 / U] };
       const run = (p, x, o) => { p.use(); gl.viewport(0, 0, w, h); p.tex(x); p.set({ ...geo, ...o }); Q(); }, keep = x => { gl.bindTexture(gl.TEXTURE_2D, x); gl.copyTexImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 0, 0, w, h, 0); };
-      if (k !== key) { key = k; X.forEach(x => gl.deleteTexture(x)); const d = w / CW, g = parseFloat(getComputedStyle(bar).paddingLeft), v = Math.min(g, ah * .09), B = { x: g * d, y: (r.y + v) * d, w: (CW - 2 * g) * d, h: (ah - 2 * v) * d }, gap = [], dep = (v, s) => v > .075 ? v - .04 : s ? -.02 : .008;
+      // 자리가 낮고 넓으면 글자 폭을 줄여 가운데 둔다. 폭을 다 채우면 글자가 종이 위아래로 잘린다
+      if (k !== key) { key = k; X.forEach(x => gl.deleteTexture(x)); const d = w / CW, g = parseFloat(getComputedStyle(bar).paddingLeft), v = Math.min(g, ah * .09), bw = (CW - 2 * g) * d, bh = (ah - 2 * v) * d, W1 = r.side ? Math.min(bw, bh * 3.77) : bw, B = { x: g * d + (bw - W1) / 2, y: (r.y + v) * d, w: W1, h: bh }, gap = [], dep = (v, s) => v > .075 ? v - .04 : s ? -.02 : .008;
         X = art.map(([b, f, fn]) => texCanvas(gl, paper(w, h, x => { const [p, q] = fn(x, B); gap.push([(p / d - r.y) / U, q / d / U + v / U]); }, b, f)));
         X.forEach((x, i) => { run(W, { a: x }, { j: i }); keep(x); });
         // 조각은 글자 위아래에 남는 높이 안에서만 크게 남긴다

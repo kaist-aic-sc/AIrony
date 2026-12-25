@@ -2,7 +2,7 @@ import { THREE, stage, paper, fillText, canvasTex, ptr, room } from '../lib.js';
 // 한 면뿐인 띠. s 를 0..4π 로 돌려 앞뒤를 한 번씩 덮으면 글자가 뒤집히지 않고 이어진다.
 export default { id: 'mobius', tone: '다크', name: '뫼비우스', idea: '글자가 끝없이 이어지는 뫼비우스 띠',
   css: `background:#0e0d0c;color:#ece6da`, cls: 'lb',
-  sub: `h1{font:850 clamp(58px,9vw,150px)/.8 Archivo;font-stretch:112%;letter-spacing:-.055em}`,
+  sub: `h1{font:850 var(--name,58px)/.8 Archivo;font-stretch:112%;letter-spacing:-.055em}`,
   make(c, el) {
     const at0 = room(el), T = stage(c, { bg: '#0e0d0c', env: .42, fov: 26 }), NS = 720, NV = 14, W = .4, th = .011;
     const P = (s, v, o) => { const a = s / 2, r = 1 + v * Math.cos(a); o.set(r * Math.cos(s), r * Math.sin(s), v * Math.sin(a)); return o; };
@@ -22,5 +22,5 @@ export default { id: 'mobius', tone: '다크', name: '뫼비우스', idea: '글�
     T.sun(-3, 5, 4, 2.6, 1.8); const r = new THREE.DirectionalLight('#fff', .7); r.position.set(4, -1, 3); T.S.add(r);
     // 세로 화면에서는 띠가 잘리지 않게 통째로 넣고, 조금 세워서 빈 자리를 채운다
     return { draw(t) { const r = at0(), q = r.tall; m.offset.x = t * .05 + .12; G.rotation.z = .5 - t * .085; O.rotation.set((q ? -.84 : -1.02) + Math.sin(t * .13) * (q ? .1 : .16) - ptr.sy * .2, (q ? .12 : .26) + Math.sin(t * .1) * (q ? .12 : .2) + ptr.sx * .32, 0);
-      if (q) T.cam.position.set(0, 0, T.frame(r, 2.78, 2.7, .91)); else { T.cam.clearViewOffset(); T.cam.position.set(-.7, -.02, 5.35); } T.draw(); }, free: T.free };
+      if (q) T.cam.position.set(0, 0, T.frame(r, 2.78, 2.7, .91)); else if (r.side) T.cam.position.set(0, -.02, T.frame(r.side, 2.5, 2.36, 1)); else { T.cam.clearViewOffset(); T.cam.position.set(-.7, -.02, 5.35); } T.draw(); }, free: T.free };
   } };

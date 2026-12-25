@@ -31,7 +31,7 @@ void main(){vec2 p=(vec2(vUv.x,1.-vUv.y)*size-org)/U;vec2 o=texture2D(S,vUv).rg;
   vec3 I=ink+sky*(.42*rim+.10*(1.-N.z))+vec3(.95)*box*(1.-.7*sh*2.);
   gl_FragColor=vec4(mix(F,I,smoothstep(px,-px,d/max(length(g),.35))),1);}`;
 export default { id: 'vacuum', still: 1.5, play: 2.3, tone: '하늘색', name: '흘리고 닦는 청소기', idea: '바닥에 ‘문제’를 찍어 놓고 스스로 닦는 AI 청소기', light: 1, css: `background:${SKY};color:#0d1420`, cls: '',
-  sub: `touch-action:pan-y;h1{font:850 clamp(52px,5.4vw,92px)/.85 Archivo;letter-spacing:-.055em}`,
+  sub: `touch-action:pan-y;h1{font:850 var(--name,52px)/.85 Archivo;letter-spacing:-.055em}`,
   make(c, el) {
     const at0 = room(el), T = stage(c, { bg: SKY, ortho: true, env: .55 }), { R, S, cam } = T, V = (...a) => new THREE.Vector2(...a), hero = el.querySelector('.hero');
     R.toneMapping = THREE.NoToneMapping; R.shadowMap.enabled = false; cam.near = -900; cam.far = 900;
@@ -108,8 +108,8 @@ export default { id: 'vacuum', still: 1.5, play: 2.3, tone: '하늘색', name: '
       drops.forEach(d => d[3] += dt); st.n.value = Math.min(18, drops.length); drops.slice(0, 18).forEach((d, i) => { const s = clamp(d[3] / .13); st.drop.value[i].set(d[0], d[1], d[2] * (1 - (1 - s) ** 3)); }); drops = drops.filter(d => d[3] < .14);
       st.front.value = print ? front : 0; st.suck.value = suck; st.dry.value = dirty() ? 0 : 1; st.dt.value = dt; st.path.value.set(px, py, x, y); st.mouth.value.set(x + Math.cos(dir) * 66, y + Math.sin(dir) * 66);
       both.S.value = A.texture; R.setRenderTarget(B); R.render(P, cam); R.setRenderTarget(null);[A, B] = [B, A]; br.forEach((o, i) => o.rotation.z += (i ? -1 : 1) * dt * (suck > .1 ? 24 : 7 + sp * .03)); }
-    function size() { const r = at0(), w = c.clientWidth, h = c.clientHeight; if (w === W && h === H) return; W = w; H = h; const q = r.tall ? r : { x: W * .36, y: r.y, w: W * .62, h: r.h };
-      U = Math.min(q.w / 360, q.h / 394); ox = q.x + (q.w - 360 * U) / 2; oy = q.y + (q.h - 394 * U) / 2; cam.right = W; cam.left = 0; cam.top = 0; cam.bottom = -H; both.size.value.set(W, H); both.org.value.set(ox, oy); both.U.value = U; flo.uniforms.px.value = .75 / U / Math.min(devicePixelRatio || 1, 2);
+    function size() { const r = at0(), w = c.clientWidth, h = c.clientHeight; if (w === W && h === H) return; W = w; H = h; const q = r.tall ? r : r.side || { x: W * .36, y: r.y, w: W * .62, h: r.h }, gap = r.side ? 24 : 0; // 왼쪽 끝에서 돌 때 옆 솔이 이만큼 더 나온다. 넓은 화면은 바로 옆이 글이라 비워 둔다
+      U = Math.min(q.w / (360 + gap), q.h / 394); ox = Math.max(q.x + (q.w - 360 * U) / 2, q.x + gap * U); oy = q.y + (q.h - 394 * U) / 2; cam.right = W; cam.left = 0; cam.top = 0; cam.bottom = -H; both.size.value.set(W, H); both.org.value.set(ox, oy); both.U.value = U; flo.uniforms.px.value = .75 / U / Math.min(devicePixelRatio || 1, 2);
       const k = Math.min(1, Math.sqrt(6e5 / W / H)); for (const t of [A, B]) { t.setSize(Math.round(W * k), Math.round(H * k)); R.setRenderTarget(t); R.setClearColor(new THREE.Color(40, 0, 0), 1); R.clear(); } R.setRenderTarget(null);
       // 첫 장면부터 '문' 이 찍혀 있도록 앞부분을 미리 돌린다
       wipe(); drops = [];[x, y] = HOME; vx = vy = 0; dir = Math.PI / 2; plan(loop()); for (let i = 0; i < 72; i++) step(1 / 60); }

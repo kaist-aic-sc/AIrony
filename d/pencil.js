@@ -39,7 +39,7 @@ function tipMesh(T) {
   return new THREE.Mesh(g, T.mat({ map, roughness: .5 }));
 }
 
-export default { id: 'pencil', still: 1.41, play: 3.9, eye: .7, tone: '화이트', name: '쓰고 지우는 연필', idea: '스스로 쓴 문제를 제 지우개로 지우는 AI 연필', light: 1, css: `background:#f4f3ef;color:#17171a`, cls: '', sub: `touch-action:pan-y;h1{font:850 clamp(52px,5.4vw,92px)/.85 Archivo;letter-spacing:-.055em}`,
+export default { id: 'pencil', still: 1.41, play: 3.9, eye: .7, tone: '화이트', name: '쓰고 지우는 연필', idea: '스스로 쓴 문제를 제 지우개로 지우는 AI 연필', light: 1, css: `background:#f4f3ef;color:#17171a`, cls: '', sub: `touch-action:pan-y;h1{font:850 var(--name,52px)/.85 Archivo;letter-spacing:-.055em}`,
   make(c, el) {
     const at = room(el), hero = el.querySelector('.hero'), T = stage(c, { bg: '#f4f3ef', env: .55, ortho: true }), { S, cam } = T, G = new THREE.Group(), V = (x, y, z) => new THREE.Vector3(x, y, z);
     T.R.toneMapping = THREE.NoToneMapping; T.R.shadowMap.type = THREE.VSMShadowMap; G.scale.setScalar(.01); S.add(G); cam.position.z = 10;
@@ -146,7 +146,7 @@ gl_FragColor=vec4(vec3(.018,.018,.022),max(a,m*.143*z*(.12+.42*w)));
     const off = () => { if (!down && ph !== 'hand') return; if (ph === 'hand') { rush = down?.m < 8 ? 1.7 : 1.3; go('wipe'); } down = null; }; on('pointerup', off); on('pointercancel', off); on('pointerleave', off);
     clean(); live(0);
     return { warm: true, draw(t, dt) {
-      const r = at(); if (r !== was) { was = r; const cw = c.clientWidth, ch = c.clientHeight, m = r.tall ? { x: 8, y: r.y, w: cw - 16, h: r.h } : { x: cw * .4, y: r.y, w: cw * .58, h: r.h }; k = Math.min(m.w / 376, m.h / (r.tall ? 404 : 450)); X = m.x + m.w / 2 - 13 * k; Y = m.y + m.h / 2 - 6 * k; Object.assign(cam, { left: -X / k / 100, right: (cw - X) / k / 100, top: Y / k / 100, bottom: -(ch - Y) / k / 100 }); cam.updateProjectionMatrix(); }
+      const r = at(); if (r !== was) { was = r; const cw = c.clientWidth, ch = c.clientHeight, m = r.tall ? { x: 8, y: r.y, w: cw - 16, h: r.h } : r.side || { x: cw * .4, y: r.y, w: cw * .58, h: r.h }; k = Math.min(m.w / 376, m.h / (r.tall ? 404 : 450)); X = m.x + m.w / 2 - 13 * k; Y = m.y + m.h / 2 - 6 * k; Object.assign(cam, { left: -X / k / 100, right: (cw - X) / k / 100, top: Y / k / 100, bottom: -(ch - Y) / k / 100 }); cam.updateProjectionMatrix(); }
       // 용수철이 튀지 않게 잘게 나눠 나아간다
       for (let n = Math.ceil(dt / .012), h = dt / n; n-- > 0;) { hop.go(0, h); lean.go(0, h); live(h); }
       pose(); T.draw(); }, free() { ac.abort(); T.free(); } };

@@ -13,7 +13,7 @@ const GOODW = bars([
   [.8, 10.45, 10, 2], [8.7, 12.45, 2, 1], [8, 13.45, 2, 1], [6.7, 14.45, 2, 1], [12, 11.1, 3, 1], [12, 13.4, 3, 1], [15, 10.45, 2, 5], [3, 16, 14, 2], [15, 18, 2, 1], [3, 19, 14, 1], [3, 20, 2, 1], [3, 21, 14, 2]]);
 export const count = [BADW.length, GOODW.length];
 export default { id: 'bricks', still: 3.2, play: 2, tone: '화이트', name: 'AI 조각 글자', idea: 'AI 조각으로 쓴 ‘문제’가 뒤집혀 ‘해결’이 되는 글자', light: 1,
-  css: `background:${BG};color:#15151a`, cls: 'lt', sub: `touch-action:pan-y;h1{font:850 clamp(52px,5.4vw,92px)/.85 Archivo;letter-spacing:-.055em}`,
+  css: `background:${BG};color:#15151a`, cls: 'lt', sub: `touch-action:pan-y;h1{font:850 var(--name,52px)/.85 Archivo;letter-spacing:-.055em}`,
   make(c, el) {
     let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647, N = Math.min(...count);
     const T = stage(c, { bg: BG, env: .3, fov: 40 }), at = room(el), hero = el.querySelector('.hero'); T.R.toneMapping = THREE.NoToneMapping; T.cam.near = 5;
@@ -26,8 +26,8 @@ export default { id: 'bricks', still: 3.2, play: 2, tone: '화이트', name: 'AI
     // 그림자는 같은 자리의 단순한 상자가 대신 드리운다
     const Z = new THREE.InstancedMesh(new THREE.BoxGeometry(w - .06, w - .06, d), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), N); Z.instanceMatrix = M.instanceMatrix; Z.castShadow = true; for (const o of [M, Z]) { o.frustumCulled = false; T.S.add(o); }
     const F = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.ShadowMaterial({ opacity: .3, color: '#1a1a30' })); F.position.z = -d / 2;
-    // 글이 놓이는 아래쪽에는 그림자를 드리우지 않는다
-    F.material.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('void main() {', 'varying float py; void main() { py = position.y;'); s.fragmentShader = s.fragmentShader.replace('void main() {', 'varying float py; void main() {').replace('( 1.0 - getShadowMask() )', `( 1.0 - getShadowMask() ) * smoothstep( ${(-H / 2 - 1.6).toFixed(2)}, ${(-H / 2 - .4).toFixed(2)}, py )`); };
+    // 글이 놓이는 아래쪽에는 그림자를 드리우지 않는다. 넓은 화면은 lo 를 그림 끝에 맞춰, 그림자가 다음 칸과의 경계에서 잘리지 않게 한다
+    const lo = { value: 0 }; F.material.onBeforeCompile = s => { s.uniforms.lo = lo; s.vertexShader = s.vertexShader.replace('void main() {', 'varying float py; void main() { py = position.y;'); s.fragmentShader = s.fragmentShader.replace('void main() {', 'varying float py; uniform float lo; void main() {').replace('( 1.0 - getShadowMask() )', '( 1.0 - getShadowMask() ) * smoothstep( lo, lo + 1.2, py )'); };
     F.receiveShadow = true; T.S.add(F);
     T.sun(-7, 11, 36, 2.1, 17); T.S.add(new THREE.AmbientLight('#fff', .9));
     // 짝짓기: 되도록 가까운 자리로 가게 서로 바꿔 본다
@@ -54,7 +54,10 @@ export default { id: 'bricks', still: 3.2, play: 2, tone: '화이트', name: 'AI
       if (side && clk > 4.4) wave(0, o => (W / 2 - o.x) / W * .24 + .05 * o.rnd, .42);
       if (clk > 5.6) clk -= 5.6;
       mad += ((clk > 4.3 ? 0 : .45 + .55 * seg(clk, 0, .9)) - mad) * Math.min(1, dt * 9);
-      const shine = (clk - 2.5) / .75 * (W + H) - 4;
+      const shine = (clk - 2.5) / .75 * (W + H) - 4, f = at(), R = f.tall ? { ...f, y: -7, h: f.h + 2 } : f.side || { x: f.w * .42, y: f.y * .3, w: f.w * .56, h: f.h + f.y * .3 }, a = .26 + (f.tall ? 0 : ptr.sy * .03), L = T.frame(R, W + .6, H * 1.02, .97);
+      // 넓은 화면은 바로 위가 메뉴다. 위쪽 조각은 낮게 날려, 화면에서 메뉴 아래까지만 올라가게 한다
+      const q = R.h / c.clientHeight * Math.tan(Math.PI / 9), lid = y => Math.max(.3, (q * (L + y * Math.sin(a)) - y * Math.cos(a)) / (Math.sin(a) + q * Math.cos(a)));
+      const e = (1 - (R.y + R.h / 2) / c.clientHeight) * 2 * Math.tan(Math.PI / 9); lo.value = f.side ? -e * (L + d / 2 * Math.cos(a)) / (Math.cos(a) + e * Math.sin(a)) : -H / 2 - 1.6;
       B.forEach((o, i) => { let z = 0, tilt = 0, rx = o.turn * Math.PI, li = 0;
         if (o.wait > 0) { o.wait -= dt; rx -= Math.PI; } else if (o.u < 1) {
           o.u = Math.min(1, o.u + dt / o.dur); const u = o.u, e = soft(u), [a, b] = o.home[o.side]; o.x = o.x0 + (a - o.x0) * e; o.y = o.y0 + (b - o.y0) * e; z = o.z0 * (1 - u) + o.top * 4 * u * (1 - u); rx -= o.lag * (1 - e); tilt = Math.sin(u * Math.PI) * (o.rnd - .5) * .9; if (u === 1) { o.v = 9; o.h = .001; } }
@@ -63,9 +66,9 @@ export default { id: 'bricks', still: 3.2, play: 2, tone: '화이트', name: 'AI
         o.z = z; z += o.h; const still = o.u === 1 || o.wait > 0, bad = still && (o.wait > 0 || !o.side) ? mad : 0;
         z += bad * (.7 + Math.abs(o.bend) * 2.5) * Math.max(0, Math.sin(clk * o.sp + o.ph)) ** 3; tilt += bad * (o.bend + Math.sin(clk * o.sp * 1.3 + o.ph) * .05) + o.h * .07 * (o.rnd - .5);
         if (side && still && !calm) { const n = clamp(1 - Math.abs(o.x + W / 2 + (H / 2 - o.y) - shine) / 4); li = n * n; z += li * .7; }
+        if (f.side) z /= (1 + (z / lid(o.y + .75) / (.5 + o.rnd / 2)) ** 4) ** .25;
         m.compose(v3.set(o.x + bad * bad * o.bend * .3, o.y - bad * bad * Math.abs(o.bend) * .25, z), Q.setFromEuler(E.set(rx + o.h * .06 * (o.rnd - .3), 0, tilt)), S); M.setMatrixAt(i, m); M.setColorAt(i, C.setRGB(1 + 90 * li, 1 + 18 * li, 1)); });
       M.instanceMatrix.needsUpdate = M.instanceColor.needsUpdate = true;
-      const f = at(); const R = f.tall ? { ...f, y: -7, h: f.h + 2 } : { x: f.w * .42, y: f.y * .3, w: f.w * .56, h: f.h + f.y * .3 }, a = .26 + (f.tall ? 0 : ptr.sy * .03), L = T.frame(R, W + .6, H * 1.02, .97);
       T.cam.position.set(f.tall ? 0 : ptr.sx * L * .04, -Math.sin(a) * L, Math.cos(a) * L); T.cam.lookAt(0, 0, 0); T.draw();
     }, free: T.free };
   } };

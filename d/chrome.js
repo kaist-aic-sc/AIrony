@@ -46,7 +46,7 @@ C=vec4(pow(max(col+(h(gl_FragCoord.xy)-.5)*.012,0.),vec3(.8)),1);}`);
     // 글자 자리: 세로 화면은 빈 자리 위쪽에 폭 가득, 가로 화면은 글 위와 글 왼쪽 가운데 더 크게 들어가는 쪽. A 는 글꼴의 가로세로 비, fl 은 방울이 멈출 높이
     const lay = (W, H) => { const r = at0(), T = tx.offsetTop, l = tx.offsetLeft, g = r.tall ? 12 : W * .032, A = 3.395, top = r.y + H * .025; let w = W - 2 * g, h = Math.max(w / A, Math.min(r.h * .31, w / 2.2)), y = r.y + (r.h - h) * .2;
       if (!r.tall) { const a = Math.min(w, (T - top) * 3.2), b = Math.min(l - 2 * g, (H - top) * .7 * A); w = Math.max(a, b); h = a > b ? Math.min(w / A, (T - top) * .8) : w / A; y = top; }
-      const p = h * .14; return { x: g - p, y: y - p, w: w + 2 * p, h: h + 2 * p, p, iw: w, ih: h, H, tall: r.tall, fl: x => r.tall ? r.y + r.h - 24 : x > l - W * .06 ? T - 26 : H - 34 }; };
+      const p = h * .14; return { x: (r.side ? (W - w) / 2 : g) - p, y: y - p, w: w + 2 * p, h: h + 2 * p, p, iw: w, ih: h, H, tall: r.tall, fl: x => r.tall ? r.y + r.h - 24 : x > l - W * .06 ? T - 26 : H - 34 }; };
     const build = () => { L = lay(c.clientWidth, c.clientHeight); if (X) gl.deleteTexture(X); const s = Math.sqrt((L.tall ? 16e4 : 26e4) / L.w / L.h), w = Math.round(L.w * s), h = Math.round(L.h * s), Z = sdf(paper(w, h, x => nameText(x, '400 $px "Bagel Fat One"', L.p * s, L.p * s, L.iw * s, L.ih * s, { wide: 1.5, th: .25, gap: 0, round: true }))), [R, o] = puff(Z, w, h);
       X = texFloat(gl, w, h, null); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.FLOAT, o); L.R = R;
       // 방울은 발끝에서 획이 가장 두꺼운 곳을 찾아 거기서 시작한다

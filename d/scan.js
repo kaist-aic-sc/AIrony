@@ -24,8 +24,9 @@ col*=1.+.9*exp(-g*16.)*lit;
 col+=on*(vec3(.80,1.,.86)*(exp(-abs(d)*30.)*1.6+exp(-abs(d)*2.)*.4*(.4+ink.g))+vec3(.3,1.,.6)*exp(-abs(d-.05)*66.)*.5);
 C=vec4(pow(clamp(col+(h(gl_FragCoord.xy)-.5)*.018,0.,1.),vec3(.92)),1);}`);
     // 글자 놓을 자리: 세로 화면과 가로 화면은 글 위(너무 납작해지면 글 오른쪽)에 두 줄. 글이 폭을 다 쓰는 낮은 화면은 글 위에 한 줄
-    const lay = (W, H) => { const r = at0(), g = tx.offsetLeft + parseFloat(getComputedStyle(tx).paddingLeft), flat = !r.tall && tx.offsetWidth > W * .6, n = flat ? 1 : 2, y = r.y + (r.tall ? 26 : flat ? 12 : 22), T = tx.offsetTop, line = b => (b - y) / (n + (n - 1) * .04);
-      const up = r.tall || flat || (W - 2 * g) / line(T - 26) < 6.4, b = up ? T - (flat ? 12 : 26) : H - 26, x = up ? g : g * 2.5 + tx.offsetWidth, w = Math.min(W - g - x, flat ? line(b) * 5 : W), h = Math.min(line(b), w / (r.tall ? 1.72 : 2.1));
+    // 넓은 화면은 글이 아래에 한 줄로 깔려 늘 글 위에 둔다. 낮은 창에서는 두 줄이 납작해지지 않게 폭을 줄여 가운데에 놓고(z), 많이 줄여야 하면 한 줄로 크게 쓴다
+    const lay = (W, H) => { const r = at0(), g = tx.offsetLeft + parseFloat(getComputedStyle(tx).paddingLeft), T = tx.offsetTop, z = r.side && (T - r.y - 48) * 3.43, flat = !r.tall && (z ? z < W * .8 : tx.offsetWidth > W * .6), n = flat ? 1 : 2, y = r.y + (r.tall ? 26 : flat ? 12 : 22), line = b => (b - y) / (n + (n - 1) * .04);
+      const up = r.tall || flat || z || (W - 2 * g) / line(T - 26) < 6.4, b = up ? T - (flat ? 12 : 26) : H - 26, l = up ? g : g * 2.5 + tx.offsetWidth, w = Math.min(W - g - l, flat ? line(b) * 5 : z || W), x = z ? (W - w) / 2 : l, h = Math.min(line(b), w / (r.tall ? 1.72 : 2.1));
       return { x, w, h, n, y: y + (b - y - h * n) * (h < line(b) ? .16 : 0), st: h + (b - y - h * n) / Math.max(1, n - 1) * (h < line(b) ? .66 : 1), top: r.y, bot: up ? T - 6 : H, l: up ? -99 : x, m: g * (up ? .8 : .4) }; };
     return { draw(t) { fit(c, 2, 2.6e6); const W = c.clientWidth, H = c.clientHeight, r = at0(), k = [c.width, W, H, r.y, r.h, tx.offsetTop].join();
       if (k !== key) { key = k; L = lay(W, H); if (X) gl.deleteTexture(X); const d = c.width / W * 1.4, w = Math.round(L.w * d), h = Math.round(L.h * d); X = texCanvas(gl, paper(w, h, x => nameText(x, `900 ${WD[clamp(Math.round((L.w / L.h - 2.8) / .4), 0, 5)]} $px Archivo`, 3, 3, w - 6, h - 6))); }

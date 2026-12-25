@@ -5,7 +5,7 @@ const F = `uniform vec4 bx;uniform float ar,k,t,life,sc;
 float front(vec2 u){float s=(u.x-bx.x)/bx.z,e=(fb(vec2(s*5.,(u.y-bx.y)/(bx.z*ar)*6.)+3.)-.5)*.34;return k-min(s,1.-s)*1.02+e;}`;
 export default { id: 'fire', eye: .72, still: 4.8, tone: '다크', name: '맞불', idea: '양쪽에서 번진 불이 글자에서 만나는 화면',
   named: 1, cls: 'lb', css: `background:#060403;color:#ece6da;font-family:Hahmlet,serif`,
-  sub: `.ln{font:800 clamp(28px,4.2vw,68px)/1.18 Hahmlet;letter-spacing:-.04em}@media(max-width:349px){.go p{letter-spacing:-.03em}}`,
+  sub: `.ln{font:800 var(--line,28px)/1.18 Hahmlet;letter-spacing:-.04em}@media(max-width:349px){.go p{letter-spacing:-.03em}}`,
   make(c, el) {
     const gl = gl2(c), Q = quad(gl), at0 = room(el);
     const S = prog(gl, VS, HEAD + `uniform sampler2D B,M,G;uniform float dt,lean,top,fuel;uniform vec2 px,mo;${NOISE}${F}
@@ -38,6 +38,7 @@ col=1.-exp(-col*1.35);col+=(h(gl_FragCoord.xy+fract(t))-.5)*.02;C=vec4(max(col,0
     // 글자 자리: 세로 화면은 빈 자리 맨 아래(글 바로 위), 가로 화면은 글 위와 글 오른쪽 가운데 글자가 더 크게 들어가는 쪽
     const lay = r => { const w = c.clientWidth, g = Math.max(20, w * .032), fitW = (x, y, W) => ({ x, y, f: Math.min(W / wd, (y - r.y) * (r.tall ? .6 : .66) / .765) });
       if (r.tall) return fitW(g, r.y + r.h - Math.max(16, r.h * .045) - (w - 2 * g) / wd * .22, w - 2 * g);
+      if (r.side) { const T = tx.offsetTop, f = Math.min((w - 2 * g) / wd, (T - r.y) * .715); return { f, x: (w - f * wd) / 2, y: T - f * .24 }; }
       const x = tx.offsetLeft + tx.offsetWidth + 28, a = fitW(g, tx.offsetTop - Math.max(16, r.h * .055), w - 2 * g), b = fitW(x, r.y + r.h - Math.max(20, r.h * .09) - (w - g - x) / wd * .22, w - g - x); return a.f > b.f * 1.25 ? a : b; };
     const build = r => { const w = c.width, h = c.height, z = w / c.clientWidth; if (A) { A.free(); B.free(); Lt.free(); gl.deleteTexture(M); gl.deleteTexture(G); } const s = Math.min(1, 1000 / Math.max(w, h)); W = Math.round(w * s); H = Math.round(h * s); A = fbo(gl, W, H); B = fbo(gl, W, H); Lt = fbo(gl, Math.ceil(W / 10), Math.ceil(H / 10));
       const p = lay(r), f = p.f * z, mk = (k, fn) => paper(Math.round(w * k), Math.round(h * k), x => fn(pen(x, f * k), p.x * z * k, p.y * z * k));
