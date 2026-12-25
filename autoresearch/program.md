@@ -7,7 +7,8 @@
 
 | 파일 | 하는 일 | 고쳐도 되나 |
 | --- | --- | --- |
-| `site/` | 홍보 사이트. 실험은 이 폴더만 바꾼다. | 예 |
+| `one/` | 완성안. 12라운드부터 실험은 이 폴더를 바꾼다. | 예 |
+| `site/` | 11라운드까지의 홍보 사이트. 멈춘 상태로 둔다. | 아니요 |
 | `content.js` (저장소 맨 위) | 행사 사실의 원본. | 사실이 바뀔 때만 |
 | `autoresearch/evaluate.mjs` | 통과와 탈락을 정하는 자동 검사. | 아니요 |
 | `autoresearch/shots.mjs` | 심사용 그림을 항상 같은 조건으로 찍는다. | 아니요 |
@@ -17,7 +18,7 @@
 | `autoresearch/results.tsv` | 실험 기록. 뒤에 덧붙이기만 한다. | 추가만 |
 | `autoresearch/thumbs.mjs` | 시안 목록에 나오는 그림을 다시 찍는다. | 예 |
 | `autoresearch/fonts.py` | 글을 고친 뒤 글꼴 파일을 다시 만든다. | 예 |
-| `autoresearch/art/` | 그림과 공유 미리보기를 다시 그린다. | 예 |
+| `autoresearch/art/` | 그림과 공유 미리보기를 다시 그린다. 완성안의 것은 `art/one/`에 있다. | 예 |
 
 검사와 심사 기준을 실험 도중에 바꾸면 앞뒤 결과를 비교할 수 없다. 바꿔야 한다면 지금 사이트부터 다시 잰다.
 
@@ -51,9 +52,9 @@
 
 ```
 npm i playwright axe-core lighthouse && npx playwright install chromium    # 저장소 밖 폴더에서. 그 폴더를 AR_TOOLS로 알려 준다
-AR_TOOLS=<그 폴더> node autoresearch/evaluate.mjs site
-AR_TOOLS=<그 폴더> node autoresearch/fit.mjs site    # 휴대폰 첫 화면에 문장이 다 들어오는지
-AR_TOOLS=<그 폴더> node autoresearch/blind.mjs make <작업 폴더> <새 사이트> site    # 심사할 그림과 글을 만들고 args 를 출력한다
+AR_TOOLS=<그 폴더> node autoresearch/evaluate.mjs one
+AR_TOOLS=<그 폴더> node autoresearch/fit.mjs one    # 휴대폰 첫 화면에 문장이 다 들어오는지
+AR_TOOLS=<그 폴더> node autoresearch/blind.mjs make <작업 폴더> <새 사이트> one    # 심사할 그림과 글을 만들고 args 를 출력한다
 node autoresearch/blind.mjs tally <작업 폴더> <심사 결과.json>
 ```
 

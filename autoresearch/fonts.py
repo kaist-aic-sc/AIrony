@@ -1,5 +1,5 @@
-# 사이트의 글을 고친 뒤에 돌리면, 페이지에 쓰인 글자만 담은 글꼴 세 개를 다시 만든다.
-#   pip install fonttools brotli; python3 autoresearch/fonts.py site
+# 사이트의 글을 고친 뒤에 돌리면, 페이지에 쓰인 글자만 담은 글꼴 파일을 다시 만든다.
+#   pip install fonttools brotli; python3 autoresearch/fonts.py one      (one 대신 site 도 된다)
 # 돌리지 않아도 글은 제대로 보인다. 새 글자가 있으면 -ko 파일을 더 받아 오느라 조금 느려질 뿐이다.
 import sys, os, glob
 from fontTools import subset
@@ -12,7 +12,7 @@ for f in glob.glob(site + '/*.html') + glob.glob(site + '/*.js'):
 text |= set('월일화수목금토부터까지신청접수마감장소시상대상최우수장려만원진행중종료지금할있습니다받었되었주소를복사하지못했공유알림시작')  # config.js 를 채우면 나올 글자
 text = {c for c in text if ord(c) >= 32}
 
-for name in ('big', 'head', 'text'):
+for name in sorted(os.path.basename(f)[:-9] for f in glob.glob(site + '/fonts/*-ko.woff2')):
     font = TTFont(f'{site}/fonts/{name}-ko.woff2')
     lost = sorted(c for c in text - set(map(chr, font.getBestCmap())) if '가' <= c <= '힣')
     o = subset.Options()

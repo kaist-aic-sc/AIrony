@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AIrony | KAIST 2박 3일 AI 해커톤</title>
+<meta name="description" content="AI가 만든 문제를 AI로 해결하는 2박 3일 해커톤. 2027년 2월 2일(화)부터 4일(목)까지 열리며, KAIST 재학생 40명이 모이고, 전공과 학년은 상관없습니다.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://airony.kaist.ac.kr/one/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIrony">
+<meta property="og:title" content="AIrony | KAIST 2박 3일 AI 해커톤">
+<meta property="og:description" content="2027. 2. 2.(화) – 2. 4.(목). KAIST 재학생 40명, 전공과 학년은 상관없습니다.">
+<meta property="og:url" content="https://airony.kaist.ac.kr/one/">
+<meta property="og:image" content="https://airony.kaist.ac.kr/one/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI가 만든 문제를 AI로 해결합니다. AIrony">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff8dba">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="touch.png">
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer fetchpriority="high"></script>
+<script src="state.js" defer fetchpriority="high"></script>
+<script src="actions.js" defer></script>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="fonts/bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <a class="logo" href="#top">AIrony</a>
+  <nav aria-label="주요 메뉴"><a href="#theme">주제</a><a href="#join">참가 안내</a><a href="#plan">일정</a><a href="#judge">심사</a><a href="#faq">질문</a></nav>
+  <a class="btn" data-apply="link" href="#apply" hidden>참가 신청하기</a>
+  <a class="btn" data-apply="notify" hidden>신청 시작 알림 받기</a>
+  <a class="btn" data-apply="wait" href="airony.ics" data-cal>캘린더에 추가</a>
+</header>
+<main id="main">
+
+<section class="hero" id="top">
+  <h1><span class="vh">AI가 만든 문제를 AI로 해결합니다. AIrony</span>
+    <picture aria-hidden="true"><source media="screen and (max-aspect-ratio:5/6)" type="image/avif" srcset="img/lock-t-s.avif 1280w,img/lock-t.avif 1700w" sizes="106vw" width="1700" height="1588"><source media="screen and (max-aspect-ratio:5/6)" srcset="img/lock-t-s.webp 1280w,img/lock-t.webp 1700w" sizes="106vw" width="1700" height="1588"><source type="image/avif" srcset="img/lock-w-s.avif 1500w,img/lock-w.avif 2880w" sizes="102vw"><img src="img/lock-w-s.webp" srcset="img/lock-w-s.webp 1500w,img/lock-w.webp 2880w" sizes="102vw" width="2880" height="1155" alt="" fetchpriority="high"></picture></h1>
+  <div class="info">
+    <p>2박 3일 AI 해커톤<br>혼자 신청하고, 팀은 첫날 정합니다</p>
+    <p><span>2027. 2. 2.(화)</span> <span>– 2. 4.(목)</span><br>KAIST 재학생 누구나</p>
+    <div class="act">
+      <a class="btn" data-apply="link" href="#apply" hidden>참가 신청하기</a>
+      <a class="btn" data-apply="notify" hidden>신청 시작 알림 받기</a>
+      <a class="btn" data-apply="wait" href="airony.ics" data-cal>캘린더에 추가</a>
+      <span data-apply="status">신청 기간은 추후 이&nbsp;페이지에서 공개합니다.</span>
+    </div>
+  </div>
+</section>
+
+<section id="theme">
+  <div class="head"><h2>해커톤 주제</h2>
+    <p>AI 때문에 생긴 사회 문제를 하나 골라, AI로&nbsp;해결하는 서비스를 만듭니다. 어떤&nbsp;문제를 고를지는 팀이 자유롭게&nbsp;정합니다. <span>아래는 예시입니다.</span></p></div>
+  <ul class="pairs">
+    <li>
+      <div class="q"><small>문제 예시</small><h3>딥페이크</h3><p><span>진짜와 구분하기 어려운</span> <span>가짜 영상과 음성</span></p>
+        <picture><source media="screen and (max-aspect-ratio:5/6),(max-width:640px)" type="image/avif" srcset="img/mask-t-s.avif 540w,img/mask-t.avif 1080w" sizes="(max-width:640px) 100vw,50vw" width="1080" height="1000"><source media="screen and (max-aspect-ratio:5/6),(max-width:640px)" srcset="img/mask-t-s.webp 540w,img/mask-t.webp 1080w" sizes="(max-width:640px) 100vw,50vw" width="1080" height="1000"><source type="image/avif" srcset="img/mask-w-s.avif 720w,img/mask-w.avif 1440w" sizes="50vw"><img src="img/mask-w-s.webp" srcset="img/mask-w-s.webp 720w,img/mask-w.webp 1440w" sizes="50vw" width="1440" height="1200" loading="lazy" alt="얼굴 없는 머리가 흰 얼굴 가면을 쓴 모습"></picture></div>
+      <div class="a"><small>해결 예시</small><p>통화 상대가 <span>딥페이크인지</span> <span>알려 주는 서비스</span></p>
+        <picture><source media="screen and (max-aspect-ratio:5/6),(max-width:640px)" type="image/avif" srcset="img/mask2-t-s.avif 540w,img/mask2-t.avif 1080w" sizes="(max-width:640px) 100vw,50vw" width="1080" height="1000"><source media="screen and (max-aspect-ratio:5/6),(max-width:640px)" srcset="img/mask2-t-s.webp 540w,img/mask2-t.webp 1080w" sizes="(max-width:640px) 100vw,50vw" width="1080" height="1000"><source type="image/avif" srcset="img/mask2-w-s.avif 720w,img/mask2-w.avif 1440w" sizes="50vw"><img src="img/mask2-w-s.webp" srcset="img/mask2-w-s.webp 720w,img/mask2-w.webp 1440w" sizes="50vw" width="1440" height="1200" loading="lazy" alt="휴대폰 화면으로 보면 가면이 사라지고 얼굴 없는 머리만 보이는 모습"></picture></div>
+    </li>
+    <li>
+      <div class="q"><small>문제 예시</small><h3>AI 대필</h3><p><span>AI가 대신 써 주는</span> <span>과제와 면접 답변</span></p>
+        <picture class="tallpic"><source media="screen and (max-aspect-ratio:5/6),(max-width:640px)" type="image/avif" srcset="img/pens-t-s.avif 540w,img/pens-t.avif 1080w" sizes="(max-width:640px) 100vw,50vw" width="1080" height="1180"><source media="screen and (max-aspect-ratio:5/6),(max-width:640px)" srcset="img/pens-t-s.webp 540w,img/pens-t.webp 1080w" sizes="(max-width:640px) 100vw,50vw" width="1080" height="1180"><source type="image/avif" srcset="img/pens-w-s.avif 720w,img/pens-w.avif 1440w" sizes="50vw"><img src="img/pens-w-s.webp" srcset="img/pens-w-s.webp 720w,img/pens-w.webp 1440w" sizes="50vw" width="1440" height="1200" loading="lazy" alt="저절로 글을 쓰는 연필 세 자루"></picture></div>
+      <div class="a"><small>해결 예시</small><p>결과물보다 <span>작성 과정을 보는</span> <span>평가 도구</span></p>
+        <picture><source media="screen and (max-aspect-ratio:5/6),(max-width:640px)" type="image/avif" srcset="img/pens2-t-s.avif 540w,img/pens2-t.avif 1080w" sizes="(max-width:640px) 100vw,50vw" width="1080" height="1000"><source media="screen and (max-aspect-ratio:5/6),(max-width:640px)" srcset="img/pens2-t-s.webp 540w,img/pens2-t.webp 1080w" sizes="(max-width:640px) 100vw,50vw" width="1080" height="1000"><source type="image/avif" srcset="img/pens2-w-s.avif 720w,img/pens2-w.avif 1440w" sizes="50vw"><img src="img/pens2-w-s.webp" srcset="img/pens2-w-s.webp 720w,img/pens2-w.webp 1440w" sizes="50vw" width="1440" height="1200" loading="lazy" alt="고쳐 쓴 흔적이 남은 종이 석 장과 연필, 지우개"></picture></div>
+    </li>
+    <li>
+      <div class="q"><small>문제 예시</small><h3>할루시네이션</h3><p><span>AI가 사실처럼 말하는</span> <span>틀린 내용</span></p>
+        <picture><source media="screen and (max-aspect-ratio:5/6),(max-width:640px)" type="image/avif" srcset="img/five-t-s.avif 540w,img/five-t.avif 1080w" sizes="(max-width:640px) 100vw,50vw" width="1080" height="1000"><source media="screen and (max-aspect-ratio:5/6),(max-width:640px)" srcset="img/five-t-s.webp 540w,img/five-t.webp 1080w" sizes="(max-width:640px) 100vw,50vw" width="1080" height="1000"><source type="image/avif" srcset="img/five-w-s.avif 720w,img/five-w.avif 1440w" sizes="50vw"><img src="img/five-w-s.webp" srcset="img/five-w-s.webp 720w,img/five-w.webp 1440w" sizes="50vw" width="1440" height="1200" loading="lazy" alt="둘 더하기 둘은 다섯이라고 쓴 글자 모형"></picture></div>
+      <div class="a"><small>해결 예시</small><p>출처를 찾아 <span>답변이 맞는지</span> <span>확인하는 도구</span></p>
+        <picture><source media="screen and (max-aspect-ratio:5/6),(max-width:640px)" type="image/avif" srcset="img/five2-t-s.avif 540w,img/five2-t.avif 1080w" sizes="(max-width:640px) 100vw,50vw" width="1080" height="1000"><source media="screen and (max-aspect-ratio:5/6),(max-width:640px)" srcset="img/five2-t-s.webp 540w,img/five2-t.webp 1080w" sizes="(max-width:640px) 100vw,50vw" width="1080" height="1000"><source type="image/avif" srcset="img/five2-w-s.avif 720w,img/five2-w.avif 1440w" sizes="50vw"><img src="img/five2-w-s.webp" srcset="img/five2-w-s.webp 720w,img/five2-w.webp 1440w" sizes="50vw" width="1440" height="1200" loading="lazy" alt="공 네 개와 숫자 4 모형"></picture></div>
+    </li>
+  </ul>
+</section>
+
+<section id="join">
+  <div class="head"><h2>참가 안내</h2>
+    <p><span>신청은 개인별로 합니다.</span> <span data-apply="status">신청 기간은 추후 이&nbsp;페이지에서 공개합니다.</span></p></div>
+  <picture class="crowd"><source media="(max-width:640px)" type="image/avif" srcset="img/team-t.avif" width="1080" height="1250"><source media="(max-width:640px)" srcset="img/team-t.webp" width="1080" height="1250"><source type="image/avif" srcset="img/team-w-s.avif 1500w,img/team-w.avif 2880w" sizes="100vw"><img src="img/team-w-s.webp" srcset="img/team-w-s.webp 1500w,img/team-w.webp 2880w" sizes="100vw" width="2880" height="960" loading="lazy" alt="3~4명씩 탁자에 둘러앉은 참가자 40명 모형"></picture>
+  <dl class="facts">
+    <div class="big"><dt>참가 대상</dt><dd><picture aria-hidden="true"><source type="image/avif" srcset="img/p40.avif"><img src="img/p40.webp" width="1150" height="647" loading="lazy" alt="40명"></picture>KAIST 재학생<span class="vh"> 40명</span></dd><dd>전공과 학년은 상관없습니다.</dd></div>
+    <div class="big"><dt>팀 구성</dt><dd><picture aria-hidden="true"><source type="image/avif" srcset="img/p34.avif"><img src="img/p34.webp" width="1400" height="668" loading="lazy" alt="3~4명"></picture><span class="vh">팀당 3~4명, </span>첫날 현장에서 정하는 팀</dd><dd>관심 있는 문제가 비슷한 사람끼리 모입니다.</dd></div>
+    <div><dt>결과물</dt><dd>동작하는 데모</dd><dd>직접 시연할&nbsp;수&nbsp;있으면 됩니다.</dd></div>
+    <div><dt>제공 사항</dt><dd>API 크레딧과 GPU</dd><dd>현업 멘토링도 제공합니다.</dd></div>
+    <div><dt>숙소</dt><dd>기숙사</dd><dd>신청할 때 숙박 여부를 선택합니다.</dd></div>
+    <div><dt>장소</dt><dd data-fill="place">추후 공개</dd></div>
+  </dl>
+</section>
+
+<section id="plan">
+  <div class="head"><h2>일정</h2>
+    <p><span>2월 2일(화) 14:00 체크인부터</span> <span>2월 4일(목) 폐회식까지</span> <span>2박 3일 동안 이어집니다.</span></p></div>
+  <div class="days">
+    <article><h3><span class="vh">2. 2.</span> <picture aria-hidden="true"><source type="image/avif" srcset="img/d2.avif"><img src="img/d2.webp" width="900" height="527" loading="lazy" alt="2. 2."></picture> <span>화요일, 팀 구성과 문제 선정</span></h3>
+      <ol><li><time datetime="2027-02-02T14:00+09:00">14:00</time><p>체크인</p></li><li><time datetime="2027-02-02T15:00+09:00">15:00</time><p>개회식, 주제 소개</p></li><li><time datetime="2027-02-02T16:00+09:00">16:00</time><p>팀 빌딩 <small>관심 있는 문제가 비슷한 사람끼리</small></p></li><li><time datetime="2027-02-02T20:00+09:00">20:00</time><p>아이디어 발표 <small>팀당 1분</small></p></li><li><time datetime="2027-02-02T21:00+09:00">21:00</time><p>개발 시작</p></li></ol></article>
+    <article><h3><span class="vh">2. 3.</span> <picture aria-hidden="true"><source type="image/avif" srcset="img/d3.avif"><img src="img/d3.webp" width="900" height="527" loading="lazy" alt="2. 3."></picture> <span>수요일, 개발과 멘토링</span></h3>
+      <ol><li><time datetime="2027-02-03T10:00+09:00">10:00</time><p>세미나</p></li><li><time datetime="2027-02-03T14:00+09:00">14:00</time><p>개발, 팀별 멘토링 <small>멘토링은 18시까지</small></p></li><li><time datetime="2027-02-03T20:00+09:00">20:00</time><p>중간 점검 <small>팀당 2분</small></p></li><li><time datetime="2027-02-03T21:00+09:00">21:00</time><p>개발 <small>행사장 밤새 개방</small></p></li></ol></article>
+    <article><h3><span class="vh">2. 4.</span> <picture aria-hidden="true"><source type="image/avif" srcset="img/d4.avif"><img src="img/d4.webp" width="900" height="518" loading="lazy" alt="2. 4."></picture> <span>목요일, 발표와 시상</span></h3>
+      <ol><li><time datetime="2027-02-04T11:00+09:00">11:00</time><p>제출 마감</p></li><li><time datetime="2027-02-04T13:00+09:00">13:00</time><p>데모 발표, 심사 <small>발표 5분, 질의응답 3분</small></p></li><li><time datetime="2027-02-04T16:00+09:00">16:00</time><p>시상식, 폐회식</p></li></ol></article>
+  </div>
+</section>
+
+<section id="judge">
+  <div class="head"><h2>심사와 시상</h2>
+    <p>배점의 절반은 문제 정의와 발표입니다. <span data-later="prize">시상 내역은 추후 공개합니다.</span></p></div>
+  <ul class="score">
+    <li><picture aria-hidden="true"><source type="image/avif" srcset="img/n30-r.avif"><img src="img/n30-r.webp" width="700" height="527" loading="lazy" alt="30%"></picture><b>문제 정의<span class="vh"> 30%</span></b></li>
+    <li><picture aria-hidden="true"><source type="image/avif" srcset="img/n20-r.avif"><img src="img/n20-r.webp" width="700" height="527" loading="lazy" alt="20%"></picture><b>발표<span class="vh"> 20%</span></b></li>
+    <li><picture aria-hidden="true"><source type="image/avif" srcset="img/n30-b.avif"><img src="img/n30-b.webp" width="700" height="527" loading="lazy" alt="30%"></picture><b>데모 구현<span class="vh"> 30%</span></b></li>
+    <li><picture aria-hidden="true"><source type="image/avif" srcset="img/n20-b.avif"><img src="img/n20-b.webp" width="700" height="527" loading="lazy" alt="20%"></picture><b>기술 완성도<span class="vh"> 20%</span></b></li>
+  </ul>
+  <dl class="facts prize" data-fill="prize" hidden></dl>
+</section>
+
+<section id="faq">
+  <h2>자주 묻는 질문</h2>
+  <dl>
+    <div><dt>AI 전공이 아니어도 신청할&nbsp;수&nbsp;있나요?</dt><dd><b class="y">네.</b> KAIST 재학생이면 전공과 학년에 상관없이 신청할&nbsp;수&nbsp;있습니다.</dd></div>
+    <div><dt>팀을 미리 짜서 신청할&nbsp;수&nbsp;있나요?</dt><dd><b class="n">아니요.</b> 팀은 첫날 현장에서 정합니다. 신청할&nbsp;때 관심&nbsp;있는 문제를 적어&nbsp;주시면 비슷한&nbsp;분들끼리 만날&nbsp;수&nbsp;있게 도와드립니다.</dd></div>
+    <div><dt>어떤 도구를 쓸&nbsp;수&nbsp;있나요?</dt><dd><b>개회식에서 안내합니다.</b> AI 모델을 쓰는 데 필요한 API 크레딧과 GPU는 행사에서 제공합니다.</dd></div>
+    <div><dt>숙소가 있나요?</dt><dd><b class="y">네.</b> 기숙사를 이용할&nbsp;수&nbsp;있습니다. 신청할&nbsp;때 숙박&nbsp;여부를 선택해&nbsp;주세요.</dd></div>
+    <div data-contact hidden><dt>더 궁금한 점은 어디에 물어보나요?</dt><dd></dd></div>
+  </dl>
+</section>
+
+<section id="apply" class="bye">
+  <div class="meet"><h2>2월 2일에 만나요</h2>
+    <div class="act">
+      <a class="btn" data-apply="link" href="#apply" hidden>참가 신청하기</a>
+      <a class="btn" data-apply="notify" hidden>신청 시작 알림 받기</a>
+      <a class="btn" data-apply="wait" href="airony.ics" data-cal>캘린더에 추가</a>
+      <button class="btn line" type="button" data-share hidden>친구에게 공유</button>
+      <span data-apply="status">신청 기간은 추후 이&nbsp;페이지에서 공개합니다.</span>
+    </div></div>
+  <p class="lock2"><span class="vh" lang="en">AI Solutions for AI-made Problems</span>
+    <picture aria-hidden="true"><source media="screen and (max-aspect-ratio:5/6)" type="image/avif" srcset="img/en-t-s.avif 1200w,img/en-t.avif 1500w" sizes="102vw" width="1500" height="852"><source media="screen and (max-aspect-ratio:5/6)" srcset="img/en-t-s.webp 1200w,img/en-t.webp 1500w" sizes="102vw" width="1500" height="852"><source type="image/avif" srcset="img/en-w-s.avif 1500w,img/en-w.avif 2880w" sizes="103vw"><img src="img/en-w-s.webp" srcset="img/en-w-s.webp 1500w,img/en-w.webp 2880w" sizes="103vw" width="2880" height="760" alt="" loading="lazy"></picture></p>
+</section>
+</main>
+
+<footer>
+  <div><p><b>AIrony</b><br>2027. 2. 2.(화) – 2. 4.(목)</p>
+    <dl data-contact hidden><dt>문의</dt><dd></dd></dl></div>
+  <div>
+    <h2>주관</h2><ul><li>KAIST AI컴퓨팅학과 학생회</li><li>Include</li><li>Vlab</li></ul>
+    <div data-sponsors hidden><h2>후원</h2><ul></ul></div>
+  </div>
+</footer>
+
+<dialog id="cal" aria-labelledby="cal-t">
+  <h2 id="cal-t">캘린더에 추가</h2>
+  <p><span>AIrony,</span> <span>2027. 2. 2.(화)</span> <span>– 2. 4.(목)</span></p>
+  <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=AIrony%20%ED%95%B4%EC%BB%A4%ED%86%A4&amp;dates=20270202%2F20270205&amp;details=AI%EA%B0%80%20%EB%A7%8C%EB%93%A0%20%EB%AC%B8%EC%A0%9C%EB%A5%BC%20AI%EB%A1%9C%20%ED%95%B4%EA%B2%B0%ED%95%98%EB%8A%94%202%EB%B0%95%203%EC%9D%BC%20%ED%95%B4%EC%BB%A4%ED%86%A4.%20%EC%B0%B8%EA%B0%80%ED%95%98%EB%A0%A4%EB%A9%B4%20%EB%AF%B8%EB%A6%AC%20%EC%8B%A0%EC%B2%AD%ED%95%B4%EC%95%BC%20%ED%95%A9%EB%8B%88%EB%8B%A4.%20%EC%8B%A0%EC%B2%AD%20%EA%B8%B0%EA%B0%84%EC%9D%80%20%EC%95%84%EB%9E%98%20%ED%8E%98%EC%9D%B4%EC%A7%80%EC%97%90%EC%84%9C%20%ED%99%95%EC%9D%B8%ED%95%98%EC%84%B8%EC%9A%94.%20%EC%B2%AB%EB%82%A0%20%EC%B2%B4%ED%81%AC%EC%9D%B8%2014%3A00.%0Ahttps%3A%2F%2Fairony.kaist.ac.kr%2Fone%2F" target="_blank" rel="noopener">Google 캘린더</a>
+  <a class="btn" href="airony.ics">Apple, Outlook용 일정 파일</a>
+  <small>파일을 받은 뒤 열면 일정이 추가됩니다.</small>
+  <button class="btn" type="button" data-copy="AIrony, KAIST 2박 3일 AI 해커톤. 2027. 2. 2.(화) – 2. 4.(목)">날짜와 링크 복사</button>
+  <form method="dialog"><button class="btn line">닫기</button></form>
+</dialog>
+<script>
+// 첫 화면과 맨 아래의 버튼이 모두 화면 밖이면 맨 위 줄에(휴대폰은 접수 중일 때만 화면 맨 아래에) 버튼이 나타난다. 같은 버튼이 한 화면에 두 개 보이지 않게 한다
+const near = new Set(), io = new IntersectionObserver(es => { for (const e of es) near[e.isIntersecting ? 'add' : 'delete'](e.target); document.querySelector('.top').classList.toggle('on', !near.size); });
+document.querySelectorAll('.info,.meet .act,footer').forEach(e => io.observe(e));
+</script>
+</body>
+</html>

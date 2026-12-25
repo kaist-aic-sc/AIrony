@@ -1,0 +1,134 @@
+/* 색의 뜻: 빨강은 문제, 파랑은 해결, 분홍은 행사 이름. 첫 화면의 세 띠에서 정하고 맨 아래까지 똑같이 쓴다 */
+@font-face{font-family:Seed;src:url(fonts/bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Seed;src:url(fonts/text.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:SeedK;src:url(fonts/bold-ko.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:SeedK;src:url(fonts/text-ko.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--pink:#ff8dba;--red:#ff4b2b;--blue:#2f55ff;--ink:#0d0d10;
+  --m:max(clamp(18px,3.3vw,84px),env(safe-area-inset-left),env(safe-area-inset-right));--bar:64px;--two:calc(50% + var(--m)) 1fr; /* 오른쪽 글은 모두 파란 칸의 글과 같은 세로줄에서 시작한다 */
+  --h2:clamp(40px,5.6vw,140px);--big:clamp(30px,4.4vw,112px);--h3:clamp(23px,2.9vw,74px);--lead:clamp(20px,2vw,50px);--body:clamp(17px,1.4vw,34px);--note:clamp(17px,1.6vw,40px);--small:clamp(16px,1.25vw,30px);
+  --gap:clamp(72px,9.6vw,240px);--vh:1vh}
+@supports(height:1svh){:root{--vh:1svh}}
+*{box-sizing:border-box;min-width:0}
+/* overflow-y:scroll 이면 100vw 에서 스크롤 막대 너비가 빠져 오른쪽 끝이 맞는다. only light 는 브라우저가 색을 억지로 어둡게 바꾸지 않게 한다 */
+html{overflow-y:scroll;color-scheme:only light;scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) - 1px);-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 var(--body)/1.6 Seed,SeedK,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}p,dd{text-wrap:pretty}i{font-style:normal}ul,ol{list-style:none}img,picture{display:block}img{max-width:100%;height:auto}a{color:inherit}h2,h3,b,dt{font-weight:700}
+::selection{background:var(--ink);color:#fff}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:-9999px;z-index:20;background:#fff;padding:12px 18px}.skip:focus{left:12px;top:12px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;height:var(--bar);padding:0 var(--m);background:var(--pink);font-size:var(--small)}
+.top::after{content:'';position:absolute;inset:100% 0 auto;height:8px;background:linear-gradient(#1a002e4d,#1a002e00);pointer-events:none}
+.top .logo{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:1.5em;letter-spacing:-.04em;text-decoration:none}
+.top nav{display:flex;gap:clamp(2px,2vw - 12px,36px);margin-right:-8px}.top nav a{text-decoration:none;padding:12px 8px;white-space:nowrap}.top .logo,.top nav a{translate:0 .12em}.top nav a:hover{text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:max(56px,3.1em);padding:.24em 1.5em 0;border:0;border-radius:0;background:var(--ink);color:#fff;font:700 var(--body)/1.2 Seed,SeedK,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:translate .15s,box-shadow .15s}
+.btn:hover{translate:3px -3px;box-shadow:-6px 6px 0 #1a002e55}.btn:active{translate:0;box-shadow:none}.btn[hidden]{display:none}
+/* 접수 상태를 알기 전에는 틀린 안내가 먼저 보이지 않게 자리만 지킨다. 스크립트를 못 받으면 2초 뒤에 기본 안내가 보인다 */
+@keyframes wait{from{visibility:hidden}}.js:not([data-state]) [data-apply]{animation:wait 1ms 2s both}
+.btn.line{background:none;box-shadow:inset 0 0 0 2px;color:inherit}.btn.line:hover{background:var(--ink);color:#fff;box-shadow:-6px 6px 0 #1a002e55}.btn.line:active{box-shadow:none}
+.top .btn{display:none}
+/* 첫 화면의 버튼이 사라지면 메뉴가 비켜 주고 그 자리에 버튼이 나타난다 */
+@media(min-width:641px){.top .btn:not([hidden]){display:inline-flex;position:absolute;right:var(--m);min-height:max(44px,2em);width:8.8em;padding:.24em 0 0;font-size:1em;transition:opacity .2s,translate .15s}.top nav{translate:-10.6em;transition:translate .25s}.js .top:not(.on) nav{translate:0}.js .top:not(.on) .btn{opacity:0;visibility:hidden}}
+@media(max-width:960px),(max-aspect-ratio:5/6){.top .btn:not([hidden]),.top nav{transition:none}}
+/* 휴대폰에서는 접수 중일 때만 화면 맨 아래에 신청 버튼이 따라다닌다 */
+@media(max-width:640px){[data-state=open] .top.on [data-apply=link]{display:flex;position:fixed;inset:auto 0 0;min-height:60px;padding-bottom:env(safe-area-inset-bottom);translate:0;box-shadow:none}}
+
+/* 첫 화면. --u 는 글자 틀의 한 칸(한 줄 글자 크기)이고, 색띠의 경계와 그림 크기가 모두 여기에 묶인다 */
+.hero{--W:10.446;--H:3.24;--c1:1.041;--c2:2.217;--x:4.953;--w:min(100vw - 2*var(--m),max(56vw,(100*var(--vh) - 80px - 17vw)*3.224));--u:calc(var(--w)/var(--W));
+  --t:clamp(8px,calc((100*var(--vh) - var(--bar) - var(--H)*var(--u) - 15vw)*.46),11vw);--b1:calc(var(--t) + var(--c1)*var(--u));--b2:calc(var(--t) + var(--c2)*var(--u));
+  position:relative;overflow:hidden;padding:var(--t) var(--m) clamp(28px,3vw,72px);min-height:min(calc(100*var(--vh) - var(--bar)),66vw);display:flex;flex-direction:column;
+  background:linear-gradient(var(--red) var(--b1),#2342d6 0,var(--blue) calc(var(--b1) + 5px) var(--b2),#e2709f 0,var(--pink) calc(var(--b2) + 5px))}
+.hero h1{position:relative;height:calc(var(--H)*var(--u));flex:none}
+.hero h1 img{position:absolute;max-width:none;aspect-ratio:1500/602;object-fit:contain;object-position:0 0;width:calc((var(--W) + 1)*var(--u));left:calc(var(--u)*-.5);top:calc(var(--u)*-.5)}
+.info{position:relative;margin-top:auto;padding-top:calc(var(--u)*.37 + clamp(22px,3vw,80px));display:grid;grid-template-columns:calc(var(--x)*var(--u)) 1fr auto;align-items:start;font-weight:700;font-size:clamp(17px,min(2.9vw,var(--u)*.335),74px);line-height:1.28;letter-spacing:-.015em}
+.info p span,.head p span,.pairs p span{display:inline-block} /* 낱말 묶음째 줄을 바꾼다. nowrap 은 사파리에서 줄이 안 바뀌고 넘친다 */
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:12px clamp(16px,1.6vw,40px);font-size:var(--small);font-weight:400;letter-spacing:-.015em;line-height:1.4}
+.info .act{display:block;text-align:right}.info .act span{display:block;max-width:13em;margin:.5em 0 0 auto;line-height:1.35;text-wrap:balance}
+:is(.top,.info) [data-apply=notify]:not([hidden])~[data-apply=wait]{display:none} /* 첫 화면의 버튼은 언제나 하나 */
+
+.head{display:grid;grid-template-columns:var(--two);padding:var(--gap) var(--m) calc(var(--gap)*.48)}
+h2{font-size:var(--h2);line-height:1.12;letter-spacing:-.03em} /* 이보다 좁히면 '묻는'처럼 가로획이 긴 글자끼리 붙는다 */
+.head p{font-size:var(--lead);line-height:1.55;letter-spacing:-.025em;max-width:27em;margin-top:-.17em} /* 글자 윗선을 제목과 맞춘다 */
+
+/* 주제: 왼쪽 빨강은 문제, 오른쪽 파랑은 해결 */
+.pairs li{display:grid;grid-template-columns:1fr 1fr;color:#fff}
+.pairs li>div{position:relative;height:41.7vw;padding:clamp(24px,3.1vw,80px) var(--m);overflow:hidden;isolation:isolate}
+.pairs .q{background:var(--red)}.pairs .a{background:var(--blue)}.pairs li+li>div::after{content:'';position:absolute;inset:0 0 auto;height:8px;background:linear-gradient(#1a002e4d,#1a002e00);pointer-events:none}
+.pairs small{display:block;font-size:var(--small)}.pairs .q small,.pairs .q p{color:var(--ink)}
+.pairs h3{font-size:var(--h2);line-height:1.1;letter-spacing:-.04em;margin:.2em 0 .16em}
+.pairs p{font-size:var(--note);line-height:1.45}.pairs .q p{max-width:12em}
+.pairs .a p{font-weight:700;font-size:var(--h3);line-height:1.28;letter-spacing:-.015em;margin-top:.35em;text-wrap:wrap}
+.pairs img{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%}
+
+#join{background:linear-gradient(#1a002e4d,#1a002e00) 0 0/100% 8px no-repeat var(--pink)}.crowd img{width:100%}
+.facts{display:grid;grid-template-columns:var(--two);gap:clamp(32px,3.2vw,82px) 0;padding:clamp(24px,2.4vw,60px) var(--m) var(--gap)}.facts>div:nth-child(odd){margin-right:clamp(20px,2.6vw,66px)}
+.facts>div{border-top:2px solid;padding-top:.7em}dt{font-size:var(--small)}.facts dt{font-weight:400}.facts dd+dd{font-size:var(--note);margin-top:.35em}
+.facts dt+dd{font-weight:700;font-size:var(--big);line-height:1.2;letter-spacing:-.025em;margin-top:.08em}
+.facts .big{--f:13vw}.facts .big dt+dd{font-size:var(--h3);line-height:1.35}.facts .big img{width:calc(var(--f)*2.822);max-width:none;margin:calc(var(--f)*-.24) 0 calc(var(--f)*-.17) calc(var(--f)*-.35);font:700 calc(var(--f)*.8)/1.98 Seed,SeedK,sans-serif;letter-spacing:-.05em;text-indent:.4em}.facts .big:nth-child(2) img{width:calc(var(--f)*3.326)}
+
+.days{display:grid;grid-template-columns:repeat(3,1fr)}
+.days article{padding:clamp(28px,3vw,76px) clamp(18px,2.4vw,60px) clamp(56px,6vw,152px);background:var(--red)}.days article:first-child{padding-left:var(--m)}.days article:last-child{padding-right:var(--m)}
+.days article:nth-child(2){background-color:var(--blue);color:#fff}.days article:nth-child(3){background-color:var(--pink)}.days article+article{background-image:linear-gradient(90deg,#1a002e4d,#1a002e00);background-size:8px 100%;background-repeat:no-repeat}
+.days h3{font-size:var(--lead);line-height:1.4;letter-spacing:-.025em}.days h3 span:not(.vh){display:block}.days h3 span,.days li p{text-wrap:balance}.days article{--f:13vw}.days h3 img{width:calc(var(--f)*2.512);max-width:none;margin:calc(var(--f)*-.35) 0 calc(var(--f)*-.1) calc(var(--f)*-.36);font:700 calc(var(--f)*.9)/1.6 Seed,SeedK,sans-serif;letter-spacing:-.05em;text-indent:.4em}.days article:last-child h3 img{width:calc(var(--f)*2.556)}
+.days ol{margin-top:clamp(28px,3.4vw,86px)}.days li{display:grid;grid-template-columns:4.1em 1fr;font-size:var(--note);line-height:1.4;padding:.62em 0;border-top:2px solid;font-weight:700;letter-spacing:-.02em}
+.days small{display:block;font-size:var(--small);font-weight:400;letter-spacing:-.015em}
+
+/* 심사: 네 칸을 고르게 놓고, 빨강과 파랑의 경계는 주제 칸과 같은 화면 한가운데 */
+.score{--e:13vw;display:flex;color:#fff}
+.score li{width:25%;background:var(--red);padding:calc(var(--e)*.3) 0 calc(var(--e)*.2) var(--m);overflow:hidden}.score li:nth-child(n+3){background:var(--blue)}
+.score img{width:calc(var(--e)*1.942);max-width:none;margin:calc(var(--e)*-.35) 0 calc(var(--e)*-.1) calc(var(--e)*-.35)}.score img{font:700 calc(var(--e)*.7)/1.9 Seed,SeedK,sans-serif;letter-spacing:-.05em;text-indent:.35em}.score b{position:relative;font-size:var(--lead);letter-spacing:-.02em}
+
+.prize{background:var(--pink);padding-block:clamp(28px,3vw,76px) clamp(48px,5vw,128px)}.prize[hidden]{display:none}
+
+#faq{padding:var(--gap) var(--m)}#faq dl{margin-top:calc(var(--gap)*.42)}
+#faq dl>div{display:grid;grid-template-columns:var(--two);align-items:baseline;padding:clamp(18px,1.9vw,48px) 0 clamp(22px,2.6vw,66px);border-top:2px solid}#faq dl>div:last-of-type{padding-bottom:0}#faq dl>div[hidden]{display:none}#faq dt{font-size:var(--lead);line-height:1.35;letter-spacing:-.025em}#faq dd{max-width:30em;font-size:var(--note)}#faq dd b{display:block;font-size:var(--big);line-height:1.1;letter-spacing:-.03em;margin:-.06em 0 .22em -.03em}#faq .y{color:var(--blue)}#faq .n{color:var(--red)}
+
+.meet{background:var(--pink);padding:clamp(64px,7vw,180px) var(--m);display:grid;grid-template-columns:var(--two);align-items:center;gap:32px 0}
+.meet [data-apply=notify]:not([hidden])~[data-apply=wait]:not(:hover){background:none;color:inherit;box-shadow:inset 0 0 0 2px} /* 검은 버튼은 가장 먼저 할 일 하나 */
+.lock2{--W:10.517;--H:1.842;--c:.921;--u:calc((100vw - 2*var(--m))/var(--W));--p:calc(var(--u)*.5);--b:calc(var(--p) + var(--c)*var(--u));position:relative;overflow:hidden;height:calc((var(--H) + 1.05)*var(--u));background:linear-gradient(#2342d6,var(--blue) 5px var(--b),#e23c20 0,var(--red) calc(var(--b) + 5px))}
+.lock2 img{position:absolute;max-width:none;width:calc((var(--W) + 1)*var(--u));left:calc(var(--m) - var(--u)*.5);top:calc(var(--p) - var(--u)*.5)}
+footer{background:var(--ink);color:#fff;padding:clamp(36px,3.6vw,90px) var(--m);display:grid;grid-template-columns:var(--two);gap:28px 0;font-size:var(--small)}footer h2{font-size:1em;letter-spacing:0;font-weight:400;line-height:1.6}footer ul{display:flex;flex-wrap:wrap;gap:0 1.4em;font-weight:700}[data-sponsors],footer dl{margin-top:1em}footer dt{font-weight:400}footer dd{font-weight:700}footer :focus-visible{outline-color:#fff}
+
+/* 창의 치수는 모두 글자 크기에 묶는다. 열려 있는 동안 뒤 페이지는 움직이지 않는다 */
+dialog:not([open]){display:none}dialog{border:0;padding:1.9em min(1.9em,6vw);width:min(24.7em,calc(100vw - 32px));background:#fff;color:var(--ink);font-size:clamp(17px,1.2vw,30px);line-height:1.5;box-shadow:-14px 14px 0 #1a002e55}dialog::backdrop{background:#0d0d1099}
+dialog h2{font-size:1.76em}dialog p{margin:.45em 0 1.2em}dialog p span{display:inline-block}dialog .btn{width:100%;margin-top:.55em;padding-inline:.5em;font-size:1.06em}dialog small{display:block;margin:.5em 0 .9em;font-size:.88em;text-align:center}
+html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable;background:#6e6e70}
+
+/* 세로로 긴 화면: 글자 틀을 다섯 줄로 바꾼다. 휴대폰의 '데스크톱 사이트'(가로 980)도 여기에 든다 */
+@media screen and (max-aspect-ratio:5/6){
+.hero{--W:5.834;--H:5.035;--c1:2.062;--c2:4.244;--x:3.07;--w:calc(100vw - 2*var(--m));--t:clamp(var(--u)*.2,min(6vw,100*var(--vh) - 123vw),80px);min-height:0}.hero h1 img{aspect-ratio:1280/1196}.info{padding-top:calc(var(--u)*.68);grid-template-columns:calc(var(--x)*var(--u)) 1fr;row-gap:.9em}.info .act{grid-column:1/-1;display:flex;text-align:left}.info .act span{margin:0;max-width:none}
+.lock2{--W:7.846;--H:3.824;--c:1.912}
+}
+@media screen and (max-aspect-ratio:5/6) and (min-width:641px){
+:root{--two:52.6fr 47.4fr;--bar:8vw;--h2:8.4vw;--lead:3.2vw;--body:2.9vw;--note:2.9vw;--small:2.6vw;--gap:11vw}
+.top{font-size:2.75vw}.top nav{margin-right:-1.1vw}.top nav a{padding:1.6vw 1.1vw}.info{font-size:3.25vw}
+.head,.meet{display:block}.head p{margin-top:.6em;max-width:25em}#faq dl,.meet .act{margin-top:4.4vw}
+.pairs li>div{height:73vw}.pairs h3{font-size:7.2vw}.pairs p{font-size:2.8vw}.pairs .a p{font-size:3.85vw}.pairs .q p{max-width:none}.pairs img{top:auto;height:auto}
+.facts dt+dd{font-size:5vw}.facts .big dt+dd{font-size:3.85vw}
+.days{display:block}.days article,.days article:first-child,.days article:last-child{display:grid;grid-template-columns:var(--two);padding:4vw var(--m) 5vw}.days article+article{background-image:linear-gradient(#1a002e4d,#1a002e00);background-size:100% 8px}.days h3{font-size:3.1vw}.days article{--f:19vw}.days ol{margin:0}.days li{font-size:3.1vw}.days li:first-child{border-top:0;padding-top:.3em}
+.score b{font-size:3vw}#faq dt{font-size:3vw}#faq dd{font-size:2.7vw}.meet h2{font-size:9.6vw}footer{font-size:2.2vw}
+dialog{font-size:2.7vw}
+}
+@media(max-width:640px){
+:root{--bar:52px;--h3:28px;--note:18px}.pairs h3,.meet h2{font-size:44px}
+.top{height:auto;min-height:var(--bar);flex-wrap:wrap;padding:0 7px 0 var(--m)}.top nav a:nth-child(4){display:none}.top nav{gap:0;margin:0 0 0 auto;flex-wrap:wrap;justify-content:flex-end}.top .logo,.top nav a{flex:none}.top nav a{padding:13px 11px;letter-spacing:-.03em}
+.head,.meet,.info,footer{display:block}.head p{margin-top:16px}
+.info{font-size:min(6.1vw,26px);line-height:1.3}.info p+p{margin-top:.42em}.info .act{display:flex;text-align:left;margin-top:18px;gap:12px}.info .act span{flex:1 1 10em;margin:0;max-width:none}.info .btn{padding:.24em 1.2em 0}
+.pairs li{display:block}.pairs .q p{max-width:none}.pairs li:first-child .a::after{content:'';position:absolute;inset:0 0 auto;height:8px;background:linear-gradient(#1a002e4d,#1a002e00);pointer-events:none}.pairs li>div{height:auto;padding:26px var(--m) 0}.pairs img{position:relative;inset:auto;width:calc(100% + 2*var(--m));max-width:none;margin:0 calc(var(--m)*-1);height:auto}.pairs .tallpic img{margin-top:-16.7vw;line-height:calc(33.4vw + 1.6em)}
+.facts{grid-template-columns:1fr;gap:24px}.facts>div:nth-child(odd){margin-right:0}.facts .big{--f:26vw}
+.days{display:block}.days article{--f:26vw;padding:26px var(--m) 40px}.days article+article{background-image:linear-gradient(#1a002e4d,#1a002e00);background-size:100% 8px}
+.score{--e:26vw;flex-wrap:wrap}.score li{width:50%}.score li:nth-child(n+3){background:linear-gradient(#1a002e4d,#1a002e00) 0 0/100% 8px no-repeat var(--blue)}
+#faq dl{margin-top:28px}#faq dl>div{display:block}#faq dd{margin-top:.5em}.meet .act{margin-top:22px}footer>div+div{margin-top:24px}
+}
+@media(max-width:350px){.top nav a{padding:13px 9px}}
+@media(max-width:300px){.top{position:relative}} /* 크게 확대하면 여러 줄이 된 맨 위 줄이 화면을 가리지 않게 */
+@media(min-width:961px) and (max-width:1240px) and (min-aspect-ratio:5/6){.info .act span{max-width:8.6em}}
+/* 눕힌 휴대폰과 폭이 좁은 창 */
+@media print,(min-width:620px) and (max-width:960px) and (min-aspect-ratio:5/6){.top nav{gap:0}.info{display:grid;padding-top:calc(var(--u)*.37 + 14px);font-size:clamp(16px,min(2.45vw,var(--u)*.335),24px)}.info p+p{margin:0}.info .act{display:contents}.info .btn{grid-area:1/3;justify-self:end;min-height:48px;padding:.24em 1.1em 0}.info .act span{grid-column:1/-1;margin:.5em 0 0;max-width:none;text-align:left}}
+@media print,(min-width:641px) and (max-width:719px) and (min-aspect-ratio:5/6){.pairs li>div{padding-top:20px}.pairs h3{font-size:36px}.pairs p{font-size:16px}.pairs li:nth-child(2) .q p{max-width:none}.pairs .a p{font-size:21px}.meet h2{font-size:38px}}
+@media print,(min-width:641px) and (max-width:1300px) and (min-aspect-ratio:5/6){.pairs li:nth-child(3) .q img{scale:.88;transform-origin:100% 100%}} /* 설명이 숫자에 닿지 않게 */
+/* 윈도우 고대비: 큰 글자는 흰 글자 그림이라 바탕색을 지킨다 */
+@media(forced-colors:active){.hero,.lock2,.score li{forced-color-adjust:none}.btn,dialog{border:2px solid}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.top nav,.top .btn:not([hidden]){transition:none}.btn:hover{translate:0}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.top{position:static}.hero{min-height:0}.pairs li,.days,.score,.crowd,.bye,#faq dl>div,.facts>div{break-inside:avoid}h2,.head{break-after:avoid}}

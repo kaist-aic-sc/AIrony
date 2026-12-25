@@ -5,7 +5,8 @@ body{background:#161514;color:#edeae4;font:17px/1.55 "Gothic A1","Apple SD Gothi
 h1,p{margin:0}
 #home{padding:clamp(28px,4vw,56px) max(3.2vw,20px) 80px}
 #home header p{text-wrap:pretty}#home header a{color:inherit;text-underline-offset:4px;white-space:nowrap}#home header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 32px;margin-bottom:32px}
-#home h2{margin:0}#draft{margin-top:72px;border-top:1px solid #4a4640;padding-top:36px}
+#home h2{margin:0}#draft,#mock{margin-top:72px;border-top:1px solid #4a4640;padding-top:36px}
+#done{display:block;color:inherit;text-decoration:none}#done img{display:block;width:100%;height:auto;margin-bottom:14px}#done b{font-size:clamp(20px,2vw,28px);margin-right:.7em}#done span{color:#b5afa5}#done:hover img,#home #done:focus-visible img{outline:3px solid #edeae4;outline-offset:4px}#home #done:focus-visible{outline:0}
 #home :is(h1,h2){font-size:clamp(30px,3.4vw,48px);line-height:1.15;font-weight:900;letter-spacing:-.05em}
 /* 시안 한 칸: 그림, 번호와 이름, 한 줄 설명, 색. 같은 시안의 다른 판은 그 밑에 작게 늘어놓는다 */
 .list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}
@@ -42,7 +43,7 @@ h1,p{margin:0}
 button:focus-visible{outline:3px solid #4d7dff;outline-offset:-3px}
 @media(max-width:900px){.list{grid-template-columns:1fr 1fr}}
 /* 휴대폰: 세로로 찍은 첫 화면을 두 줄로 보여 준다 */
-@media(max-width:600px){.ctl span{font-size:15px;line-height:1.3}#home{padding:28px 16px 64px}#home header{margin-bottom:24px}#draft{margin-top:48px;padding-top:28px}.list{gap:26px 12px}.list div>a{grid-template-columns:1fr}.list img{aspect-ratio:540/944;margin-bottom:8px}.list b{font-size:17px;line-height:1.35}.list span{font-size:15px;line-height:1.45;grid-row:auto}.list em{display:none}.list p{gap:6px}.list p a{flex-basis:36px}.list p b{font-size:13px}.ctl button{padding:0 14px}}
+@media(max-width:600px){.ctl span{font-size:15px;line-height:1.3}#home{padding:28px 16px 64px}#home header{margin-bottom:24px}#draft,#mock{margin-top:48px;padding-top:28px}#done b{display:block}.list{gap:26px 12px}.list div>a{grid-template-columns:1fr}.list img{aspect-ratio:540/944;margin-bottom:8px}.list b{font-size:17px;line-height:1.35}.list span{font-size:15px;line-height:1.45;grid-row:auto}.list em{display:none}.list p{gap:6px}.list p a{flex-basis:36px}.list p b{font-size:13px}.ctl button{padding:0 14px}}
 
 /* ---------- 전체 페이지 공통 ---------- */
 .pg{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:thin;outline:0}

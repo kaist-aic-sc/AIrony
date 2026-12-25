@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AIrony//KAIST AI Hackathon//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:airony-2027@kaist-aic-sc.github.io
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270205
+SUMMARY:AIrony 해커톤
+DESCRIPTION:AI가 만든 문제를 AI로 해결하는 2박 3일 해커톤.
+  참가하려면 미리 신청해야 합니다. 신청 기간은 아래
+  페이지에서 확인하세요. 첫날 체크인 14:00.\nhttps://airony.
+ kaist.ac.kr/one/
+URL:https://airony.kaist.ac.kr/one/
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR
