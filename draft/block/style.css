@@ -1,0 +1,94 @@
+/* 색은 세 가지뿐이다. 주홍 = 바탕(AI), 검정 = 문제, 하양 = 해답 */
+@font-face{font-family:Head;src:url(fonts/head.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Text;src:url(fonts/text.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--ai:#ff4a1c;--ink:#000;--paper:#fff;--g:clamp(18px,3.4vw,56px);--bar:76px;--head:Head,Text,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.6 Text,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.01em}
+h1,h2,h3,h4,p{margin:0;text-wrap:balance}dd,.intro{text-wrap:pretty}ul,ol,dl,dd{margin:0;padding:0;list-style:none}a{color:inherit}
+section{position:relative;scroll-margin-top:var(--bar);background:var(--paper);padding:clamp(84px,11vw,190px) var(--g)}
+.ai{background:var(--ai)}.ink{background:var(--ink);color:var(--paper)}
+h2{font:400 clamp(44px,7.8vw,132px)/1.04 var(--head);letter-spacing:-.025em;margin-bottom:clamp(28px,4.4vw,72px)}
+.skip{position:fixed;left:8px;top:-80px;z-index:9;display:flex;align-items:center;min-height:48px;padding:0 18px;background:var(--ink);color:var(--paper)}.skip:focus{top:8px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:var(--ai);color:var(--ink);font-weight:800;font-size:18px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+button.btn{border:0;font-family:inherit;cursor:pointer}@media(hover:hover){.btn:hover{background:var(--paper);color:var(--ink)}}
+
+/* 첫 화면 */
+.hero{height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));min-height:520px;padding:0 var(--g) clamp(18px,2.4vw,34px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(10px,1.6vw,24px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:64px;font-weight:700}
+nav{display:flex}header nav{display:none}nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;text-decoration:none}nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.stage{position:relative;container-type:size;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage canvas,.flat{position:absolute;inset:0;width:100%;height:100%}.flat{fill:var(--ink)}.wide{width:min(100%,288.5cqh)}.tall{width:min(100%,97.8cqh)}.tall{display:none}.live .flat{visibility:hidden}
+h1{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;font:400 1em/1 var(--head)}
+.name{font-size:clamp(54px,9vw,230px);line-height:.8;letter-spacing:-.03em;white-space:nowrap}.ai-mark{display:inline-block;margin-right:.05em;padding:.075em .07em .02em .05em;background:var(--ink);color:var(--ai)}
+.say{font-size:clamp(23px,3vw,76px);line-height:1.18;letter-spacing:-.02em}.say span{display:block}.say span+span{color:var(--paper)}.say span+span+span{color:inherit}
+
+/* 날짜와 신청: 첫 화면 맨 아래에 있다가 내려가면 위에 붙는다 */
+.bar{position:sticky;top:0;z-index:5;min-height:var(--bar);display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:4px 28px;padding:12px var(--g);background:var(--ink);color:var(--paper)}
+.bar b{font-weight:800;font-size:19px}.when{display:flex;align-items:center;white-space:nowrap}.bar [data-dday]{margin-left:12px;padding:3px 9px;background:var(--paper);color:var(--ink);font-weight:800;font-size:16px}
+.bar nav a{font-weight:600}
+
+/* 주제: 한 덩어리의 모서리. 왼쪽 면은 문제, 오른쪽 면은 해결 */
+#theme{padding-inline:0;padding-bottom:clamp(110px,13vw,230px);overflow-x:clip}#team{overflow-x:clip}#theme h2,#theme .intro{margin-inline:var(--g)}
+.intro{max-width:31em;font-size:clamp(19px,1.7vw,26px);font-weight:600}
+.folds{--a:6deg;display:grid;gap:clamp(8px,.9vw,16px);margin-top:clamp(70px,9vw,150px)}
+.folds li{display:grid;grid-template-columns:1fr 1fr}
+.folds li>div{padding:clamp(20px,3.2vw,56px) var(--g);min-height:clamp(210px,23vw,380px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.folds li>div:first-child{background:var(--ink);color:var(--paper);transform-origin:100% 50%;transform:skewY(var(--a))}
+.folds li>div:last-child{background:var(--paper);transform-origin:0 50%;transform:skewY(calc(var(--a)*-1))}
+.folds h3{font:400 clamp(27px,6.6vw,112px)/1.02 var(--head);letter-spacing:-.03em}.folds h4{font-size:clamp(15px,1.2vw,19px);font-weight:700}
+.folds p{font-size:clamp(17px,1.7vw,27px);line-height:1.45}.folds div:last-child p{font-size:clamp(19px,2.9vw,48px);font-weight:800;line-height:1.28;letter-spacing:-.035em}
+
+@property --a{syntax:"<angle>";inherits:true;initial-value:6deg}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.folds,.towers{animation:fold linear both;animation-timeline:view();animation-range:entry 0% cover 42%}}}
+@keyframes fold{from{--a:0deg}}
+
+/* 참가 안내 */
+.state{font-size:clamp(31px,5.5vw,92px);line-height:1.26;font-weight:600;letter-spacing:-.045em;max-width:14.5em}.state b{font-weight:900}
+#join dl{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,3.4vw,56px) clamp(20px,2.4vw,40px);margin-top:clamp(56px,7vw,120px)}#join dl div{border-top:3px solid;padding-top:16px}dt{font-weight:800;font-size:19px}dd{margin-top:6px;font-size:18px}
+
+/* 혼자 → 팀. 상자 하나가 한 명이고 모두 40개다. 화면에 들어오면 흩어져 있던 상자가 팀으로 모인다 */
+#team h2{font-size:clamp(38px,5.9vw,100px);max-width:11em}
+.people{--u:clamp(36px,4.6vw,92px);display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:calc(var(--u)*.7);margin:clamp(48px,6vw,100px) 0 clamp(56px,6.6vw,110px)}
+.people li{position:relative;width:calc(var(--u)*2);height:calc(var(--u)*2.35)}
+.people i{position:absolute;left:50%;width:var(--u);height:calc(var(--u)*1.28);margin-left:calc(var(--u)*-.5);background:linear-gradient(90deg,var(--ink) 50%,var(--paper) 0);clip-path:polygon(0 0,50% 22%,100% 0,100% 78%,50% 100%,0 78%);transition:transform .9s cubic-bezier(.3,0,.1,1)}
+.people i:nth-child(1){top:0}.people i:nth-child(2){transform:translate(-50%,var(--r))}.people i:nth-child(3){transform:translate(50%,var(--r))}.people i:nth-child(4){transform:translate(0,calc(var(--r)*2))}.people{--r:calc(var(--u)*.5)}
+.people.apart i{transform:translate(calc(var(--u)*var(--x)),calc(var(--u)*var(--y)))}
+.steps{border-top:4px solid}.steps li{display:grid;grid-template-columns:minmax(7.4em,1fr) 2fr;gap:4px 32px;align-items:baseline;padding:clamp(16px,1.7vw,26px) 0;border-bottom:4px solid;font-size:clamp(18px,1.9vw,30px);font-weight:600;line-height:1.4}.steps b{font:400 clamp(25px,3vw,50px)/1.1 var(--head);letter-spacing:-.02em}
+
+/* 일정: 넓은 화면에서는 한 시간이 같은 높이라서 세 날의 같은 시각이 나란히 놓인다 */
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,48px);margin-top:clamp(48px,6vw,96px)}.days h3{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;font-size:17px;line-height:1.4;font-weight:700}
+.days h3 b{font:400 clamp(76px,9.4vw,164px)/.8 var(--head);letter-spacing:-.05em;color:var(--ai)}.days ol{margin-top:28px}.days li{display:grid;grid-template-columns:4em 1fr;padding:15px 0;border-top:2px solid var(--paper);font-size:clamp(18px,1.45vw,23px);line-height:1.35;font-weight:700}time{font-variant-numeric:tabular-nums;font-weight:500}small{display:inline-block;font-size:16px;font-weight:500;color:#c4c4c4}
+@media(min-width:1000px){.days ol{display:grid;grid-template-rows:repeat(13,minmax(50px,auto));margin-top:40px}.days li{grid-row:calc(var(--s) - 9)/calc(var(--e) - 9);padding:10px 0;align-content:start}.days p{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline}}
+
+/* 심사 기준: 높이가 배점. 왼쪽 탑과 오른쪽 탑이 똑같이 절반이다 */
+.towers{--a:7deg;display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,7vw,130px);max-width:1180px;margin:clamp(60px,7vw,120px) auto 0}.towers ul{display:grid;gap:clamp(6px,.8vw,14px)}
+.towers li{display:grid;grid-template-columns:1fr 1fr;height:calc(var(--v)*clamp(6.6px,.86vw,14px))}
+.towers b,.towers span{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6%}
+.towers b{background:var(--ink);color:var(--paper);transform-origin:100% 50%;transform:skewY(var(--a));font:400 clamp(29px,4.6vw,82px)/1 var(--head);letter-spacing:-.04em}
+.towers span{background:var(--paper);transform-origin:0 50%;transform:skewY(calc(var(--a)*-1));font-weight:800;font-size:clamp(16px,2vw,34px);line-height:1.25;letter-spacing:-.03em}
+.prize{margin-top:clamp(64px,7vw,120px);font-size:clamp(19px,1.7vw,26px);font-weight:600}
+
+/* 질문 */
+#faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px clamp(32px,5vw,96px)}#faq dl>div{border-top:3px solid;padding:clamp(20px,1.9vw,30px) 0 clamp(36px,3.6vw,60px)}#faq dl>div:last-child{padding-bottom:0}
+#faq dt{font-size:clamp(21px,2.1vw,32px);line-height:1.35;letter-spacing:-.03em}#faq dd{max-width:36em;margin-top:12px;font-size:18px}
+
+/* 마지막 */
+#apply{padding-top:clamp(40px,5vw,80px)}#apply .stage{height:min(62svh,46vw)}.call{display:grid;gap:10px;margin-top:clamp(28px,4vw,64px);font-size:clamp(18px,1.6vw,24px);font-weight:700}.call h2{margin:0}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.call .btn{background:var(--ink);color:var(--paper);min-height:64px;font-size:21px}
+footer{padding:clamp(56px,6vw,110px) var(--g) calc(clamp(40px,4vw,72px) + env(safe-area-inset-bottom,0px))}footer h2{font:700 17px/1.4 Text,sans-serif;letter-spacing:0;margin:0 0 10px}footer ul{display:flex;flex-wrap:wrap;gap:4px .7em;font:400 clamp(30px,4.6vw,78px)/1.15 var(--head);letter-spacing:-.03em}footer div{margin-top:36px}footer>p{margin-top:clamp(40px,5vw,80px);font-weight:600}
+
+@media(max-width:1180px){.bar>[data-apply=status]{display:none}.bar{grid-template-columns:1fr auto auto}}
+@media(max-width:999px){.days{grid-template-columns:1fr;gap:64px}}
+@media(max-width:900px){header{gap:0}header p,.bar nav{display:none}header nav{display:flex;flex:1;margin:0 -8px;justify-content:space-between}nav a{padding:0 8px}.bar{grid-template-columns:auto 1fr auto;gap:2px 8px}.when{display:contents}.bar b{grid-area:1/1/2/3}.bar [data-dday]{grid-area:2/1/3/2;margin:0}.bar>[data-apply=status]{display:block;grid-area:2/2/3/3}.bar .btn{grid-area:1/3/3/4}#faq,#join dl{grid-template-columns:1fr}#join dl{gap:28px}}
+@media(max-aspect-ratio:1/1){.wide{display:none}.tall{display:block}h1,.say{display:block}.say{margin-top:26px}.name{display:block}#apply .stage{height:min(64svh,150vw)}}
+@media(max-width:700px){:root{--bar:78px}header{min-height:52px}.bar{padding-block:11px}.bar p{font-size:15px;line-height:1.4}.bar b{font-size:20px;letter-spacing:-.02em}.bar .btn{padding:0 12px;font-size:16px}.bar [data-dday]{padding:1px 6px;font-size:14px}
+.steps li{grid-template-columns:1fr}.people{--u:min(44px,(100vw - 2*var(--g))/10.4);grid-template-columns:repeat(4,auto);margin-top:72px}.say{font-size:clamp(20px,6.3vw,30px)}}
+@media(max-width:380px){nav a{padding:0 4px;font-size:16px}.bar b{font-size:18px}.bar .btn{padding:0 9px;font-size:15px}.bar p{font-size:14px}}
+@media(max-width:350px){.bar b{font-size:16px}.bar p{font-size:13px}.bar [data-dday]{font-size:13px;padding:0 4px}.bar .btn{padding:0 7px;font-size:14px}}
+
+/* 캘린더 선택 창 */
+dialog{border:0;padding:28px;width:min(420px,calc(100vw - 32px));background:var(--paper);color:var(--ink)}dialog::backdrop{background:#000b}dialog h2{font-size:38px;margin:0 0 8px}dialog .btn{width:100%;margin-top:10px}dialog form .btn{background:var(--ink);color:var(--paper)}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

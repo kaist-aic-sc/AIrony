@@ -1,6 +1,6 @@
 import { gl2, prog, quad, fit, fbo, texCanvas, paper, VS, HEAD, NOISE, ptr, seg, room } from '../lib.js';
 // 첫눈 위에 눌린 글자. 눈이 내려 덮이고, 다시 꾹 찍힌다. 손가락이나 커서가 지나가면 자국이 남는다.
-export default { id: 'snow', still: 0, tone: '화이트', name: '첫눈', idea: '눈에 찍힌 글자가 다시 눈으로 덮이는 화면', light: 1,
+export default { id: 'snow', tone: '화이트', name: '첫눈', idea: '눈에 찍힌 글자가 다시 눈으로 덮이는 화면', light: 1,
   named: 1, tip: '눈 위에 그림을 그려 보세요.', css: `background:#dfe6f2;color:#16233f`, cls: 'lb',
   sub: `.ln{font:800 clamp(29px,4.2vw,66px)/1.18 Hahmlet;letter-spacing:-.045em}@media(max-width:349px){.go p{letter-spacing:-.03em}}@media(min-width:601px){.tip{top:84px}}@media(min-width:701px){.tip{top:38px;left:calc(var(--g) + 88px);transform:translateY(-50%)}}`,
   make(c, el) {

@@ -81,3 +81,10 @@ export function stage(c, { fov = 30, bg = '#100f0e', env = .5, ortho = false, ex
     free() { R.dispose(); G.dispose(); R.forceContextLoss(); } };
 }
 export function canvasTex(k, rep) { const t = new THREE.CanvasTexture(k); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
+// 'AI' 두 글자를 상자에 맞춰 쓴다. I 는 위아래에 가로획을 붙여 소문자 l 로 읽히지 않게 한다. 비율을 지키며 상자 가운데에 놓는다.
+export function aiText(x, X, Y, W, H, { font = '900 $px Archivo', wide = 1.62, th = .2, gap = .05, stretch = false } = {}) {
+  x.save(); x.font = font.replace('$', 400); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  const A = x.measureText('A'), I = x.measureText('I'), h = I.actualBoundingBoxAscent, t = h * th, iw = I.width * wide, q = A.width + h * gap, w = q + iw;
+  let a = W / w, b = H / h; if (!stretch) a = b = Math.min(a, b); x.translate(X + (W - w * a) / 2, Y + (H - h * b) / 2); x.scale(a, b); x.fillText('A', 0, h); x.fillText('I', q + (iw - I.width) / 2, h);
+  x.fillRect(q, 0, iw, t); x.fillRect(q, h - t, iw, t); x.restore();
+}

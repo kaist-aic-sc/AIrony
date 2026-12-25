@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AIrony 초안: 틀린 말 고치기, 제목까지</title>
+<meta name="theme-color" content="#ffe100">
+<link rel="preload" href="fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="../state.js" defer></script>
+<script src="../actions.js" defer></script>
+<script src="wrong.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <nav aria-label="주요 메뉴"><a href="#theme">주제</a><a href="#join">참가 안내</a><a href="#plan">일정</a><a href="#judge">심사</a><a href="#faq">질문</a></nav>
+</header>
+<main id="main">
+<section class="hero">
+  <h1>AIrony</h1>
+  <p class="lead">AI가 만든 문제를 AI로 해결하는 <span>KAIST 2박 3일 해커톤</span></p>
+  <div class="when">
+    <p class="date">2027. 2. 2.(화) – 2. 4.(목) <span data-dday data-live></span></p>
+    <p>KAIST 재학생이면 누구나 신청할 수 있습니다.</p>
+    <p data-apply="status">신청 기간은 추후 공개합니다.</p>
+    <p class="go"><a class="btn" data-apply="link" href="#apply" hidden>참가 신청하기</a>
+    <a class="btn" data-apply="notify" hidden>신청 시작 알림 받기</a>
+    <a class="btn" data-apply="wait" href="../airony.ics" download data-cal>캘린더에 추가</a></p>
+  </div>
+  <div class="quiz" role="group" aria-labelledby="note">
+    <p class="note" id="note">AI에게 한 군데를 틀리게 써 달라고 했습니다. <span class="ask">틀린 말을 눌러 보세요.</span><span class="nojs">바른 말은 ‘훈민정음을’입니다.</span></p>
+    <p class="say"><span class="row"><button type="button" class="w">세종대왕은</button></span> <span class="row"><button type="button" class="w x"><span class="was">노트북을</span></button></span> <span class="row"><button type="button" class="w">만들었다.</button></span></p>
+    <div class="res"><p aria-live="polite"></p><button type="button" class="act" hidden>다음 문장</button></div>
+  </div>
+</section>
+<section id="theme" class="blue">
+  <h2>AI가 만든 문제를 <span class="ans">AI로 해결합니다</span></h2>
+  <p class="lede">AI 때문에 생긴 사회 문제를 하나 골라, AI로 해결하는 서비스를 만듭니다. 어떤 문제를 고를지는 팀이 자유롭게 정합니다. 아래는 예시입니다.</p>
+  <ul class="topics">
+    <li><div><h3>딥페이크</h3><p>진짜와 구분하기 어려운 가짜 영상과 음성</p></div><div><h4>해결 예시</h4><p>통화 상대가 딥페이크인지 알려 주는 서비스</p></div></li>
+    <li><div><h3>AI 대필</h3><p>AI가 대신 써 주는 과제와 면접 답변</p></div><div><h4>해결 예시</h4><p>결과물보다 작성 과정을 보는 평가 도구</p></div></li>
+    <li><div><h3>할루시네이션</h3><p>틀린 내용을 사실처럼 말하는 AI</p></div><div><h4>해결 예시</h4><p>출처를 찾아 답변이 맞는지 확인하는 도구</p></div></li>
+  </ul>
+</section>
+<section id="join" class="white">
+  <h2 class="fx"><span class="x"><del class="was" aria-hidden="true">AI 전공만</del> <ins class="now">누구나</ins></span> <span>신청할 수 있습니다</span></h2>
+  <p class="lede">KAIST 재학생이면 전공과 학년은 상관없습니다.</p>
+  <p class="state"><b>40명</b>이 <b>3~4명씩</b> 팀을 만들고, <b>2박 3일</b> 동안 <b>동작하는 데모</b>를 개발합니다.</p>
+  <dl class="facts">
+    <div><dt>결과물</dt><dd>동작하는 데모입니다. 직접 시연할 수 있으면 됩니다.</dd></div>
+    <div><dt>제공 사항</dt><dd>API 크레딧과 GPU, 현업 멘토링을 제공합니다.</dd></div>
+    <div><dt>숙소</dt><dd>기숙사를 이용할 수 있습니다.</dd></div>
+    <div><dt>장소</dt><dd data-fill="place">추후 공개합니다.</dd></div>
+  </dl>
+</section>
+<section id="team">
+  <h2 class="fx"><span class="x"><del class="was" aria-hidden="true">팀을 짜서</del> <ins class="now">혼자</ins></span> <span>신청합니다</span></h2>
+  <p class="lede">신청은 개인별로 받고, 팀은 첫날 현장에서 정합니다.</p>
+  <ul class="me" aria-hidden="true"><li><i>나</i><i>나</i><i>나</i></li><li><i>나</i><i>나</i><i>나</i><i>나</i></li><li><i>나</i><i>나</i><i>나</i></li><li><i>나</i><i>나</i><i>나</i></li><li><i>나</i><i>나</i><i>나</i><b>나</b></li><li><i>나</i><i>나</i><i>나</i></li><li><i>나</i><i>나</i><i>나</i></li><li><i>나</i><i>나</i><i>나</i></li><li><i>나</i><i>나</i><i>나</i><i>나</i></li><li><i>나</i><i>나</i><i>나</i></li><li><i>나</i><i>나</i><i>나</i><i>나</i></li><li><i>나</i><i>나</i><i>나</i></li></ul>
+  <ol class="steps">
+    <li><b>신청할 때</b><p>관심 주제를 적습니다.</p></li>
+    <li><b>2. 2.(화) 16:00</b><p>관심 주제가 비슷한 사람끼리 만나 3~4명씩 팀을 만듭니다.</p></li>
+    <li><b>20:00</b><p>팀당 1분씩 아이디어를 발표합니다.</p></li>
+    <li><b>21:00</b><p>개발을 시작합니다.</p></li>
+  </ol>
+</section>
+<section id="plan" class="ink">
+  <h2>일정</h2>
+  <p class="lede">2월 2일(화) 14:00 체크인부터 2월 4일(목) 16:00 시상식, 폐회식까지 이어집니다.</p>
+  <div class="days">
+    <article><h3><span class="d">2. 2.</span> <span class="t">화요일 <span>팀 구성과 주제 선정</span></span></h3><ol><li><time datetime="2027-02-02T14:00+09:00">14:00</time><p>체크인</p></li><li><time datetime="2027-02-02T15:00+09:00">15:00</time><p>개회식, 주제 소개</p></li><li><time datetime="2027-02-02T16:00+09:00">16:00</time><p>팀 빌딩 <small>관심 주제가 비슷한 사람끼리</small></p></li><li><time datetime="2027-02-02T20:00+09:00">20:00</time><p>아이디어 발표 <small>팀당 1분</small></p></li><li><time datetime="2027-02-02T21:00+09:00">21:00</time><p>개발 시작</p></li></ol></article>
+    <article><h3><span class="d">2. 3.</span> <span class="t">수요일 <span>개발과 멘토링</span></span></h3><ol><li><time datetime="2027-02-03T10:00+09:00">10:00</time><p>세미나</p></li><li><time datetime="2027-02-03T14:00+09:00">14:00</time><p>개발, 팀별 멘토링 <small>멘토링은 18시까지</small></p></li><li><time datetime="2027-02-03T20:00+09:00">20:00</time><p>중간 점검 <small>팀당 2분</small></p></li><li><time datetime="2027-02-03T21:00+09:00">21:00</time><p>개발 <small>행사장 밤새 개방</small></p></li></ol></article>
+    <article><h3><span class="d">2. 4.</span> <span class="t">목요일 <span>발표와 시상</span></span></h3><ol><li><time datetime="2027-02-04T11:00+09:00">11:00</time><p>제출 마감</p></li><li><time datetime="2027-02-04T13:00+09:00">13:00</time><p>데모 발표, 심사 <small>발표 5분, 질의응답 3분</small></p></li><li><time datetime="2027-02-04T16:00+09:00">16:00</time><p>시상식, 폐회식</p></li></ol></article>
+  </div>
+</section>
+<section id="judge">
+  <h2 class="fx"><span class="x"><del class="was" aria-hidden="true">기술이</del> <ins class="now">문제 정의와 발표가</ins></span> <span>배점의 절반입니다</span></h2>
+  <ul class="score"><li class="p30"><span>문제 정의</span> <b>30%</b></li><li class="p30"><span>데모 구현</span> <b>30%</b></li><li class="p20"><span>발표</span> <b>20%</b></li><li class="p20"><span>기술 완성도</span> <b>20%</b></li></ul>
+  <p class="prize">시상 내역은 <span data-fill="prize">추후 공개합니다.</span></p>
+</section>
+<section id="faq" class="white"><h2>자주 묻는 질문</h2>
+  <dl>
+    <div><dt>멘토링을 받을 수 있나요?</dt><dd>네. 둘째 날 14:00부터 18:00까지 팀별로 현업 멘토링을 받을 수 있습니다.</dd></div>
+    <div><dt>AI 전공이 아니어도 신청할 수 있나요?</dt><dd>네. KAIST 재학생이면 누구나 신청할 수 있습니다. 심사 배점의 절반은 문제 정의와 발표입니다.</dd></div>
+    <div><dt>팀을 미리 짜서 신청할 수 있나요?</dt><dd>아니요. 팀은 첫날 현장에서 정합니다. 신청할 때 관심 주제를 적어 주시면 비슷한 분들끼리 만날 수 있게 도와드립니다.</dd></div>
+    <div><dt>어떤 도구를 쓸 수 있나요?</dt><dd>행사에서 제공하는 API 크레딧과 GPU를 쓸 수 있습니다. 자세한 규칙은 개회식에서 안내합니다.</dd></div>
+    <div><dt>숙소가 있나요?</dt><dd>네. 기숙사를 이용할 수 있습니다. 신청할 때 숙박 여부를 선택해 주세요.</dd></div>
+    <div data-contact hidden><dt>더 궁금한 점은 어디에 물어보나요?</dt><dd></dd></div>
+  </dl>
+</section>
+<section id="apply" class="blue"><h2>2월 2일에 <span>만나요</span></h2>
+  <p data-apply="status">신청 기간은 추후 공개합니다.</p>
+  <a class="btn" data-apply="link" href="#apply" hidden>참가 신청하기</a>
+  <a class="btn" data-apply="notify" hidden>신청 시작 알림 받기</a>
+  <a class="btn" data-apply="wait" href="../airony.ics" download data-cal>캘린더에 추가</a>
+  <button class="btn" type="button" data-share hidden>친구에게 공유</button>
+</section>
+</main>
+<footer>
+  <div><h2>주관</h2><ul><li>KAIST AI컴퓨팅학과 학생회</li><li>Include</li><li>Vlab</li></ul></div>
+  <div data-sponsors hidden><h2>후원</h2><ul></ul></div>
+  <p class="slogan" lang="en">AI Solutions for <span class="nw">AI-made</span> Problems</p>
+</footer>
+<dialog id="cal" aria-labelledby="cal-t">
+  <h2 id="cal-t">캘린더에 추가</h2>
+  <p>AIrony, 2027. 2. 2.(화) – 2. 4.(목)</p>
+  <a class="act" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=AIrony%20%28KAIST%20AI%20%ED%95%B4%EC%BB%A4%ED%86%A4%29&amp;dates=20270202%2F20270205&amp;details=https%3A%2F%2Fairony.kaist.ac.kr%2Fsite%2F" target="_blank" rel="noopener">Google 캘린더</a>
+  <a class="act" href="../airony.ics" download>Apple, Outlook 캘린더</a>
+  <button class="act" type="button" data-copy="AIrony, KAIST 2박 3일 AI 해커톤. 2027. 2. 2.(화) – 2. 4.(목)">날짜와 주소 복사</button>
+  <form method="dialog"><button class="act">닫기</button></form>
+</dialog>
+</body>
+</html>

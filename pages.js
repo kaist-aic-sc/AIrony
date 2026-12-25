@@ -55,6 +55,14 @@ export const P = {
   posters: { v: ['big', 'cols', 'tiles', 'stack', 'grid'], tone: 'bacabc' },
   scan: { v: ['two', 'text', 'time', 'bars', 'names'], tone: 'aababa' },
   pencil: { v: ['two', 'cols', 'rows', 'bars', 'names'], tone: 'abaaba' },
+  // 초안
+  pencil0: { v: ['two', 'cols', 'rows', 'bars', 'names'], tone: 'abaaba' },
+  ext: { v: ['two', 'cols', 'rows', 'bars', 'names'], tone: 'abaaba' },
+  crack: { v: ['two', 'cols', 'rows', 'bars', 'names'], tone: 'abaaba' },
+  zipper: { v: ['two', 'cols', 'rows', 'bars', 'names'], tone: 'abaaba' },
+  vacuum: { v: ['two', 'cols', 'rows', 'bars', 'names'], tone: 'abaaba' },
+  plug: { v: ['two', 'cols', 'rows', 'bars', 'names'], tone: 'abaaba' },
+  bricks: { v: ['two', 'cols', 'rows', 'bars', 'names'], tone: 'abaaba' },
 };
 const pick = (o, k) => o[k]();
 export function body(id) {

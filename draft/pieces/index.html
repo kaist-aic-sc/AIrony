@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AIrony 초안: 조각 글자</title>
+<meta name="theme-color" content="#00513b">
+<link rel="preload" href="fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="../state.js" defer></script>
+<script src="../actions.js" defer></script>
+<script src="pieces.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top">
+  <nav aria-label="주요 메뉴"><a href="#theme">주제</a><a href="#join">참가 안내</a><a href="#plan">일정</a><a href="#judge">심사</a><a href="#faq">질문</a></nav>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="name">
+  <div class="who">
+    <h1 id="name">AIrony</h1>
+    <div class="info">
+      <p class="lead">AI가 만든 문제를 AI로 해결하는 <span class="nb">KAIST 2박 3일 해커톤</span></p>
+      <p class="when"><span class="nb">2027. 2. 2.(화) – 2. 4.(목)</span> <span class="dday" data-dday data-live></span></p>
+      <p class="whom">KAIST 재학생이면 누구나 신청할 수 있습니다.</p>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="field" role="img" aria-label="'문제'라는 글자의 조각 15개가 자리를 옮겨 '해답'이라는 글자가 되는 그림">
+      <svg class="slots" aria-hidden="true"></svg>
+      <i class="p c0" style="--w:3;--h:13;--x0:19;--y0:0;--x1:9;--y1:0;--m0:6;--n0:14;--m1:9;--n1:0;--pl:polygon(calc(1*var(--u)) 0,calc(3*var(--u)) 0,calc(3*var(--u)) calc(13*var(--v)),calc(1*var(--u)) calc(13*var(--v)),calc(1*var(--u)) calc(8*var(--v)),0 calc(8*var(--v)),0 calc(6*var(--v)),calc(1*var(--u)) calc(6*var(--v)));--hl:polygon(calc(1*var(--u)) 0,calc(3*var(--u) + 2*var(--g)) 0,calc(3*var(--u) + 2*var(--g)) calc(13*var(--v) + 2*var(--g)),calc(1*var(--u)) calc(13*var(--v) + 2*var(--g)),calc(1*var(--u)) calc(8*var(--v) + 2*var(--g)),0 calc(8*var(--v) + 2*var(--g)),0 calc(6*var(--v)),calc(1*var(--u)) calc(6*var(--v)))"></i>
+      <i class="p c1" style="--w:6;--h:6;--x0:13;--y0:7;--x1:0;--y1:5;--m0:0;--n0:21;--m1:0;--n1:5;--pl:polygon(0 0,calc(6*var(--u)) 0,calc(6*var(--u)) calc(6*var(--v)),calc(4*var(--u)) calc(6*var(--v)),calc(4*var(--u)) calc(2*var(--v)),calc(2*var(--u)) calc(2*var(--v)),calc(2*var(--u)) calc(6*var(--v)),0 calc(6*var(--v)));--hl:polygon(0 0,calc(6*var(--u) + 2*var(--g)) 0,calc(6*var(--u) + 2*var(--g)) calc(6*var(--v) + 2*var(--g)),calc(4*var(--u)) calc(6*var(--v) + 2*var(--g)),calc(4*var(--u)) calc(2*var(--v) + 2*var(--g)),calc(2*var(--u) + 2*var(--g)) calc(2*var(--v) + 2*var(--g)),calc(2*var(--u) + 2*var(--g)) calc(6*var(--v) + 2*var(--g)),0 calc(6*var(--v) + 2*var(--g)))"></i>
+      <i class="p c2" style="--w:2;--h:13;--x0:23;--y0:0;--x1:7;--y1:0;--m0:10;--n0:14;--m1:7;--n1:0"></i>
+      <i class="p c1" style="--w:10;--h:5;--x0:1;--y0:0;--x1:13;--y1:7;--m0:1;--n0:0;--m1:0;--n1:21;--pl:polygon(0 0,calc(2*var(--u)) 0,calc(2*var(--u)) calc(4*var(--v)),calc(8*var(--u)) calc(4*var(--v)),calc(8*var(--u)) 0,calc(10*var(--u)) 0,calc(10*var(--u)) calc(5*var(--v)),0 calc(5*var(--v)));--hl:polygon(0 0,calc(2*var(--u) + 2*var(--g)) 0,calc(2*var(--u) + 2*var(--g)) calc(4*var(--v)),calc(8*var(--u)) calc(4*var(--v)),calc(8*var(--u)) 0,calc(10*var(--u) + 2*var(--g)) 0,calc(10*var(--u) + 2*var(--g)) calc(5*var(--v) + 2*var(--g)),0 calc(5*var(--v) + 2*var(--g)))"></i>
+      <i class="p c2" style="--w:6;--h:2;--x0:3;--y0:0;--x1:0;--y1:11;--m0:3;--n0:0;--m1:0;--n1:11"></i>
+      <i class="p c2" style="--w:6;--h:2;--x0:13;--y0:0;--x1:0;--y1:2;--m0:0;--n0:14;--m1:0;--n1:2"></i>
+      <i class="p c1" style="--w:4;--h:3;--x0:4;--y0:6;--x1:20;--y1:0;--m0:4;--n0:6;--m1:7;--n1:14;--pl:polygon(0 0,calc(2*var(--u)) 0,calc(2*var(--u)) calc(1*var(--v)),calc(4*var(--u)) calc(1*var(--v)),calc(4*var(--u)) calc(3*var(--v)),0 calc(3*var(--v)));--hl:polygon(0 0,calc(2*var(--u) + 2*var(--g)) 0,calc(2*var(--u) + 2*var(--g)) calc(1*var(--v)),calc(4*var(--u) + 2*var(--g)) calc(1*var(--v)),calc(4*var(--u) + 2*var(--g)) calc(3*var(--v) + 2*var(--g)),0 calc(3*var(--v) + 2*var(--g)))"></i>
+      <i class="p c0" style="--w:2;--h:5;--x0:15;--y0:2;--x1:13;--y1:0;--m0:2;--n0:16;--m1:0;--n1:14"></i>
+      <i class="p c2" style="--w:6;--h:2;--x0:1;--y0:11;--x1:13;--y1:4;--m0:1;--n0:11;--m1:0;--n1:18;--pl:polygon(calc(2*var(--u)) 0,calc(6*var(--u)) 0,calc(6*var(--u)) calc(2*var(--v)),0 calc(2*var(--v)),0 calc(1*var(--v)),calc(2*var(--u)) calc(1*var(--v)));--hl:polygon(calc(2*var(--u)) 0,calc(6*var(--u) + 2*var(--g)) 0,calc(6*var(--u) + 2*var(--g)) calc(2*var(--v) + 2*var(--g)),0 calc(2*var(--v) + 2*var(--g)),0 calc(1*var(--v)),calc(2*var(--u)) calc(1*var(--v)))"></i>
+      <i class="p c0" style="--w:4;--h:2;--x0:0;--y0:6;--x1:1;--y1:0;--m0:0;--n0:6;--m1:1;--n1:0"></i>
+      <i class="p c1" style="--w:4;--h:2;--x0:7;--y0:11;--x1:15;--y1:0;--m0:7;--n0:11;--m1:2;--n1:14"></i>
+      <i class="p c0" style="--w:6;--h:1;--x0:3;--y0:3;--x1:13;--y1:12;--m0:3;--n0:3;--m1:0;--n1:26"></i>
+      <i class="p c0" style="--w:6;--h:1;--x0:6;--y0:6;--x1:15;--y1:9;--m0:6;--n0:6;--m1:2;--n1:23"></i>
+      <i class="p c0" style="--w:2;--h:3;--x0:1;--y0:9;--x1:20;--y1:3;--m0:1;--n0:9;--m1:7;--n1:17"></i>
+      <i class="p c2" style="--w:4;--h:1;--x0:8;--y0:7;--x1:19;--y1:12;--m0:8;--n0:7;--m1:6;--n1:26"></i>
+    </div>
+  </div>
+  <div class="ctl">
+    <p class="cap"><span class="fact">'문제'의 조각 15개를 옮기면 '해답'이 됩니다.</span> <span class="drag" id="say" role="status"></span></p>
+    <button class="flip" type="button" id="flip" hidden><svg class="mini" viewBox="0 0 25 13" preserveAspectRatio="none" aria-hidden="true"><g class="m0"><path class="c0" d="M20 0L22 0L22 13L20 13L20 8L19 8L19 6L20 6ZM15 2L17 2L17 7L15 7ZM0 6L4 6L4 8L0 8ZM3 3L9 3L9 4L3 4ZM6 6L12 6L12 7L6 7ZM1 9L3 9L3 12L1 12Z"/><path class="c1" d="M13 7L19 7L19 13L17 13L17 9L15 9L15 13L13 13ZM1 0L3 0L3 4L9 4L9 0L11 0L11 5L1 5ZM4 6L6 6L6 7L8 7L8 9L4 9ZM7 11L11 11L11 13L7 13Z"/><path class="c2" d="M23 0L25 0L25 13L23 13ZM3 0L9 0L9 2L3 2ZM13 0L19 0L19 2L13 2ZM3 11L7 11L7 13L1 13L1 12L3 12ZM8 7L12 7L12 8L8 8Z"/></g><g class="m1"><path class="c0" d="M10 0L12 0L12 13L10 13L10 8L9 8L9 6L10 6ZM13 0L15 0L15 5L13 5ZM1 0L5 0L5 2L1 2ZM13 12L19 12L19 13L13 13ZM15 9L21 9L21 10L15 10ZM20 3L22 3L22 6L20 6Z"/><path class="c1" d="M0 5L6 5L6 11L4 11L4 7L2 7L2 11L0 11ZM13 7L15 7L15 11L21 11L21 7L23 7L23 12L13 12ZM20 0L22 0L22 1L24 1L24 3L20 3ZM15 0L19 0L19 2L15 2Z"/><path class="c2" d="M7 0L9 0L9 13L7 13ZM0 11L6 11L6 13L0 13ZM0 2L6 2L6 4L0 4ZM15 4L19 4L19 6L13 6L13 5L15 5ZM19 12L23 12L23 13L19 13Z"/></g></svg><span>문제로 되돌리기</span></button>
+    <button class="hand" type="button" id="hand" aria-pressed="false" hidden>직접 맞추기</button>
+  </div>
+  <div class="go">
+    <p data-apply="status">신청 기간은 추후 공개합니다.</p>
+    <a class="btn" data-apply="link" href="#apply" hidden>참가 신청하기</a>
+    <a class="btn" data-apply="notify" hidden>신청 시작 알림 받기</a>
+    <a class="btn" data-apply="wait" href="../airony.ics" download data-cal>캘린더에 추가</a>
+  </div>
+</section>
+
+<section class="theme" id="theme" aria-labelledby="t-theme">
+  <div class="grid">
+    <h2 id="t-theme">해커톤 주제</h2>
+    <p class="intro">AI 때문에 생긴 사회 문제를 하나 골라, AI로 해결하는 서비스를 만듭니다. 어떤 문제를 고를지는 팀이 자유롭게 정합니다. 아래는 예시입니다.</p>
+  </div>
+  <div class="heads" aria-hidden="true"><svg viewBox="0 0 25 13" preserveAspectRatio="none"><path class="c0" d="M20 0L22 0L22 13L20 13L20 8L19 8L19 6L20 6ZM15 2L17 2L17 7L15 7ZM0 6L4 6L4 8L0 8ZM3 3L9 3L9 4L3 4ZM6 6L12 6L12 7L6 7ZM1 9L3 9L3 12L1 12Z"/><path class="c1" d="M13 7L19 7L19 13L17 13L17 9L15 9L15 13L13 13ZM1 0L3 0L3 4L9 4L9 0L11 0L11 5L1 5ZM4 6L6 6L6 7L8 7L8 9L4 9ZM7 11L11 11L11 13L7 13Z"/><path class="c2" d="M23 0L25 0L25 13L23 13ZM3 0L9 0L9 2L3 2ZM13 0L19 0L19 2L13 2ZM3 11L7 11L7 13L1 13L1 12L3 12ZM8 7L12 7L12 8L8 8Z"/></svg><svg viewBox="0 0 25 13" preserveAspectRatio="none"><path class="c0" d="M10 0L12 0L12 13L10 13L10 8L9 8L9 6L10 6ZM13 0L15 0L15 5L13 5ZM1 0L5 0L5 2L1 2ZM13 12L19 12L19 13L13 13ZM15 9L21 9L21 10L15 10ZM20 3L22 3L22 6L20 6Z"/><path class="c1" d="M0 5L6 5L6 11L4 11L4 7L2 7L2 11L0 11ZM13 7L15 7L15 11L21 11L21 7L23 7L23 12L13 12ZM20 0L22 0L22 1L24 1L24 3L20 3ZM15 0L19 0L19 2L15 2Z"/><path class="c2" d="M7 0L9 0L9 13L7 13ZM0 11L6 11L6 13L0 13ZM0 2L6 2L6 4L0 4ZM15 4L19 4L19 6L13 6L13 5L15 5ZM19 12L23 12L23 13L19 13Z"/></svg></div>
+  <ul class="pairs">
+    <li class="r1"><div class="q"><h3>딥페이크</h3><p>진짜와 구분하기 어려운 가짜 영상과 음성</p></div><p class="s">통화 상대가 딥페이크인지 알려 주는 서비스</p></li>
+    <li class="r2"><div class="q"><h3>AI 대필</h3><p>AI가 대신 써 주는 과제와 면접 답변</p></div><p class="s">결과물보다 작성 과정을 보는 평가 도구</p></li>
+    <li class="r3"><div class="q"><h3>할루시네이션</h3><p>틀린 내용을 사실처럼 말하는 AI</p></div><p class="s">출처를 찾아 답변이 맞는지 확인하는 도구</p></li>
+  </ul>
+</section>
+
+<section class="join" id="join" aria-labelledby="t-join">
+  <h2 id="t-join">참가 안내</h2>
+  <div class="grid">
+    <figure>
+      <svg viewBox="0 0 10 4" preserveAspectRatio="none" role="img" aria-label="칸 40개를 3칸이나 4칸짜리 조각으로 나눈 그림"><path class="c2" d="M0 0L1 0L1 1L2 1L2 2L0 2Z"/><path class="c1" d="M0 2L1 2L1 3L2 3L2 4L0 4Z"/><path class="c1" d="M1 0L3 0L3 2L2 2L2 1L1 1Z"/><path class="c0" d="M3 1L4 1L4 3L1 3L1 2L3 2Z"/><path class="c2" d="M2 3L5 3L5 4L2 4Z"/><path class="c2" d="M3 0L6 0L6 2L5 2L5 1L3 1Z"/><path class="c1" d="M4 1L5 1L5 2L7 2L7 3L4 3Z"/><path class="c0" d="M5 3L9 3L9 4L5 4Z"/><path class="c0" d="M6 0L8 0L8 2L6 2Z"/><path class="c2" d="M7 2L10 2L10 4L9 4L9 3L7 3Z"/><path class="c1" d="M8 0L10 0L10 2L8 2Z"/><path class="lines" d="M1 0V4M2 0V4M3 0V4M4 0V4M5 0V4M6 0V4M7 0V4M8 0V4M9 0V4M0 1H10M0 2H10M0 3H10"/></svg>
+      <figcaption>한 칸은 한 사람, 한 조각은 한 팀입니다. 팀을 나눈 예시입니다.</figcaption>
+    </figure>
+    <dl class="big">
+      <div><dt>참가 대상</dt><dd class="v">KAIST 재학생 40명</dd><dd>전공과 학년은 상관없습니다.</dd></div>
+      <div><dt>팀 구성</dt><dd class="v">팀당 3~4명</dd><dd>신청은 개인별로 받고, 팀은 첫날 현장에서 정합니다.</dd></div>
+    </dl>
+    <dl class="etc">
+      <div><dt>결과물</dt><dd class="v">동작하는 데모</dd><dd>직접 시연할 수 있으면 됩니다.</dd></div>
+      <div><dt>제공 사항</dt><dd class="v">API 크레딧과 GPU</dd><dd>현업 멘토링도 제공합니다.</dd></div>
+      <div><dt>숙소</dt><dd class="v">기숙사를 이용할 수 있습니다.</dd></div>
+      <div><dt>장소</dt><dd class="v" data-fill="place">추후 공개합니다.</dd></div>
+    </dl>
+  </div>
+  <div class="solo">
+    <h3>혼자 신청하면 팀은 이렇게 정해집니다</h3>
+    <ol>
+      <li><b>신청할 때</b><span>관심 주제를 적습니다.</span></li>
+      <li><b>2월 2일(화) 16:00</b><span>관심 주제가 비슷한 사람끼리 만나 3~4명씩 팀을 만듭니다.</span></li>
+      <li><b>20:00</b><span>팀당 1분씩 아이디어를 발표합니다.</span></li>
+      <li><b>21:00</b><span>개발을 시작합니다.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="plan" id="plan" aria-labelledby="t-plan">
+  <div class="days">
+  <div class="ph"><h2 id="t-plan">일정</h2>
+  <p>2월 2일(화) 14:00 체크인부터 2월 4일(목) 16:00 시상식, 폐회식까지 이어집니다. 조각의 길이는 다음 순서가 시작할 때까지의 시간입니다.</p></div>
+    <article class="d2" style="--from:14"><h3><b>2. 2.(화)</b> 팀 구성과 주제 선정</h3><ol>
+      <li class="c0" style="--s:4;--l:1"><time datetime="2027-02-02T14:00+09:00">14:00</time> <span>체크인</span></li>
+      <li class="c2" style="--s:5;--l:1"><time datetime="2027-02-02T15:00+09:00">15:00</time> <span>개회식, 주제 소개</span></li>
+      <li class="c0" style="--s:6;--l:4"><time datetime="2027-02-02T16:00+09:00">16:00</time> <span>팀 빌딩</span> <small>관심 주제가 비슷한 사람끼리</small></li>
+      <li class="c2" style="--s:10;--l:1"><time datetime="2027-02-02T20:00+09:00">20:00</time> <span>아이디어 발표</span> <small>팀당 1분</small></li>
+      <li class="c1 night" style="--s:11;--l:3"><time datetime="2027-02-02T21:00+09:00">21:00</time> <span>개발 시작</span></li>
+    </ol></article>
+    <article class="d3" style="--from:10"><h3><b>2. 3.(수)</b> 개발과 멘토링</h3><ol>
+      <li class="c0" style="--s:0;--l:4"><time datetime="2027-02-03T10:00+09:00">10:00</time> <span>세미나</span></li>
+      <li class="c1" style="--s:4;--l:6"><time datetime="2027-02-03T14:00+09:00">14:00</time> <span>개발, 팀별 멘토링</span> <small>멘토링은 18시까지</small></li>
+      <li class="c2" style="--s:10;--l:1"><time datetime="2027-02-03T20:00+09:00">20:00</time> <span>중간 점검</span> <small>팀당 2분</small></li>
+      <li class="c1 night" style="--s:11;--l:3"><time datetime="2027-02-03T21:00+09:00">21:00</time> <span>개발</span> <small>행사장 밤새 개방</small></li>
+    </ol><i class="carry c1" style="--l:0" aria-hidden="true"></i></article>
+    <article class="d4" style="--from:10"><h3><b>2. 4.(목)</b> 발표와 시상</h3><ol>
+      <li class="c0" style="--s:1;--l:2"><time datetime="2027-02-04T11:00+09:00">11:00</time> <span>제출 마감</span></li>
+      <li class="c2" style="--s:3;--l:3"><time datetime="2027-02-04T13:00+09:00">13:00</time> <span>데모 발표, 심사</span> <small>발표 5분, 질의응답 3분</small></li>
+      <li class="c0" style="--s:6;--l:1"><time datetime="2027-02-04T16:00+09:00">16:00</time> <span>시상식, 폐회식</span></li>
+    </ol><i class="carry c1" style="--l:1" aria-hidden="true"></i></article>
+  </div>
+</section>
+
+<section class="judge" id="judge" aria-labelledby="t-judge">
+  <div class="grid"><h2 id="t-judge">심사 기준</h2>
+  <p class="intro">배점의 절반은 문제 정의와 발표입니다.</p></div>
+  <ul class="score">
+    <li class="j1"><span>문제 정의</span> <b>30%</b></li><li class="j2"><span>발표</span> <b>20%</b></li><li class="j3"><span>데모 구현</span> <b>30%</b></li><li class="j4"><span>기술 완성도</span> <b>20%</b></li>
+  </ul>
+  <p class="prize">시상 내역은 <span data-fill="prize">추후 공개합니다.</span></p>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="t-faq"><h2 id="t-faq"><span>자주</span> <span>묻는</span> <span>질문</span></h2>
+  <dl>
+    <div><dt>멘토링을 받을 수 있나요?</dt><dd>네. 둘째 날 14:00부터 18:00까지 팀별로 현업 멘토링을 받을 수 있습니다.</dd></div>
+    <div><dt>AI 전공이 아니어도 신청할 수 있나요?</dt><dd>네. KAIST 재학생이면 누구나 신청할 수 있습니다. 심사 배점의 절반은 문제 정의와 발표입니다.</dd></div>
+    <div><dt>팀을 미리 짜서 신청할 수 있나요?</dt><dd>아니요. 팀은 첫날 현장에서 정합니다. 신청할 때 관심 주제를 적어 주시면 비슷한 분들끼리 만날 수 있게 도와드립니다.</dd></div>
+    <div><dt>어떤 도구를 쓸 수 있나요?</dt><dd>행사에서 제공하는 API 크레딧과 GPU를 쓸 수 있습니다. 자세한 규칙은 개회식에서 안내합니다.</dd></div>
+    <div><dt>숙소가 있나요?</dt><dd>네. 기숙사를 이용할 수 있습니다. 신청할 때 숙박 여부를 선택해 주세요.</dd></div>
+    <div data-contact hidden><dt>더 궁금한 점은 어디에 물어보나요?</dt><dd></dd></div>
+  </dl>
+</section>
+
+<section class="apply" id="apply" aria-labelledby="t-apply">
+  <h2 id="t-apply">2월 2일에 만나요</h2>
+  <div class="go">
+    <p data-apply="status">신청 기간은 추후 공개합니다.</p>
+    <a class="btn" data-apply="link" href="#apply" hidden>참가 신청하기</a>
+    <a class="btn" data-apply="notify" hidden>신청 시작 알림 받기</a>
+    <a class="btn" data-apply="wait" href="../airony.ics" download data-cal>캘린더에 추가</a>
+    <button class="btn alt" type="button" data-share hidden>친구에게 공유</button>
+  </div>
+</section>
+</main>
+<footer>
+  <p class="slogan" lang="en">AI Solutions for <span class="nb">AI-made</span> Problems</p>
+  <div class="by"><h2>주관</h2><ul><li>KAIST AI컴퓨팅학과 학생회</li><li>Include</li><li>Vlab</li></ul></div>
+  <div class="by" data-sponsors hidden><h2>후원</h2><ul></ul></div>
+</footer>
+<dialog id="cal" aria-labelledby="cal-t">
+  <h2 id="cal-t">캘린더에 추가</h2>
+  <p>AIrony, 2027. 2. 2.(화) – 2. 4.(목)</p>
+  <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=AIrony%20%28KAIST%20AI%20%ED%95%B4%EC%BB%A4%ED%86%A4%29&amp;dates=20270202%2F20270205&amp;details=https%3A%2F%2Fairony.kaist.ac.kr%2Fsite%2F" target="_blank" rel="noopener">Google 캘린더</a>
+  <a class="btn" href="../airony.ics" download>Apple, Outlook 캘린더</a>
+  <button class="btn" type="button" data-copy="AIrony, KAIST 2박 3일 AI 해커톤. 2027. 2. 2.(화) – 2. 4.(목)">날짜와 주소 복사</button>
+  <form method="dialog"><button class="btn alt">닫기</button></form>
+</dialog>
+</body>
+</html>

@@ -83,9 +83,18 @@
 /* 좁은 화면의 시간표: 시간 비례 막대 대신 칸으로 줄바꿈 */
 @media(min-width:601px) and (max-width:1300px){.s-time{overflow:visible}.s-time article{grid-template-columns:150px minmax(0,1fr)}.s-time h3{position:static}.s-time ol{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.s-time li{grid-column:auto;padding:12px 9px;font-size:17px}}
 #s-captcha .end{height:auto;padding-top:clamp(72px,10vw,150px)}
-@media(max-width:600px){#s-hand :is(.tone-b,.tone-c){padding-top:112px}#s-mobius .end h2{max-width:none}#s-captcha .pic{display:none}#s-captcha .end{padding-top:72px}:is(#s-solid,#s-lines) :is(.win,.pic){height:calc(100vh - 285px);height:calc(100svh - 285px)}}
+@media(max-width:600px){#s-hand :is(.tone-b,.tone-c){padding-top:112px}#s-mobius .end h2{max-width:none}#s-captcha .pic{display:none}#s-captcha .end{padding-top:72px}:is(#s-solid,#s-lines,#s-pencil0,#s-ext,#s-crack,#s-zipper,#s-vacuum,#s-plug,#s-bricks) :is(.win,.pic){height:calc(100vh - 285px);height:calc(100svh - 285px)}}
 /* 글이 위에 있는 두 시안은 아래쪽을 그림이 채운다 */
 #s-stairs .hero::after,#s-captcha .hero::after{display:none}
 @media(max-width:600px){#s-snow .s-cols{padding-top:18px}#s-posters .s-tiles li:nth-child(n){transform:none}}
 #s-snow .g-rise{border-bottom:3px solid #16233f}
-#s-pencil{--bg:#f4f3ef;--fg:#17171a;--b2:#ffc20a;--f2:#17171a;--ac:#17171a;--ao:#ffffff}
+:is(#s-pencil,#s-pencil0){--bg:#f4f3ef;--fg:#17171a;--b2:#ffc20a;--f2:#17171a;--ac:#17171a;--ao:#ffffff}
+/* 초안 */
+#s-ext{--bg:#13204a;--fg:#ffffff;--b2:#ffffff;--f2:#13204a;--ac:#ffffff;--ao:#13204a}
+#s-crack{--bg:#e6ecef;--fg:#121417;--b2:#121417;--f2:#e6ecef;--ac:#d8240f;--ao:#ffffff}
+#s-zipper{--bg:#1c3fd6;--fg:#ffffff;--b2:#ffffff;--f2:#1c3fd6;--ac:#ffffff;--ao:#1c3fd6}
+#s-vacuum{--bg:#9fd4f7;--fg:#0d1420;--b2:#0d1420;--f2:#9fd4f7;--ac:#0d1420;--ao:#ffffff}
+#s-plug{--bg:#ff5a1f;--fg:#140a05;--b2:#140a05;--f2:#ff5a1f;--ac:#140a05;--ao:#ff5a1f}
+#s-bricks{--bg:#efeee9;--fg:#15151a;--b2:#15151a;--f2:#efeee9;--ac:#15151a;--ao:#ffffff}
+/* 금과 거품이 메뉴 글자를 지나가도 읽히게 */
+@media(min-width:601px){:is(#s-plug,#s-ext) .top .mn{background:var(--bg)}}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AIrony 초안: 돌리면 바뀌는 글자</title>
+<meta name="theme-color" content="#ff4a1c">
+<link rel="preload" href="fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="../state.js" defer></script>
+<script src="../actions.js" defer></script>
+<script src="block.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<main id="main">
+
+<section class="hero ai">
+  <header>
+    <nav aria-label="주요 메뉴"><a href="#theme">주제</a><a href="#join">참가 안내</a><a href="#plan">일정</a><a href="#judge">심사</a><a href="#faq">질문</a></nav>
+    <p>주관 KAIST AI컴퓨팅학과 학생회, Include, Vlab</p><p lang="en">AI Solutions for AI-made Problems</p>
+  </header>
+  <div class="stage" data-block="hero" role="img" aria-label="앞에서 보면 ‘문제’, 옆에서 보면 ‘해답’으로 읽히는 입체 글자">
+    <svg class="flat wide" viewBox="0 0 2045 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M972 0L972 435L28 435L28 0ZM711 248L711 186L289 186L289 248ZM0 484L1000 484L1000 671L631 671L631 748L369 748L369 671L0 671ZM289 724L289 801L972 801L972 1000L28 1000L28 724Z"/><path transform="translate(1045)" d="M524 382L524 0L742 0L742 987L524 987L524 579L419 579L419 382ZM781 0L1000 0L1000 1000L781 1000ZM362 249L362 284L362 318L363 350L364 380L365 410L366 437L368 463L370 487L372 510L374 532L377 552L380 571L383 589L387 607L392 623L396 639L402 653L407 667L413 680L420 692L427 703L434 714L443 724L451 733L461 742L471 750L482 758L493 765L506 771L518 776L453 961L442 958L431 956L421 952L410 948L399 944L389 938L379 932L369 926L359 919L349 911L339 903L329 894L320 884L311 874L302 863L293 852L284 840L276 827L268 814L260 800L252 814L244 827L235 840L227 852L218 863L209 874L200 884L190 894L180 903L170 911L160 919L150 926L140 932L129 938L119 944L108 948L98 952L87 956L76 958L65 961L0 776L13 771L25 765L36 758L47 750L57 742L67 733L76 724L84 714L92 703L99 692L105 680L111 667L117 653L122 639L127 623L131 607L135 589L138 571L142 552L144 532L147 510L149 487L151 463L152 437L154 410L155 380L156 350L156 318L157 284L157 249L157 212L34 212L34 13L484 13L484 212L362 212Z"/></svg><svg class="flat tall" viewBox="0 0 1000 2045" preserveAspectRatio="none" aria-hidden="true"><path d="M972 0L972 435L28 435L28 0ZM711 248L711 186L289 186L289 248ZM0 484L1000 484L1000 671L631 671L631 748L369 748L369 671L0 671ZM289 724L289 801L972 801L972 1000L28 1000L28 724Z"/><path transform="translate(0 1045)" d="M524 382L524 0L742 0L742 987L524 987L524 579L419 579L419 382ZM781 0L1000 0L1000 1000L781 1000ZM362 249L362 284L362 318L363 350L364 380L365 410L366 437L368 463L370 487L372 510L374 532L377 552L380 571L383 589L387 607L392 623L396 639L402 653L407 667L413 680L420 692L427 703L434 714L443 724L451 733L461 742L471 750L482 758L493 765L506 771L518 776L453 961L442 958L431 956L421 952L410 948L399 944L389 938L379 932L369 926L359 919L349 911L339 903L329 894L320 884L311 874L302 863L293 852L284 840L276 827L268 814L260 800L252 814L244 827L235 840L227 852L218 863L209 874L200 884L190 894L180 903L170 911L160 919L150 926L140 932L129 938L119 944L108 948L98 952L87 956L76 958L65 961L0 776L13 771L25 765L36 758L47 750L57 742L67 733L76 724L84 714L92 703L99 692L105 680L111 667L117 653L122 639L127 623L131 607L135 589L138 571L142 552L144 532L147 510L149 487L151 463L152 437L154 410L155 380L156 350L156 318L157 284L157 249L157 212L34 212L34 13L484 13L484 212L362 212Z"/></svg>
+  </div>
+  <h1><span class="name"><span class="ai-mark">AI</span>rony</span> <span class="say"><span>AI가 만든 문제를</span> <span>AI로 해결하는</span> <span>KAIST 재학생 2박 3일 해커톤</span></span></h1>
+</section>
+<div class="bar">
+  <p class="when"><b>2027. 2. 2.(화) – 2. 4.(목)</b><span data-dday data-live></span></p>
+  <p data-apply="status">신청 기간은 추후 공개합니다.</p>
+  <nav aria-label="주요 메뉴"><a href="#theme">주제</a><a href="#join">참가 안내</a><a href="#plan">일정</a><a href="#judge">심사</a><a href="#faq">질문</a></nav>
+  <a class="btn" data-apply="link" href="#apply" hidden>참가 신청하기</a><a class="btn" data-apply="notify" hidden>신청 시작 알림 받기</a><a class="btn" data-apply="wait" href="../airony.ics" download data-cal>캘린더에 추가</a>
+</div>
+
+<section id="theme" class="ai">
+  <h2>해커톤 주제</h2>
+  <p class="intro">AI 때문에 생긴 사회 문제를 하나 골라, AI로 해결하는 서비스를 만듭니다. 어떤 문제를 고를지는 팀이 자유롭게 정합니다. 아래는 예시입니다.</p>
+  <ul class="folds">
+    <li><div><h3>딥페이크</h3><p>진짜와 구분하기 어려운 가짜 영상과 음성</p></div><div><h4>해결 예시</h4><p>통화 상대가 딥페이크인지 알려 주는 서비스</p></div></li>
+    <li><div><h3>AI 대필</h3><p>AI가 대신 써 주는 과제와 면접 답변</p></div><div><h4>해결 예시</h4><p>결과물보다 작성 과정을 보는 평가 도구</p></div></li>
+    <li><div><h3>할루시네이션</h3><p>틀린 내용을 사실처럼 말하는 AI</p></div><div><h4>해결 예시</h4><p>출처를 찾아 답변이 맞는지 확인하는 도구</p></div></li>
+  </ul>
+</section>
+
+<section id="join">
+  <h2>참가 안내</h2>
+  <p class="state"><b>KAIST 재학생 40명</b>이 <b>3~4명</b>씩 팀을 만들고, <b>2박 3일</b> 동안 <b>동작하는 데모</b>를 개발합니다.</p>
+  <dl>
+    <div><dt>참가 대상</dt><dd>KAIST 재학생이면 전공과 학년은 상관없습니다.</dd></div>
+    <div><dt>팀 구성</dt><dd>신청은 개인별로 받고, 팀은 첫날 현장에서 정합니다.</dd></div>
+    <div><dt>결과물</dt><dd>직접 시연할 수 있으면 됩니다.</dd></div>
+    <div><dt>제공 사항</dt><dd>API 크레딧과 GPU, 현업 멘토링을 제공합니다.</dd></div>
+    <div><dt>숙소</dt><dd>기숙사를 이용할 수 있습니다.</dd></div>
+    <div><dt>장소</dt><dd data-fill="place">추후 공개합니다.</dd></div>
+  </dl>
+</section>
+
+<section id="team" class="ai">
+  <h2>혼자 신청하면 팀은 이렇게 정해집니다</h2>
+  <ul class="people" aria-hidden="true"><li><i style="--x:-0.25;--y:0.25"></i><i style="--x:2.21;--y:-0.14"></i><i style="--x:0.04;--y:0.37"></i><i style="--x:-1.64;--y:0.05"></i></li><li><i style="--x:0.68;--y:1.23"></i><i style="--x:-2.11;--y:-0.83"></i><i style="--x:-2.13;--y:1.30"></i></li><li><i style="--x:1.01;--y:-1.92"></i><i style="--x:2.51;--y:1.95"></i><i style="--x:0.80;--y:0.49"></i></li><li><i style="--x:-1.78;--y:-2.04"></i><i style="--x:0.15;--y:-1.85"></i><i style="--x:-1.61;--y:-1.08"></i><i style="--x:-2.44;--y:-0.15"></i></li><li><i style="--x:-0.31;--y:1.44"></i><i style="--x:0.10;--y:0.59"></i><i style="--x:-0.00;--y:0.68"></i></li><li><i style="--x:-0.22;--y:-0.93"></i><i style="--x:2.59;--y:2.08"></i><i style="--x:1.77;--y:0.87"></i></li><li><i style="--x:-0.96;--y:-1.14"></i><i style="--x:-1.10;--y:-1.81"></i><i style="--x:1.38;--y:-0.42"></i></li><li><i style="--x:1.80;--y:-0.48"></i><i style="--x:2.38;--y:1.46"></i><i style="--x:-2.60;--y:-1.22"></i><i style="--x:2.13;--y:-0.13"></i></li><li><i style="--x:2.50;--y:-0.43"></i><i style="--x:-2.22;--y:0.54"></i><i style="--x:1.45;--y:-0.97"></i></li><li><i style="--x:-2.15;--y:-0.70"></i><i style="--x:2.41;--y:1.08"></i><i style="--x:-1.99;--y:-1.07"></i></li><li><i style="--x:-2.07;--y:-1.85"></i><i style="--x:1.54;--y:-1.35"></i><i style="--x:0.31;--y:-0.22"></i><i style="--x:-1.61;--y:0.97"></i></li><li><i style="--x:-1.92;--y:0.60"></i><i style="--x:-1.99;--y:-0.33"></i><i style="--x:-1.49;--y:-0.97"></i></li></ul>
+  <ol class="steps">
+    <li><b>신청할 때</b><p>관심 주제를 적습니다.</p></li>
+    <li><b>2. 2.(화) 16:00</b><p>관심 주제가 비슷한 사람끼리 만나 3~4명씩 팀을 만듭니다.</p></li>
+    <li><b>20:00</b><p>팀당 1분씩 아이디어를 발표합니다.</p></li>
+    <li><b>21:00</b><p>개발을 시작합니다.</p></li>
+  </ol>
+</section>
+
+<section id="plan" class="ink">
+  <h2>일정</h2>
+  <p class="intro">2월 2일(화) 14:00 체크인부터 2월 4일(목) 16:00 시상식, 폐회식까지 이어집니다.</p>
+  <div class="days">
+    <article><h3><b>2. 2.</b> <span>화요일<br>팀 구성과 주제 선정</span></h3><ol><li style="--s:14;--e:15"><time datetime="2027-02-02T14:00+09:00">14:00</time><p>체크인</p></li><li style="--s:15;--e:16"><time datetime="2027-02-02T15:00+09:00">15:00</time><p>개회식, 주제 소개</p></li><li style="--s:16;--e:20"><time datetime="2027-02-02T16:00+09:00">16:00</time><p>팀 빌딩 <small>관심 주제가 비슷한 사람끼리</small></p></li><li style="--s:20;--e:21"><time datetime="2027-02-02T20:00+09:00">20:00</time><p>아이디어 발표 <small>팀당 1분</small></p></li><li style="--s:21;--e:23"><time datetime="2027-02-02T21:00+09:00">21:00</time><p>개발 시작</p></li></ol></article>
+    <article><h3><b>2. 3.</b> <span>수요일<br>개발과 멘토링</span></h3><ol><li style="--s:10;--e:14"><time datetime="2027-02-03T10:00+09:00">10:00</time><p>세미나</p></li><li style="--s:14;--e:20"><time datetime="2027-02-03T14:00+09:00">14:00</time><p>개발, 팀별 멘토링 <small>멘토링은 18시까지</small></p></li><li style="--s:20;--e:21"><time datetime="2027-02-03T20:00+09:00">20:00</time><p>중간 점검 <small>팀당 2분</small></p></li><li style="--s:21;--e:23"><time datetime="2027-02-03T21:00+09:00">21:00</time><p>개발 <small>행사장 밤새 개방</small></p></li></ol></article>
+    <article><h3><b>2. 4.</b> <span>목요일<br>발표와 시상</span></h3><ol><li style="--s:11;--e:13"><time datetime="2027-02-04T11:00+09:00">11:00</time><p>제출 마감</p></li><li style="--s:13;--e:16"><time datetime="2027-02-04T13:00+09:00">13:00</time><p>데모 발표, 심사 <small>발표 5분, 질의응답 3분</small></p></li><li style="--s:16;--e:17"><time datetime="2027-02-04T16:00+09:00">16:00</time><p>시상식, 폐회식</p></li></ol></article>
+  </div>
+</section>
+
+<section id="judge" class="ai">
+  <h2>심사 기준</h2>
+  <p class="intro">배점의 절반은 문제 정의와 발표입니다.</p>
+  <div class="towers">
+    <ul><li style="--v:30"><b>30%</b><span>문제 정의</span></li><li style="--v:20"><b>20%</b><span>발표</span></li></ul>
+    <ul><li style="--v:30"><b>30%</b><span>데모 구현</span></li><li style="--v:20"><b>20%</b><span>기술 완성도</span></li></ul>
+  </div>
+  <p class="prize">시상 내역은 <span data-fill="prize">추후 공개합니다.</span></p>
+</section>
+
+<section id="faq"><h2>자주 묻는 질문</h2>
+  <dl>
+    <div><dt>멘토링을 받을 수 있나요?</dt><dd>네. 둘째 날 14:00부터 18:00까지 팀별로 현업 멘토링을 받을 수 있습니다.</dd></div>
+    <div><dt>AI 전공이 아니어도 신청할 수 있나요?</dt><dd>네. KAIST 재학생이면 누구나 신청할 수 있습니다. 심사 배점의 절반은 문제 정의와 발표입니다.</dd></div>
+    <div><dt>팀을 미리 짜서 신청할 수 있나요?</dt><dd>아니요. 팀은 첫날 현장에서 정합니다. 신청할 때 관심 주제를 적어 주시면 비슷한 분들끼리 만날 수 있게 도와드립니다.</dd></div>
+    <div><dt>어떤 도구를 쓸 수 있나요?</dt><dd>행사에서 제공하는 API 크레딧과 GPU를 쓸 수 있습니다. 자세한 규칙은 개회식에서 안내합니다.</dd></div>
+    <div><dt>숙소가 있나요?</dt><dd>네. 기숙사를 이용할 수 있습니다. 신청할 때 숙박 여부를 선택해 주세요.</dd></div>
+    <div data-contact hidden><dt>더 궁금한 점은 어디에 물어보나요?</dt><dd></dd></div>
+  </dl>
+</section>
+
+<section id="apply" class="ai">
+  <div class="stage" data-block="end" aria-hidden="true"></div>
+  <div class="call"><h2>2월 2일에 만나요</h2>
+    <p data-apply="status">신청 기간은 추후 공개합니다.</p>
+    <p class="acts"><a class="btn" data-apply="link" href="#apply" hidden>참가 신청하기</a><a class="btn" data-apply="notify" hidden>신청 시작 알림 받기</a><a class="btn" data-apply="wait" href="../airony.ics" download data-cal>캘린더에 추가</a><button class="btn" type="button" data-share hidden>친구에게 공유</button></p></div>
+</section>
+</main>
+<footer class="ink">
+  <h2>주관</h2><ul><li>KAIST AI컴퓨팅학과 학생회</li><li>Include</li><li>Vlab</li></ul>
+  <div data-sponsors hidden><h2>후원</h2><ul></ul></div>
+  <p lang="en">AI Solutions for AI-made Problems. AIrony is an AI hackathon for KAIST students, February 2–4, 2027.</p>
+</footer>
+<dialog id="cal" aria-labelledby="cal-t">
+  <h2 id="cal-t">캘린더에 추가</h2>
+  <p>AIrony, 2027. 2. 2.(화) – 2. 4.(목)</p>
+  <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=AIrony%20%28KAIST%20AI%20%ED%95%B4%EC%BB%A4%ED%86%A4%29&amp;dates=20270202%2F20270205&amp;details=https%3A%2F%2Fairony.kaist.ac.kr%2Fsite%2F" target="_blank" rel="noopener">Google 캘린더</a>
+  <a class="btn" href="../airony.ics" download>Apple, Outlook 캘린더</a>
+  <button class="btn" type="button" data-copy="AIrony, KAIST 2박 3일 AI 해커톤. 2027. 2. 2.(화) – 2. 4.(목)">날짜와 주소 복사</button>
+  <form method="dialog"><button class="btn">닫기</button></form>
+</dialog>
+</body>
+</html>

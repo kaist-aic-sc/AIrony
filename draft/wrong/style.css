@@ -1,0 +1,157 @@
+@font-face{font-family:Head;src:url(fonts/head.woff2) format("woff2");ascent-override:102.0%;descent-override:14.8%;font-display:swap}
+@font-face{font-family:Text;src:url(fonts/text.woff2) format("woff2");font-weight:400 900;font-display:swap}
+/* 노랑 바탕에 검은 글자. 파랑은 고친 말과 해결 방법, 마지막 구역에만 쓴다 */
+:root{--y:#ffe100;--k:#000;--b:#1a2bff;--pad:20px;--say:calc((100vw - 2*var(--pad))/4.42);--big:clamp(2.7rem,12.6vw,6rem);--gap:6.5rem}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:var(--y);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--y);color:var(--k);font:500 1.0625rem/1.6 Text,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+h2,h3{font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;border-radius:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#000;color:#fff;padding:12px;z-index:9;min-height:44px}
+.nw{white-space:nowrap}
+.act{display:inline-flex;align-items:center;min-height:48px;font-weight:800;text-decoration:underline;text-decoration-thickness:.16em;text-underline-offset:.32em}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 1.5rem;background:var(--k);color:var(--y);font-weight:800;text-decoration:none}
+
+.top{padding:4px var(--pad) 0}
+.top nav{display:flex;justify-content:space-between}
+.top a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;font-weight:700;font-size:1rem;text-decoration:none}
+.top a:first-child{justify-content:flex-start}.top a:last-child{justify-content:flex-end}
+
+.hero{padding:0 var(--pad)}
+h1,.say,.fix,.big,.d,#judge li,#apply h2,.slogan{font-family:Head,Text,sans-serif;font-weight:400;letter-spacing:-.01em;word-spacing:-.07em}
+h1{font-size:calc((100vw - 2*var(--pad))/3.72);line-height:.98;margin-left:-.02em;white-space:nowrap}
+.lead{font-size:1.375rem;line-height:1.36;font-weight:800;letter-spacing:-.03em;margin-top:.875rem}.lead span{display:block}
+.date{font-size:1.5rem;line-height:1.3;font-weight:800;letter-spacing:-.03em;margin:.6rem 0 .25rem}
+.date+p{font-weight:700}.go .btn{margin:.6rem 0 .5rem}[data-dday]{margin-left:.2em;font-weight:500}
+.note{font-weight:800;line-height:1.45;margin-top:.75rem;text-wrap:balance}
+.ask{display:block}.nojs{display:none}
+@media(scripting:none){.ask{display:none}.nojs{display:block}}
+
+.say{font-size:var(--say);line-height:.92}
+.row{display:flex;gap:.24em;padding-top:.32em}.row:first-child{padding-top:.16em}
+.w{position:relative;line-height:inherit;white-space:nowrap;min-height:44px;outline-offset:0}
+/* 줄이 그어진 말은 --move 만큼 작아지며 자리를 비키고, 바른 말이 왼쪽부터 쓰인다 */
+.x{--x:0em;--v:-.3em;--s:.28}
+.was{display:block;position:relative;transform-origin:0 0;transform:translate(calc(var(--move,0)*var(--x)),calc(var(--move,0)*var(--v))) scale(calc(1 - var(--move,0)*(1 - var(--s))))}
+.was::after{content:"";position:absolute;left:-.05em;top:calc(.42em + var(--move,0)*.02em);height:calc(.13em - var(--move,0)*.045em);width:calc(var(--line,0)*(100% + .1em));background:var(--b);box-shadow:0 0 0 calc(min(var(--line,0)*9,1)*.022em) var(--y)}
+.now{position:absolute;left:0;top:0;color:var(--b);clip-path:inset(-.1em calc(100% - var(--write,0)*102%) -.1em -.05em)}
+.res{min-height:8.5rem;padding-top:.875rem}
+.res p{line-height:1.5;text-wrap:pretty}
+
+section,footer{padding:var(--gap) var(--pad) 0}
+h2{font-size:2.125rem;line-height:1.2}
+h3{font-size:1.375rem;line-height:1.35}
+.side p,.sum{margin-top:.75rem;max-width:34rem;text-wrap:pretty}
+
+#theme ul{display:grid;gap:3.75rem;margin-top:3rem}
+.fix{margin-top:.6rem;color:var(--b);font-size:var(--big);line-height:1.04;text-wrap:balance}
+
+.facts{display:grid;gap:2.5rem;margin-top:2.5rem}
+dt{font-weight:800;letter-spacing:-.02em}
+.big{font-size:var(--big);line-height:1.04;margin:.2rem 0 .5rem}
+.team{margin-top:5rem}
+.team ol{margin-top:1.5rem;display:grid;gap:1.25rem}
+.team b{display:block;font-weight:800}
+
+#plan article{margin-top:3.5rem}
+.d{display:flex;align-items:baseline;gap:.12em;font-size:6.5rem;line-height:.95;word-spacing:-.14em}
+.d i{font:800 1.5rem Text,sans-serif;letter-spacing:-.02em;word-spacing:0}
+.t{display:block;margin-top:.35rem}
+#plan ol{margin-top:1rem}
+#plan li{display:grid;grid-template-columns:4.25rem 1fr;padding:.45rem 0;font-weight:700;font-size:1.125rem;line-height:1.4}
+time{font-variant-numeric:tabular-nums;font-weight:800}
+small{grid-column:2;font-size:1rem;font-weight:500}
+
+/* 글자 크기가 배점과 같은 비율(3:2)이다 */
+#judge{--u:calc((100vw - 2*var(--pad))/19.4)}
+#judge ul{margin-top:2rem}
+#judge li{display:flex;justify-content:space-between;align-items:baseline;line-height:1.02;white-space:nowrap}
+#judge b{font-weight:400}
+.p30{font-size:calc(3*var(--u))}.p20{font-size:calc(2*var(--u))}
+.p30+.p20{margin-top:.12em}.p20+.p20{margin-top:.06em}
+.prize{margin-top:1.75rem}
+
+#faq dl{display:grid;gap:2.5rem;margin-top:2.5rem}
+#faq dt{font-size:1.375rem;line-height:1.35;letter-spacing:-.03em}
+#faq dd{margin-top:.5rem;max-width:36rem;text-wrap:pretty}
+
+#apply,footer{background:var(--b);color:var(--y)}
+#apply{margin-top:var(--gap);padding-top:4.5rem}
+#apply h2{font-size:calc((100vw - 2*var(--pad))/4.3);line-height:.98}
+#apply h2 span{display:block}
+#apply p{text-wrap:balance;margin:1.5rem 0 .5rem;font-size:1.25rem;font-weight:700}
+#apply .act{margin-right:1.75rem;font-size:1.25rem}
+#apply .btn{background:var(--y);color:var(--b);margin-right:1rem}
+footer{padding-top:5rem;padding-bottom:2rem}
+footer h2{font-size:1.0625rem;font-weight:800}
+[data-sponsors]{margin-top:1.5rem}
+.slogan{font-size:clamp(2.1rem,9.6vw,6rem);line-height:1;margin-top:3.5rem;text-wrap:balance}
+
+dialog{border:0;padding:1.75rem;width:min(27rem,calc(100vw - 32px));background:var(--y);color:var(--k)}
+dialog::backdrop{background:#000c}
+dialog h2{font-size:1.75rem}
+dialog p{margin:.35rem 0 1rem}
+dialog .act{display:flex;width:100%;min-height:52px;font-size:1.125rem}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(min-width:600px) and (max-width:899px){
+  :root{--say:min(calc((100vw - 2*var(--pad))/4.42),34svh);--pad:28px;--big:min(11vw,5.5rem)}
+  .lead{font-size:2rem}.date{font-size:2rem}h1{font-size:min(calc((100vw - 2*var(--pad))/3.72),40svh)}
+  .res{min-height:7rem}
+}
+@media(min-width:900px){
+  /* 문장이 놓이는 오른쪽 칸(--col)의 왼쪽 끝이 모든 구역의 세로 기준선이다 */
+  html{font-size:clamp(100%,.625vw + 43.75%,150%)}
+  :root{--pad:1.75rem;--say:min(15.9vw,calc((100svh - 14.4rem)/2.83));--col:calc(4.36*var(--say));--big:min(6.4vw,calc(var(--say)*.44));--gap:11rem}
+  body{font-size:1.1875rem}
+  .top{position:absolute;right:0;top:.25rem}
+  .top nav{gap:1.75rem}.top a{min-width:0}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) calc(.88*var(--say)) calc(1.76*var(--say)) calc(1.72*var(--say));padding-top:4rem}
+  h1{grid-column:1/3;font-size:min(calc(.68*var(--say)),calc((100vw - 2*var(--pad) - 3.48*var(--say))/3.88));margin-top:-2.4rem}
+  .lead{grid-column:3;font-size:min(2rem,calc(.138*var(--say)));margin:0}.when{grid-column:4;font-size:max(15px,min(1em,calc(.083*var(--say))))}
+  .date{font-size:min(2rem,calc(.138*var(--say)));line-height:1.36;margin:0 0 .3rem}[data-dday]{font-size:.7em}
+  .quiz{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) var(--col);grid-template-rows:auto 1fr;margin-top:1rem}
+  .note{grid-area:1/1;font-size:1.5rem;line-height:1.36;letter-spacing:-.03em;margin:0;padding-right:2rem}
+  .say{grid-area:1/2/3/3}.say .row{padding:0}
+  .res{grid-area:2/1;align-self:end;min-height:0;padding:0 2.5rem 1rem 0}
+  .x{--x:calc(-100%*var(--s) - .12em);--v:.31em;--s:.29}
+
+  h2{font-size:2.5rem}h3{font-size:1.5rem}
+  #theme,.facts>div,.team,#faq,#apply,footer{display:grid;grid-template-columns:minmax(0,1fr) var(--col)}
+  .side{padding-right:2.5rem}
+  .side,#faq h2{position:sticky;top:2rem;align-self:start}
+  #theme ul{margin:0;gap:5rem}
+  #theme li{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;align-items:baseline}
+  #theme h3{font-size:1.75rem}.fix{grid-column:1/-1;margin:0}.fix span{display:block}
+
+  .facts{gap:3rem;margin-top:3.5rem}
+  dt{font-size:1.5rem;letter-spacing:-.03em}
+  .facts dt{line-height:1.35}.facts dd{grid-column:2}
+  .big{margin:-.08em 0 .6rem}
+  .facts dt+dd:not(.big),.team li{font-size:1.75rem;line-height:1.4;font-weight:800;letter-spacing:-.03em}
+  .facts>div:last-child{margin-top:-1.75rem}
+  .team{margin-top:7rem}.team h3{padding-right:4rem}
+  .team ol{margin:0;gap:.75rem}.team li{display:grid;grid-template-columns:calc(1.33*var(--say)) 1fr;font-weight:500}
+
+  #plan{display:grid;grid-template-columns:repeat(3,1fr)}
+  #plan h2,#plan .sum{grid-column:1/-1}
+  .sum{max-width:none}
+  #plan article{margin-top:4rem}
+  .d{font-size:calc(.72*var(--say))}.d i{font-size:1.5rem}
+  .go .btn{min-height:3rem;margin:.4rem 0 0}.t{margin-top:.75rem}#plan ol{margin-top:1.5rem}
+  #plan li{font-size:1.375rem;grid-template-columns:5.5rem 1fr;padding:.55rem 0}small{font-size:1.125rem}
+
+  #judge{--u:calc((100vw - 2*var(--pad))/20.4)}
+  #judge ul{margin-top:3rem}
+  #faq dl{margin:0;gap:3.25rem}#faq dt{font-size:2rem;line-height:1.3}#faq dd{font-size:1.25rem;max-width:42rem;margin-top:.75rem}
+
+  #apply{padding-top:7rem}
+  #apply h2{grid-area:1/2/9/3;font-size:var(--say);line-height:.95}
+  #apply>:not(h2){grid-column:1;justify-self:start}#apply p{margin:0 0 1rem;font-size:1.5rem}
+  footer{padding-top:9rem;padding-bottom:3rem;align-items:end}footer>*{grid-column:1}
+  .slogan{grid-area:1/2/9/3;margin:0;font-size:var(--big)}
+}
