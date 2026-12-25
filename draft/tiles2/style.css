@@ -113,14 +113,15 @@ footer li{font-weight:700;font-size:22px;line-height:1.6}footer>p{font:400 4.95v
 dialog{border:0;padding:28px;width:min(420px,calc(100vw - 32px));color:#000}dialog::backdrop{background:#000a}dialog h2{font:700 28px/1.3 Plex,sans-serif;margin-bottom:6px}dialog .btn{width:100%;margin-top:10px}dialog form .btn{background:#e6ebf3;color:#000}
 
 @media(min-width:901px){
-  .hero{display:grid;grid-template-columns:1fr 2fr;grid-template-rows:var(--bar) 1fr 1fr 1fr;gap:var(--gap);height:max(660px,calc(100svh - 60px));max-height:1600px;--bar:clamp(96px,13svh,190px);--big:min(calc(66.6vw/5.05),calc((100svh - 60px - var(--bar))/3*.84))}
+  :root{--v:min(1vh,1vw)}@supports(height:1svh){:root{--v:min(1svh,1vw)}}/* 세로로 긴 창에서는 첫 화면을 창 높이가 아니라 너비에 맞춘다 */
+  .hero{display:grid;grid-template-columns:1fr 2fr;grid-template-rows:var(--bar) 1fr 1fr 1fr;gap:var(--gap);height:max(660px,calc(100*var(--v) - 60px));max-height:1600px;--bar:clamp(96px,13*var(--v),190px);--big:min(calc(66.6vw/5.05),calc((100*var(--v) - 60px - var(--bar))/3*.84))}
   h1{grid-area:1/1/3/2;grid-template:2fr 1fr/repeat(4,1fr)}.l:nth-of-type(-n+2){grid-column:span 2}
   .info{background:var(--y);padding:0 var(--m);display:flex;flex-direction:column;justify-content:center}
   .play{grid-area:1/2/-1/3;grid-template-rows:var(--bar) 1fr 1fr 1fr;grid-template-rows:subgrid}.ask{padding:0 var(--m)}
-  .lead{font-size:clamp(20px,min(2vw,3.4svh),56px);line-height:1.35}
-  .date{font-size:clamp(28px,min(3.05vw,5svh),84px);line-height:1.15;margin-top:clamp(6px,1.4svh,24px)}.date small{font-size:max(17px,.42em)}
-  .any{font-size:clamp(24px,min(2.5vw,4.2svh),68px);line-height:1.3}.any+p{font-size:clamp(15px,1.22vw,32px);line-height:1.5}
-  .who .act{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:clamp(6px,1.6svh,24px);font-size:clamp(15px,1.22vw,32px)}.who .btn{min-height:48px;font-size:clamp(16px,1.22vw,28px)}
+  .lead{font-size:clamp(20px,min(2vw,3.4*var(--v)),56px);line-height:1.35}
+  .date{font-size:clamp(28px,min(3.05vw,5*var(--v)),84px);line-height:1.15;margin-top:clamp(6px,1.4*var(--v),24px)}.date small{font-size:max(17px,.42em)}
+  .any{font-size:clamp(24px,min(2.5vw,4.2*var(--v)),68px);line-height:1.3}.any+p{font-size:clamp(15px,1.22vw,32px);line-height:1.5}
+  .who .act{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:clamp(6px,1.6*var(--v),24px);font-size:clamp(15px,1.22vw,32px)}.who .btn{min-height:48px;font-size:clamp(16px,1.22vw,28px)}
 }
 @media(min-width:1900px){h2{font-size:5vw}:root{--m:40px;--in:20px;--ck:64px}body{font-size:24px}.btn{font-size:22px;min-height:68px}.days ol{--r:74px}.days h3 span{font-size:22px}.days small{font-size:19px}footer h2{font-size:22px}footer li{font-size:28px}}
 @media(max-width:900px){

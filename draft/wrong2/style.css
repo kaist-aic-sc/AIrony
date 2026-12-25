@@ -112,12 +112,13 @@ dialog p{margin:.35rem 0 1rem}
 dialog .act{display:flex;width:100%;min-height:52px;font-size:1.125rem}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(min-width:600px) and (max-width:899px){
+@media(min-width:600px) and (max-width:899px),(min-width:900px) and (max-aspect-ratio:5/6){/* 넓어도 세로로 긴 창이면 태블릿 배치 */
   :root{--say:min(calc((100vw - 2*var(--pad))/4.42),34svh);--pad:28px;--head:min(12.6vw,7rem)}
   .lead{font-size:2rem}.date{font-size:2rem}h1{font-size:min(calc((100vw - 2*var(--pad))/3.72),40svh)}
   .res{min-height:7rem}
 }
-@media(min-width:900px){
+@media(min-width:900px) and (max-aspect-ratio:5/6){html{font-size:125%}}
+@media(min-width:900px) and (min-aspect-ratio:5/6){
   /* 문장이 놓이는 오른쪽 칸(--col)의 왼쪽 끝이 모든 구역의 세로 기준선이다 */
   html{font-size:clamp(100%,.625vw + 43.75%,150%)}
   :root{--pad:1.75rem;--say:min(15.9vw,calc((100svh - 19.6rem)/2.83));--col:calc(4.36*var(--say));--c3:max(calc(1.76*var(--say)),17rem);--c4:max(calc(1.72*var(--say)),19.5rem);--gap:9rem;--head:8.4vw}

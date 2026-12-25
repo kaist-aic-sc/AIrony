@@ -126,7 +126,8 @@ dialog{border:0;padding:28px;width:min(420px,calc(100vw - 32px));color:#000}dial
 p.ask{grid-column:1/-1;font-weight:700;font-size:clamp(26px,3.2vw,64px);line-height:1.2;padding:clamp(14px,2.2svh,30px) var(--m)}
 .who1 p span{display:block}.who1>p{font-weight:700;font-size:clamp(17px,1.4vw,34px)}
 @media(min-width:901px){
-  .l{height:max(260px,calc(100svh - 60px - clamp(26px,3.2vw,64px)*1.2 - 2*clamp(14px,2.2svh,30px) - max(200px,26svh)))}
+  :root{--v:min(1vh,1vw)}@supports(height:1svh){:root{--v:min(1svh,1vw)}}/* 세로로 긴 창에서는 첫 화면을 창 높이가 아니라 너비에 맞춘다 */
+  .l{height:max(260px,min(calc(100*var(--v) - 60px - clamp(26px,3.2vw,64px)*1.2 - 2*clamp(14px,2.2svh,30px) - max(200px,26*var(--v))),calc((100vw - 5*var(--gap))/6*2.3)))}
   .info{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);column-gap:var(--gap);padding:26px 0 24px;align-items:start}
   .info>*{grid-column:span 2;padding:0 20px 0 var(--m)}
   .lead{font-size:clamp(24px,2.35vw,60px)}.date{font-size:clamp(34px,3.6vw,92px);margin:0}.date>span{display:inline}.date small{font-size:max(17px,.4em);margin:0 0 2px}.date em{display:block;font-size:max(17px,.4em)}
