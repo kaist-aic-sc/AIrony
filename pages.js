@@ -11,16 +11,17 @@ const sch = {
   tiles: () => `<div class="s-tiles">${dayAll(([d, w, n, r]) => `<article><h3>${d}<small>${w}요일, ${n}</small></h3><ol>${m(r, ([t, a, b], i) => `<li style="--i:${i}"><time>${t}</time><b>${a}</b><small>${b}</small></li>`)}</ol></article>`)}</div>`,
 };
 const th = {
-  rows: () => `<ul class="t-rows">${m(C.pairs, ([k, p, s]) => `<li><b>${k}</b><p>${p}</p><p>${s}</p></li>`)}</ul>`,
-  big: () => `<ul class="t-big">${m(C.pairs, ([k, p, s]) => `<li><b>${k}</b><div><p>${p}</p><p>${s}</p></div></li>`)}</ul>`,
-  flip: () => `<ul class="t-flip">${m(C.pairs, ([k, p, s]) => `<li><button aria-pressed="false"><span class="f"><b>${k}</b><i>${p}</i><em>눌러서 해결 예시 보기</em></span><span class="k"><b>해결 예시</b><i>${s}</i></span></button></li>`)}</ul>`,
-  two: () => `<div class="t-two"><div><h3>문제 예시</h3><ul>${m(C.pairs, x => `<li>${x[1]}</li>`)}</ul></div><div><h3>해결 예시</h3><ul>${m(C.pairs, x => `<li>${x[2]}</li>`)}</ul></div></div>`,
+  rows: () => `<ul class="t-rows">${m(C.pairs, ([k, p, s]) => `<li><b>${k}</b><p><small class="q">문제 예시</small>${p}</p><p><small>해결 예시</small>${s}</p></li>`)}</ul>`,
+  big: () => `<ul class="t-big">${m(C.pairs, ([k, p, s]) => `<li><b>${k}</b><div><p><small class="q">문제 예시</small>${p}</p><p><small>해결 예시</small>${s}</p></div></li>`)}</ul>`,
+  flip: () => `<ul class="t-flip">${m(C.pairs, ([k, p, s]) => `<li><button aria-pressed="false"><span class="f"><b>${k}</b><i>${p}</i><em>해결 예시 보기</em></span><span class="k"><b>해결 예시</b><i>${s}</i></span></button></li>`)}</ul>`,
+  two: () => `<ul class="t-two">${m(C.pairs, ([k, p, s]) => `<li><p><small>${k}</small>${p}</p><p><small>해결 예시</small>${s}</p></li>`)}</ul>`,
 };
+const full = (b, n) => n === '40명' ? `${b} ${n}` : b;
 const jo = {
-  cols: () => `<div class="j-cols">${m(C.facts, ([a, b, c]) => `<div><h3>${a}</h3><b>${b}</b><p>${c}</p></div>`)}</div>`,
-  nums: () => `<div class="j-nums">${m(C.facts, ([a, b, c, n]) => `<div><strong>${n}</strong><h3>${a}</h3><p>${b === `팀당 ${n}` ? '' : `<b>${b}</b><br>`}${c}</p></div>`)}</div>`,
-  text: () => `<p class="j-text"><b>KAIST 재학생</b>이면 전공과 학년에 상관없이 신청할 수 있습니다. 첫날 현장에서 <b>3~4명</b>씩 팀을 만들고, <b>동작하는 데모</b>를 <b>2박 3일</b> 동안 개발합니다. <b>API 크레딧과 GPU</b>, 현업 멘토링을 제공합니다.</p>`,
-  check: () => `<ul class="j-check">${m(C.facts, ([a, b, c]) => `<li><label><input type="checkbox"><span><b>${a === '참가 대상' ? 'KAIST 재학생입니다' : a === '팀 구성' ? '현장에서 팀을 구하고 싶습니다' : a === '결과물' ? '동작하는 데모를 만들고 싶습니다' : 'API 크레딧과 GPU를 지원받고 싶습니다'}</b>${c}</span></label></li>`)}</ul>`,
+  cols: () => `<div class="j-cols">${m(C.facts, ([a, b, c, n]) => `<div><h3>${a}</h3><b>${full(b, n)}</b><p>${c}</p></div>`)}</div>`,
+  nums: () => `<div class="j-nums">${m(C.facts, ([a, b, c, n]) => `<div><h3>${n === '40명' ? '모집 인원' : a}</h3><strong>${n.replace(/(\d)([가-힣]+)$/, '$1<i>$2</i>')}</strong><p>${b.endsWith(n) ? b.slice(0, -n.length).replace(/^(팀당|동작하는) $/, '') : `<b>${b}</b><br>`}${c}</p></div>`)}</div>`, // 큰 글자(n)와 같은 말은 밑에서 되풀이하지 않는다
+  text: () => `<p class="j-text"><span><b>KAIST 재학생 40명</b>을 모집합니다. 전공과 학년은 상관없습니다.</span> <span>첫날 현장에서 <b>3~4명</b>씩 팀을 만들고, <b>동작하는 데모</b>를 <b>2박 3일</b> 동안 개발합니다.</span> <span><b>API 크레딧과 GPU</b>, 현업 멘토링을 제공합니다.</span></p>`,
+  check: () => `<ul class="j-check">${m(C.facts, ([a, b, c, n]) => `<li><div><small>${a}</small><b>${full(b, n)}</b><p>${c}</p></div></li>`)}</ul>`,
 };
 const ju = {
   bars: () => `<ul class="g-bars">${m(C.judge, ([a, n]) => `<li style="--v:${n}"><span>${a}</span><b>${n}%</b></li>`)}</ul>`,
@@ -31,7 +32,7 @@ const ju = {
 const pz = () => `<dl class="prize">${m(C.prize, ([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`)}</dl>`;
 const pa = {
   names: () => `<div class="p-names"><h3>주관</h3><p>${m(C.host, x => `<span>${x}</span>`)}</p><h3>후원</h3><p>${m(C.sponsor, x => `<span>${x}</span>`)}</p></div>`,
-  grid: () => `<div class="p-grid">${m(C.host, x => `<div><small>주관</small>${x}</div>`)}${m(C.sponsor, x => `<div><small>후원</small>${x}</div>`)}</div>`,
+  grid: () => `<div class="p-grid"><h3>주관</h3>${m(C.host, x => `<div>${x}</div>`)}</div><div class="p-grid"><h3>후원</h3>${m(C.sponsor, x => `<div>${x}</div>`)}</div>`,
 };
 const faq = () => `<div class="faq">${m(C.faq, ([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a}</p></details>`)}</div>`;
 // 구역 제목. 모든 시안이 같이 쓴다. 시안 콘셉트에 맞춘 비유는 넣지 않는다.
@@ -58,10 +59,16 @@ const pick = (o, k) => o[k]();
 export function body(id) {
   const p = P[id], [T, J, S, G, A] = p.v, s = (i, n, x) => `<section class="sec ${n} tone-${p.tone[i]}" id="${id}-${n}"><h2>${H[i]}</h2>${x}</section>`, win = '<div class="win" aria-hidden="true"></div>';
   const strip = p.strip ? `<div class="strip" aria-hidden="true"><div>${'<span>AI-MADE PROBLEMS</span><span>AI SOLUTIONS</span>'.repeat(6)}</div></div>` : '';
-  return s(0, 'theme', `<p class="intro"><b>${C.date}</b><br>${C.intro}</p>${pick(th, T)}`) + s(1, 'join', pick(jo, J)) + strip + s(2, 'plan', pick(sch, S)) + win + s(3, 'judge', pick(ju, G) + pz()) + s(4, 'with', pick(pa, A)) + s(5, 'ask', faq())
-    + `<section class="end"><h2>${H[6]}</h2><p>신청 기간 ${C.apply}</p><a class="cta" id="${id}-apply" href="#${id}" data-stay>참가 신청하기</a></section><footer><b>AIrony</b><span>AI Solutions for AI-made Problems</span><span>${C.date}</span><span>${C.place}</span></footer>`;
+  return s(0, 'theme', `<p class="intro">${C.intro}</p>${pick(th, T)}`) + s(1, 'join', pick(jo, J)) + strip + s(2, 'plan', pick(sch, S)) + win + s(3, 'judge', pick(ju, G) + pz()) + s(4, 'with', pick(pa, A)) + s(5, 'ask', faq())
+    + `<section class="end"><div class="pic" aria-hidden="true"></div><h2>${H[6]}</h2><p>신청 기간 ${C.apply}</p><a class="cta" id="${id}-apply" href="#${id}" data-stay>참가 신청하기</a></section><footer><b role="img" aria-label="AIrony">${logo}</b><span>AI Solutions for AI-made Problems</span><span>${C.date}</span><span>${C.place}</span></footer>`;
 }
-export const nav = id => `<nav class="top"><b>AIrony</b><span class="mn"><a href="#${id}" data-to="${id}-theme">주제</a><a href="#${id}" data-to="${id}-plan">일정</a><a href="#${id}" data-to="${id}-judge">심사</a><a href="#${id}" data-to="${id}-ask">질문</a></span><a class="ap" href="#${id}" data-to="${id}-apply">참가 신청</a></nav>`;
+// 이름. I 위아래에 가로획을 그려 넣어 소문자 l 로 보이지 않게 한다(AI + irony)
+const logo = 'A<i><s>I</s></i>rony';
+// 첫 화면 글. 모든 시안이 같은 내용을 같은 순서로 보여 준다: 이름, 한 줄 소개, 날짜와 대상, 신청 버튼.
+// named: 그림이 이름을 보여 주는 시안. 이름은 화면 읽기 프로그램과 WebGL 이 없는 화면에만 글자로 남긴다.
+export const hero = d => `${d.tip ? `<p class="tip">${d.tip}</p>` : ''}${d.box || ''}<div class="t"><h1${d.named ? ' class="hid"' : ''} aria-label="AIrony">${logo}</h1><p class="ln">AI가 만든 문제를<br>AI로 해결하는 해커톤</p><div class="go"><p><b>${C.date}</b><br>KAIST 재학생 대상</p><a class="cta" href="#${d.id}" data-to="${d.id}-apply">참가 신청</a></div></div>`;
+// 메뉴. 넓은 화면에서는 첫 화면 위에 있고, 휴대폰에서는 첫 화면을 비우고 아래로 내릴 때 위에 붙는다.
+export const nav = d => `<nav class="top">${d.named ? `<b role="img" aria-label="AIrony">${logo}</b>` : ''}<span class="mn"><a href="#${d.id}" data-to="${d.id}-theme">주제</a><a href="#${d.id}" data-to="${d.id}-plan">일정</a><a href="#${d.id}" data-to="${d.id}-judge">심사</a><a href="#${d.id}" data-to="${d.id}-ask">질문</a></span><a class="ap" href="#${d.id}" data-to="${d.id}-apply">참가 신청</a></nav>`;
 export function wire(el) {
   const off = [];
   el.addEventListener('click', e => { const a = e.target.closest('[data-to],[data-stay]'); if (a) { e.preventDefault(); if (a.dataset.to) document.getElementById(a.dataset.to).scrollIntoView({ behavior: 'smooth' }); }

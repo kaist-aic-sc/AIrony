@@ -2,8 +2,9 @@
 import * as THREE from './vendor/three.module.min.js';
 export { THREE };
 export const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-export const ptr = { x: 0, y: 0, sx: 0, sy: 0, on: false };
-addEventListener('pointermove', e => { ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = 1 - e.clientY / innerHeight * 2; ptr.on = true; });
+// 가리키는 자리. el 은 그림 캔버스이고, 그림이 화면과 함께 움직였으면 그만큼 빼고 센다.
+export const ptr = { x: 0, y: 0, sx: 0, sy: 0, on: false, el: null };
+addEventListener('pointermove', e => { ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = 1 - (e.clientY - (ptr.el?.getBoundingClientRect().top ?? 0)) / innerHeight * 2; ptr.on = true; });
 for (const k of ['pointerup', 'pointercancel']) addEventListener(k, e => { if (e.pointerType !== 'mouse') ptr.on = false; });
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const ease = x => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); };
@@ -35,6 +36,14 @@ export function fbo(gl, w, h) { const t = gl.createTexture(); gl.bindTexture(gl.
 export function paper(w, h, fn, bg = '#000', fg = '#fff') { const k = document.createElement('canvas'); k.width = w; k.height = h; const x = k.getContext('2d', { willReadFrequently: true }); x.fillStyle = bg; x.fillRect(0, 0, w, h); x.fillStyle = fg; fn(x, w, h); return k; }
 // 글자를 상자에 꽉 채워 그리기(가로세로 따로 늘림)
 export function fillText(x, s, font, X, Y, W, H, stretch = true) { x.save(); x.font = font.replace('$', 400); x.textAlign = 'left'; x.textBaseline = 'alphabetic'; const m = x.measureText(s), w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent; let a = W / w, b = H / h; if (!stretch) a = b = Math.min(a, b); x.translate(X + (W - w * a) / 2, Y + (H - h * b) / 2); x.scale(a, b); x.fillText(s, m.actualBoundingBoxLeft, m.actualBoundingBoxAscent); x.restore(); }
+// 이름을 상자에 꽉 채워 쓴다. I 는 위아래에 가로획을 붙여 소문자 l 로 읽히지 않게 한다. wide 와 th 는 가로획의 길이(글자 폭 대비)와 두께(글자 높이 대비), round 면 끝이 둥글다.
+// 자리는 어느 브라우저에서나 같은 값이 나오는 글자 폭으로만 잡는다. 사파리 계열은 글자의 실제 왼쪽과 오른쪽 끝을 알려 주지 않는다
+export function nameText(x, font, X, Y, W, H, { wide = 1.2, th = .2, gap = .02, round = false } = {}) {
+  x.save(); x.font = font.replace('$', 400); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  const [A, I, R] = ['A', 'I', 'rony'].map(s => x.measureText(s)), up = I.actualBoundingBoxAscent, h = up + I.actualBoundingBoxDescent, t = h * th, iw = I.width * wide, q = A.width + h * gap, r = q + iw + h * gap;
+  x.translate(X, Y); x.scale(W / (r + R.width), H / (up + R.actualBoundingBoxDescent)); x.translate(0, up); x.fillText('A', 0, 0); x.fillText('I', q + (iw - I.width) / 2, 0); x.fillText('rony', r, 0);
+  x.beginPath(); for (const y of [-up, h - up - t]) x.roundRect(q, y, iw, t, round ? t / 2 : 0); x.fill(); x.restore();
+}
 // 캔버스 글자를 거리장으로(안쪽이 음수, 단위: 캔버스 높이). 위아래는 GL 방향.
 export function sdf(k) {
   const w = k.width, h = k.height, d = k.getContext('2d').getImageData(0, 0, w, h).data, INF = 1e12;
@@ -46,6 +55,13 @@ export function sdf(k) {
   const a = run(false), b = run(true), r = new Float32Array(w * h);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; r[(h - 1 - y) * w + x] = (Math.sqrt(a[i]) - Math.sqrt(b[i])) / h; }
   return r;
+}
+// 첫 화면에서 글을 뺀 빈 자리(CSS px). 세로 화면이면 글 위나 아래의 넓은 쪽, 가로 화면이면 메뉴 아래 전체. 그림은 여기에 맞춘다.
+export function room(el) {
+  const t = el.querySelector('.hero .t'), n = el.querySelector('.top'), p = el.querySelector('.tip'); let r = null, k; new ResizeObserver(() => r = null).observe(t);
+  return () => { const W = el.clientWidth, H = el.clientHeight, q = W + 'x' + H; if (r && q === k) return r; k = q;
+    const top = Math.max(getComputedStyle(n).position === 'sticky' ? 0 : n.offsetHeight, p ? p.offsetTop + p.offsetHeight : 0), a = t.offsetTop, b = a + t.offsetHeight, tall = H > W;
+    return r = !tall ? { x: 0, y: top, w: W, h: H - top, tall } : a > H - b ? { x: 0, y: top, w: W, h: a - top, tall } : { x: 0, y: b, w: W, h: H - b, tall }; };
 }
 // three.js 무대: 소프트박스 조명 환경, 그림자, 톤매핑
 export function stage(c, { fov = 30, bg = '#100f0e', env = .5, ortho = false, exposure = 1 } = {}) {
@@ -60,6 +76,8 @@ export function stage(c, { fov = 30, bg = '#100f0e', env = .5, ortho = false, ex
     mat(o) { return new THREE.MeshPhysicalMaterial({ envMapIntensity: env, ...o }); },
     sun(x, y, z, i, r = 5, col = '#fff') { const L = new THREE.DirectionalLight(col, i); L.position.set(x, y, z); L.castShadow = true; L.shadow.mapSize.set(2048, 2048); Object.assign(L.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: .1, far: 60 }); L.shadow.bias = -.0004; L.shadow.normalBias = .02; L.shadow.radius = 5; S.add(L, L.target); return L; },
     draw() { const w = c.clientWidth, h = c.clientHeight, d = Math.min(devicePixelRatio || 1, 2); if (this.w !== w || this.h !== h) { this.w = w; this.h = h; R.setPixelRatio(d); R.setSize(w, h, false); if (!ortho) { cam.aspect = w / h; } cam.updateProjectionMatrix(); } R.render(S, cam); },
+    // 가로 w, 세로 h 인 물체가 빈 자리 r 을 채우도록 화면 중심을 옮기고, 필요한 카메라 거리를 돌려준다
+    frame(r, w, h, m = .92) { const W = c.clientWidth, H = c.clientHeight, k = Math.min(r.w * m / w, r.h * m / h); cam.setViewOffset(W, H, W / 2 - r.x - r.w / 2, H / 2 - r.y - r.h / 2, W, H); return H / (2 * k * Math.tan(cam.fov * Math.PI / 360)); },
     free() { R.dispose(); G.dispose(); R.forceContextLoss(); } };
 }
 export function canvasTex(k, rep) { const t = new THREE.CanvasTexture(k); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }

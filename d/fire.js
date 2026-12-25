@@ -1,36 +1,53 @@
-import { gl2, prog, quad, fit, fbo, texCanvas, paper, VS, HEAD, NOISE, ptr } from '../lib.js';
+import { gl2, prog, quad, fit, fbo, texCanvas, paper, VS, HEAD, NOISE, ptr, room, seg } from '../lib.js';
 // 양쪽에서 번져 온 불이 글자 위에서 만난다. 이전 프레임을 위로 흘려보내는 방식.
-const F = `float front(vec2 u,float ar,float k){float e=(fb(vec2(u.x*ar*3.,u.y*4.)+3.)-.5)*.34;return k-min(u.x,1.-u.x)*1.02+e;}`;
-export default { id: 'fire', tone: '다크', name: '맞불', idea: '양쪽에서 번진 불이 글자에서 만나는 화면',
-  html: `<h1 class="hid">AIrony</h1><p class="big">AI가 만든 문제를<br>AI로 해결하는 해커톤</p>`, cls: 'lb', css: `background:#060403;color:#ece6da;font-family:Hahmlet,serif`,
-  sub: `.big{font-weight:800;font-size:clamp(32px,4.2vw,68px);line-height:1.15;letter-spacing:-.04em}`,
-  make(c) {
-    const gl = gl2(c), Q = quad(gl);
-    const S = prog(gl, VS, HEAD + `uniform sampler2D B,M;uniform float t,ar,k,dt,life;uniform vec2 px,mo;${NOISE}${F}
-void main(){vec2 q=vec2(uv.x*ar,uv.y);float e=.03;vec2 w=q*4.5-vec2(0,t*1.5);float a=fb(w),bx=fb(w+vec2(e,0)),by=fb(w+vec2(0,e));vec2 cu=vec2(by-a,-(bx-a))/e;
-vec2 v=vec2(cu.x*.17,.36+cu.y*.11);v.x+=(n(vec2(t*.6,q.y*2.))-.5)*.12;vec2 b=uv-v*dt*vec2(1./ar,1.);
+// bx: 글자 상자(왼쪽, 밑줄, 너비, 높이). 불이 번진 정도 front 는 글자 양 끝에서 가운데로 잰다.
+const F = `uniform vec4 bx;uniform float ar,k,t,life,sc;
+float front(vec2 u){float s=(u.x-bx.x)/bx.z,e=(fb(vec2(s*5.,(u.y-bx.y)/(bx.z*ar)*6.)+3.)-.5)*.34;return k-min(s,1.-s)*1.02+e;}`;
+export default { id: 'fire', eye: .72, still: 4.8, tone: '다크', name: '맞불', idea: '양쪽에서 번진 불이 글자에서 만나는 화면',
+  named: 1, cls: 'lb', css: `background:#060403;color:#ece6da;font-family:Hahmlet,serif`,
+  sub: `.ln{font:800 clamp(28px,4.2vw,68px)/1.18 Hahmlet;letter-spacing:-.04em}@media(max-width:349px){.go p{letter-spacing:-.03em}}`,
+  make(c, el) {
+    const gl = gl2(c), Q = quad(gl), at0 = room(el);
+    const S = prog(gl, VS, HEAD + `uniform sampler2D B,M,G;uniform float dt,lean,top,fuel;uniform vec2 px,mo;${NOISE}${F}
+void main(){vec2 q=vec2(uv.x*ar,uv.y)*sc;float e=.07;vec2 w=q*5.6-vec2(0,t*1.7);float a=fb(w),b1=fb(w+vec2(e,0)),b2=fb(w+vec2(0,e));vec2 cu=vec2(b2-a,-(b1-a))/e;
+float s=(uv.x-bx.x)/bx.z;float r0=texture(B,uv).r;vec2 v=vec2(cu.x*.18,.24+.3*min(r0,1.2)+cu.y*.11);v.x+=(n(vec2(t*.6,q.y*2.))-.5)*.12+lean*clamp((.5-s)*4.,-1.,1.);vec2 b=uv-v*dt/vec2(ar*sc,sc);
 vec4 o=(texture(B,b)*6.+texture(B,b+vec2(px.x,0))+texture(B,b-vec2(px.x,0))+texture(B,b+vec2(0,px.y))+texture(B,b-vec2(0,px.y)))/10.;
-float heat=o.r*exp(-dt*1.6)-dt*(.14+.55*n(q*9.-vec2(0,t*2.6)));
-float m=texture(M,uv).r,fr=front(uv,ar,k),hot=smoothstep(0.,.03,fr)*(1.-smoothstep(.1,.42,fr));
-float edge=m*(1.-texture(M,uv+vec2(0,px.y*12.)).r*.45-texture(M,uv+vec2(0,px.y*5.)).r*.35);
-float src=(m*hot*.9+edge*smoothstep(0.,.1,fr)*life*.85)*smoothstep(.28,.7,n(q*12.+vec2(0,-t*2.))+.18*hot);
-float d=length((uv-mo)*vec2(ar,1.));src+=.5*exp(-d*d*900.)*m;heat=max(heat,0.)+src*dt*8.;C=vec4(min(heat,1.6),0,0,1);}`);
-    const D = prog(gl, VS, HEAD + `uniform sampler2D B,M,G;uniform float t,ar,k,life;${NOISE}${F}
-vec3 bb(float x){x=clamp(x,0.,1.5);return vec3(smoothstep(0.,.55,x)*1.05,pow(smoothstep(.12,1.05,x),1.5)*.86,pow(smoothstep(.55,1.5,x),2.2)*.36);}
-void main(){vec2 q=vec2(uv.x*ar,uv.y);float r=texture(B,uv).r,m=texture(M,uv).r,g=texture(G,uv).r,fr=front(uv,ar,k),on=smoothstep(0.,.05,fr),cool=smoothstep(.12,.8,fr),gr=fb(q*26.);
-vec3 cold=vec3(.085,.076,.07)*(.7+.6*gr);float cr=smoothstep(.06,0.,abs(fb(q*11.+t*.03)-.47))*n(q*6.+t*.4);
-float up=texture(M,uv+vec2(0,.012)).r;
-vec3 coal=mix(vec3(1.05,.3,.05)*(.55+.9*fb(q*7.-vec2(0,t*.5))),vec3(1.2,1.1,.96)*(.86+.28*gr),cool)+cr*(1.-cool)*vec3(1.,.55,.12);coal+=m*(1.-up)*vec3(.9,.4,.08)*life*.5;
-coal=mix(coal,vec3(.2,.05,.02)+cr*vec3(.9,.25,.04),(1.-life)*cool);
-vec3 col=vec3(.02,.014,.011);col=mix(col,mix(cold,coal,on),m);col+=vec3(.55,.13,.02)*g*on*.34*(.75+.25*n(vec2(t*5.,1.)))*mix(1.,.4,cool)*life;
-vec3 f=bb(r*1.12);col=col*(1.-min(r*.55,.7))+f;
-for(int i=0;i<2;i++){float z=1.+float(i)*.7;vec2 s=q*vec2(15.,11.)*z-vec2(sin(t*.7+q.y*6.+z)*.4,t*(1.7-.4*z));vec2 id=floor(s);float hh=h(id+z);vec2 o=fract(s)-vec2(.2+.6*h(id+3.),.5);o.x+=sin(t*3.+hh*40.)*.08;
-col+=step(.9,hh)*smoothstep(.06/z,.0,length(o))*smoothstep(.02,.4,g+r)*step(.02,fr+.1)*vec3(1.8,.7,.14)*(.5+.5*sin(t*9.+hh*90.));}
+float heat=o.r*exp(-dt*(1.15+9.*smoothstep(top-.09,top,uv.y)))-dt*(.1+.5*n(q*11.-vec2(0,t*2.8)));
+float m=texture(M,uv).r,g=texture(G,uv).r,fr=front(uv),on=smoothstep(0.,.04,fr),hot=on*(1.-smoothstep(.12,.5,fr));
+float tg=smoothstep(.26,.66,n(q*vec2(9.,5.)+vec2(0,-t*1.8))+.25*hot)*.62+.38;
+float src=smoothstep(.04,.34,g-texture(G,uv+vec2(0,.07/sc)).r)*(hot*.75+on*fuel)*tg;
+float d=length((uv-mo)*vec2(ar,1.)*sc);src+=.5*exp(-d*d*900.)*m;heat=max(heat,0.)+src*dt*8.;C=vec4(min(heat,1.4),0,0,1);}`);
+    const L = prog(gl, VS, HEAD + `uniform sampler2D B;uniform vec2 px;
+void main(){float s=0.,w=0.;for(int y=-3;y<=3;y++)for(int x=-3;x<=3;x++){vec2 o=vec2(x,y);float g=exp(-dot(o,o)*.16);s+=g*min(texture(B,uv+o*px).r,1.2);w+=g;}C=vec4(s/w,0,0,1);}`);
+    const D = prog(gl, VS, HEAD + `uniform sampler2D B,M,G,L;${NOISE}${F}
+vec3 bb(float x){x=clamp(x,0.,1.6);return vec3(2.6*smoothstep(.02,.72,x),1.35*pow(smoothstep(.08,1.4,x),1.5),.7*pow(smoothstep(.6,1.6,x),2.2));}
+void main(){vec2 q=vec2(uv.x*ar,uv.y)*sc;float r=texture(B,uv).r,m=texture(M,uv).r;vec2 g=texture(G,uv).rg;float lt=texture(L,uv).r,fr=front(uv),on=smoothstep(-.02,.1,fr)*life,gr=fb(vec2(uv.x-bx.x,(uv.y-bx.y)/ar)/bx.z*70.);
+vec3 col=vec3(.02,.014,.011)+vec3(.5,.12,.02)*lt*.5;
+float tp=smoothstep(-.05,.11,fr)*(.86+.14*smoothstep(.42,.9,g.g))*life*mix(.55+.9*gr,1.,life),nr=smoothstep(.06,.46,g.r)*mix(1.,.6,tp*tp),nk=smoothstep(.02,.4,g.g);
+col=col*(1.-min(r*.8,.8))+bb(r*(1.-.5*nr-.1*nk))*(1.-.7*nr)*(1.-.35*nk);
+col+=vec3(.9,.24,.03)*g.r*(1.-m)*on*.75;
+float bv=g.g-texture(G,uv+vec2(0,.05*bx.w)).g;
+vec3 let=(vec3(.5,.48,.455)*(.8+.4*gr)+vec3(1.,.4,.1)*lt*1.3)*(1.+1.1*bv)*max(1.-tp*mix(vec3(2.6,4.2,5.6),vec3(1.6),life),0.)+vec3(4.,2.4,1.4)*pow(vec3(tp),vec3(1.3,2.1,5.))*(.9+.2*gr);
+col=mix(col,let,m);
+for(int i=0;i<2;i++){float z=1.+float(i)*.7;vec2 s=q*vec2(15.,11.)*z-vec2(sin(t*.7+q.y*6.+z)*.4,t*(1.7-.4*z));vec2 id=floor(s);float hh=h(id+z);vec2 o=fract(s)-vec2(.2+.6*h(id+3.),.2+.6*h(id*1.7+9.));o.x+=sin(t*3.+hh*40.)*.08;o/=vec2(15.,7.)*z;
+col+=step(.86,hh)*smoothstep(.0028,.0005,length(o))*smoothstep(.01,.25,lt)*(1.-m)*vec3(4.,1.7,.4)*(.6+.4*sin(t*7.+hh*90.));}
 col=1.-exp(-col*1.35);col+=(h(gl_FragCoord.xy+fract(t))-.5)*.02;C=vec4(max(col,0.),1);}`);
-    let A, B, M, G, W, H;
-    const build = () => { const w = c.width, h = c.height; if (A) { A.free(); B.free(); gl.deleteTexture(M); gl.deleteTexture(G); } const s = Math.min(1, 1000 / Math.max(w, h)); W = Math.round(w * s); H = Math.round(h * s); A = fbo(gl, W, H); B = fbo(gl, W, H);
-      const mk = z => paper(Math.round(w * z), Math.round(h * z), x => { x.scale(z, z); if ('letterSpacing' in x) x.letterSpacing = '-.035em'; x.font = '800 200px Hahmlet'; let f = Math.min(200 * w * .93 / x.measureText('AIrony').width, h * .62); x.font = `800 ${f}px Hahmlet`; if (z < 1) x.filter = `blur(${f * .11 * z}px)`; x.textAlign = 'center'; x.fillText('AIrony', w / 2, h * (h > w ? .42 : .52) + f * .12); }); M = texCanvas(gl, mk(1)); G = texCanvas(gl, mk(.25)); };
-    return { warm: 1, draw(t, dt) { if (fit(c, 1.75) || !A) build(); const T = (t + 1.2) % 16, k = T > 15.2 ? -.3 : Math.min(T / 5.2 * .75 - .12, 1.6), life = T < 12.5 ? 1 : Math.max(0, 1 - (T - 12.5) / 2.6), ar = c.width / c.height, n = 2;
-      for (let i = 0; i < n; i++) { S.use(); gl.bindFramebuffer(gl.FRAMEBUFFER, B.f); gl.viewport(0, 0, W, H); S.tex({ B: A.t, M }); S.set({ t: t - dt * (n - 1 - i) / n, ar, k, dt: dt / n, life, px: [1 / W, 1 / H], mo: ptr.on ? [ptr.x * .5 + .5, ptr.y * .5 + .5] : [9, 9] }); Q(); [A, B] = [B, A]; }
-      D.use(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, c.width, c.height); D.tex({ B: A.t, M, G }); D.set({ t, ar, k, life }); Q(); } };
+    const tx = el.querySelector('.hero .t'), pen = (x, f) => { if ('letterSpacing' in x) x.letterSpacing = '-.035em'; x.font = `800 ${f}px Hahmlet`; return x; }; let A, B, M, G, Lt, W, H, box, sc, top, r0, key;
+    // 글자 크기 1일 때의 너비. 자간을 못 쓰는 브라우저에서는 조금 넓게 나온다
+    const m0 = pen(document.createElement('canvas').getContext('2d'), 100).measureText('AIrony'), wd = (m0.actualBoundingBoxLeft + m0.actualBoundingBoxRight) / 100;
+    // 글자 자리: 세로 화면은 빈 자리 맨 아래(글 바로 위), 가로 화면은 글 위와 글 오른쪽 가운데 글자가 더 크게 들어가는 쪽
+    const lay = r => { const w = c.clientWidth, g = Math.max(20, w * .032), fitW = (x, y, W) => ({ x, y, f: Math.min(W / wd, (y - r.y) * (r.tall ? .6 : .66) / .765) });
+      if (r.tall) return fitW(g, r.y + r.h - Math.max(16, r.h * .045) - (w - 2 * g) / wd * .22, w - 2 * g);
+      const x = tx.offsetLeft + tx.offsetWidth + 28, a = fitW(g, tx.offsetTop - Math.max(16, r.h * .055), w - 2 * g), b = fitW(x, r.y + r.h - Math.max(20, r.h * .09) - (w - g - x) / wd * .22, w - g - x); return a.f > b.f * 1.25 ? a : b; };
+    const build = r => { const w = c.width, h = c.height, z = w / c.clientWidth; if (A) { A.free(); B.free(); Lt.free(); gl.deleteTexture(M); gl.deleteTexture(G); } const s = Math.min(1, 1000 / Math.max(w, h)); W = Math.round(w * s); H = Math.round(h * s); A = fbo(gl, W, H); B = fbo(gl, W, H); Lt = fbo(gl, Math.ceil(W / 10), Math.ceil(H / 10));
+      const p = lay(r), f = p.f * z, mk = (k, fn) => paper(Math.round(w * k), Math.round(h * k), x => fn(pen(x, f * k), p.x * z * k, p.y * z * k));
+      M = texCanvas(gl, mk(1, (x, X, Y) => x.fillText('AIrony', X, Y)));
+      G = texCanvas(gl, mk(.25, (x, X, Y) => { x.globalCompositeOperation = 'lighter'; x.shadowOffsetX = w; for (const [col, b] of [['#f00', .11], ['#0f0', .025]]) { x.shadowColor = col; x.shadowBlur = f * b * .5; x.fillText('AIrony', X - w, Y); } }));
+      box = [p.x * z / w, 1 - p.y * z / h, wd * f / w, .765 * f / h]; sc = h / z / ((p.y - .765 * p.f - r.y) * (r.tall ? 2.5 : 3)); top = 1 - r.y * z / h; };
+    const at = t => { const T = t % 14; return { k: Math.min(.13 * T + .3 * Math.max(0, T - 3.8) ** 2, 1.6), life: seg(T, 0, .6) * (1 - seg(T, 12, 13.8)), fuel: (r0.tall ? .85 : .72) * seg(T, 0, 1) * (1 - seg(T, 12, 13.3)), lean: .1 * (1 - seg(T, 3.2, 4.4)) }; };
+    const sim = (t, dt, u) => { S.use(); gl.bindFramebuffer(gl.FRAMEBUFFER, B.f); gl.viewport(0, 0, W, H); S.tex({ B: A.t, M, G }); S.set({ t, ar: c.width / c.height, sc, bx: box, top, dt, px: [1 / W, 1 / H], mo: ptr.on ? [ptr.x * .5 + .5, 1 - (.5 - ptr.y * .5) * innerHeight / c.clientHeight] : [9, 9], ...u }); Q(); [A, B] = [B, A]; };
+    return { warm: 1, draw(t, dt) { const r = at0(), q = r === r0 ? key : tx.offsetTop + '/' + tx.offsetWidth; r0 = r; t = (t + 2.6) % 280; if (fit(c, 1.75) || q !== key) { key = q; build(r); for (let i = 46; i--;) sim(t - i / 20, 1 / 20, at(t - i / 20)); } const u = at(t), n = dt > .02 ? 2 : 1;
+      for (let i = n; i--;) sim(t - dt * i / n, dt / n, u);
+      L.use(); gl.bindFramebuffer(gl.FRAMEBUFFER, Lt.f); gl.viewport(0, 0, Lt.w, Lt.h); L.tex({ B: A.t }); L.set({ px: [1 / Lt.w, 1 / Lt.h] }); Q();
+      D.use(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, c.width, c.height); D.tex({ B: A.t, M, G, L: Lt.t }); D.set({ t, ar: c.width / c.height, sc, bx: box, k: u.k, life: u.life }); Q(); } };
   } };
