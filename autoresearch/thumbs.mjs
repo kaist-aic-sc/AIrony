@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { serve } from './serve.mjs';
 const { chromium } = createRequire(process.env.AR_TOOLS ? path.join(process.env.AR_TOOLS, 'x.js') : import.meta.url)('playwright');
 // 찍는 순간(초). 노트북, 휴대폰 순서. 화면은 움직이므로 글자가 가장 잘 읽히는 때를 고른다
-const AT = { mobius: [2.5, 2.5], solid: [2.5, 2.5], switch: [4, 4], snow: [5, 5], domino: [4.5, 4.5], yarn: [5, 5], lines: [2.5, 2.5], chrome: [3.4, 3.4], stairs: [2.5, 2.5], filings: [4, 4], captcha: [2.5, 2.5], hand: [2.5, 2.5], fire: [2.5, 2.5], posters: [1.5, 1.5], scan: [1.6, 1.6] };
+const AT = { mobius: [2.5, 2.5], solid: [2.5, 2.5], switch: [4, 4], snow: [5, 5], domino: [4.5, 4.5], yarn: [5, 5], lines: [2.5, 2.5], chrome: [3.4, 3.4], stairs: [2.5, 2.5], filings: [4, 4], captcha: [2.5, 2.5], hand: [2.5, 2.5], fire: [2.5, 2.5], posters: [1.5, 1.5], scan: [1.6, 1.6], pencil: [1.41, 1.41] };
 const root = fileURLToPath(new URL('..', import.meta.url)), ids = process.argv[2]?.split(',') ?? Object.keys(AT), srv = await serve(root), jobs = ids.flatMap(id => [[id, 0], [id, 1]]);
 await Promise.all([0, 1, 2].map(async () => {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });

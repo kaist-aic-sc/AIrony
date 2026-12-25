@@ -1,6 +1,6 @@
 import { ptr, calm, room } from './lib.js';
 import { body, hero, nav, wire } from './pages.js';
-const ids = ['mobius', 'solid', 'switch', 'snow', 'domino', 'yarn', 'lines', 'chrome', 'stairs', 'filings', 'captcha', 'hand', 'fire', 'posters', 'scan'];
+const ids = ['mobius', 'solid', 'switch', 'snow', 'domino', 'yarn', 'lines', 'chrome', 'stairs', 'filings', 'captcha', 'hand', 'fire', 'posters', 'scan', 'pencil'];
 const D = (await Promise.all(ids.map(i => import(`./d/${i}.js`)))).map(m => m.default);
 const $ = s => document.querySelector(s), view = $('#view'), list = $('#list');
 document.head.append(Object.assign(document.createElement('style'), { textContent: D.map(d => `#s-${d.id}{${d.css}}#s-${d.id} .hero{${d.sub}}`).join('\n') }));

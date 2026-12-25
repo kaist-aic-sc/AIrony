@@ -88,3 +88,4 @@
 #s-stairs .hero::after,#s-captcha .hero::after{display:none}
 @media(max-width:600px){#s-snow .s-cols{padding-top:18px}#s-posters .s-tiles li:nth-child(n){transform:none}}
 #s-snow .g-rise{border-bottom:3px solid #16233f}
+#s-pencil{--bg:#f4f3ef;--fg:#17171a;--b2:#ffc20a;--f2:#17171a;--ac:#17171a;--ao:#ffffff}

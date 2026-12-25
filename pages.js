@@ -54,6 +54,7 @@ export const P = {
   fire: { v: ['rows', 'text', 'cols', 'huge', 'names'], tone: 'abaaba' },
   posters: { v: ['big', 'cols', 'tiles', 'stack', 'grid'], tone: 'bacabc' },
   scan: { v: ['two', 'text', 'time', 'bars', 'names'], tone: 'aababa' },
+  pencil: { v: ['two', 'cols', 'rows', 'bars', 'names'], tone: 'abaaba' },
 };
 const pick = (o, k) => o[k]();
 export function body(id) {
