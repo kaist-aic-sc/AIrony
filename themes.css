@@ -95,9 +95,9 @@
 #s-bricks{--bg:#efeee9;--fg:#15151a;--b2:#15151a;--f2:#efeee9;--ac:#15151a;--ao:#ffffff}
 
 /* ---------- 넓은 화면 ---------- */
-/* --nu: 이름의 폭을 그 아래 날짜 줄의 폭과 맞춘다. 글꼴마다 폭이 달라 크기도 다르다. --hz: 구역 제목의 배율 */
+/* --nu: 이름의 폭을 그 아래 날짜 줄의 폭과 맞춘다. 글꼴마다 폭이 달라 크기도 다르다. --hz: 구역 제목의 배율. --bt: 큰 주제 이름과 위쪽 선의 간격 */
 #s-mobius{--nu:8.7}#s-switch{--nu:9.7}#s-domino{--nu:10}#s-stairs{--nu:8}#s-captcha{--nu:11.4}#s-hand{--nu:12.6}#s-lines{--nu:7.65}
-:is(#s-mobius,#s-hand,#s-lines){--hz:1.1}#s-posters{--hz:1.2}#s-yarn{--hz:.92}
+:is(#s-mobius,#s-hand,#s-lines){--hz:1.1}#s-posters{--hz:1.2}#s-yarn{--hz:.92}:is(#s-hand,#s-posters){--bt:.04em}
 @media(min-width:601px){#s-lines .sec{padding-top:calc(56px + clamp(48px,6vw,104px));scroll-margin-top:0}#s-posters .end{color:#f0ede6}/* 첫 화면과 첫 구역은 바탕색이 같아 찢긴 선만 덩그러니 남는다 */#s-posters .top+.sec::before{display:none}/* 계단 기둥이 딛고 설 바닥 */#s-stairs footer{background:var(--b2);color:var(--f2)}/* 손목이 올라오는 자리. 선이 없으면 바탕색이 같은 다음 칸에서 손목이 잘린 것처럼 보인다 */#s-hand :is(.theme,footer){border-top:var(--ln)}/* 그림이 없는 끝은 한 줄로 */#s-captcha .end{flex-flow:row;align-items:flex-end;gap:calc(var(--u)*2.4)}#s-captcha .end h2{max-width:none;margin:0 auto 0 0;font-size:min(var(--u)*5.2,11vw - 35px)}#s-captcha .end p{margin:0 0 calc(var(--u)*1.1)}}
 /* 지퍼의 천은 첫 화면 끝까지 깔린다. 바탕색이 같은 옆 구역에 닿는 위아래에서만 바탕색으로 서서히 묻는다 */
 @media(min-width:601px){#s-zipper{--no:color-mix(in srgb,var(--bg) 0%,transparent)}#s-zipper :is(.hero,.end)::after,#s-zipper .end::before{content:"";position:absolute;inset:auto 0 0;height:9%;background:linear-gradient(0deg,var(--bg),var(--no));pointer-events:none}#s-zipper .end::before{inset:0 0 auto;height:12%;z-index:1;background:linear-gradient(var(--bg),var(--no))}#s-zipper :is(.t,.end>:not(canvas)){z-index:1}}
