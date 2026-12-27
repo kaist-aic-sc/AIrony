@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pencil/ 의 그림을 다시 그린다. 글자나 날짜, 색을 바꿨을 때만 쓴다.
+# 홈페이지의 그림을 다시 그린다. 글자나 날짜, 색을 바꿨을 때만 쓴다.
 #   bash autoresearch/art/pencil/render.sh <작업 폴더> <단계...>
 #
 #   init    맨 처음 한 번. 글꼴을 받고, 흑연 글씨 프로그램을 만들고, 연필에 찍을 'AI' 를 그린다
@@ -8,7 +8,7 @@
 #           하나만 구우려면 pencil:d3 처럼 적는다. 이름은 hoop crumbs d2 d3 d4 bar crowdw crowdt
 #   topic   주제 예시 셋: 연필을 굽고, 지우개가 지나간 손글씨 위에 얹는다 (4코어에서 6분). 하나만 하려면 topic:1
 #   motion  첫 화면이 움직이는 125장 (4코어에서 45분). 끊겨도 다시 돌리면 남은 것만 굽는다
-#   pack    구운 그림을 pencil/img/ 에 넣는다. motion 을 구웠으면 play.bin 도 만든다
+#   pack    구운 그림을 저장소 맨 위의 img/ 에 넣는다. motion 을 구웠으면 play.bin 도 만든다
 #           pack:d3 처럼 하나만 할 수도 있다. 다른 폴더에 넣어 보려면 OUT=<폴더>
 #   logo    이름 AIrony 의 그림 글자를 화면에 적는다. index.html 과 icon.svg 에 옮겨 적는다
 #

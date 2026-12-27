@@ -3,7 +3,7 @@
 import sys, os
 from fontTools import subset
 from fontTools.ttLib import TTFont
-out=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../../../pencil/fonts')+'/'; ks=set()
+out=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../../../fonts')+'/'; ks=set()
 for a in range(0xb0,0xc9):
     for b in range(0xa1,0xff):
         try: ks.add(ord(bytes([a,b]).decode('euc-kr')))

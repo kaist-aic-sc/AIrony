@@ -1,7 +1,7 @@
 # 구운 그림을 사이트에 쓰는 파일로 만든다. 그림마다 큰 것과 작은 것(-s), 형식은 avif 와 webp
 import sys, os, numpy as np
 from PIL import Image
-HERE=os.path.dirname(os.path.abspath(__file__)); F='fin/'; O=os.environ.get('OUT') or HERE+'/../../../pencil/img'; O=os.path.normpath(O)+'/'; only=sys.argv[1:]
+HERE=os.path.dirname(os.path.abspath(__file__)); F='fin/'; O=os.environ.get('OUT') or HERE+'/../../../img'; O=os.path.normpath(O)+'/'; only=sys.argv[1:]
 def fade(im,m): # 그림자가 가장자리에서 끊기지 않게 바깥쪽을 천천히 없앤다. m 은 왼, 위, 오른, 아래의 폭(비율)
     a=np.asarray(im).astype(np.float32)/255; h,w=a.shape[:2]; s=lambda t:(lambda u:u*u*(3-2*u))(np.clip(t,0,1)); x=(np.arange(w)+.5)/w; y=(np.arange(h)+.5)/h; l,t,r,b=m; f=s(np.minimum(x/l,(1-x)/r))[None]*s(np.minimum(y/t,(1-y)/b))[:,None]; al=a[...,3]; body=np.clip((al-.86)/.1,0,1); a[...,3]=al*(body+(1-body)*f); a[...,:3]*=(al>.004)[...,None]; return Image.fromarray((a*255+.5).astype('uint8'),'RGBA')
 def small(im,w): # 투명한 가장자리가 어두워지지 않게 곱해서 줄인다
