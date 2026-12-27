@@ -21,8 +21,8 @@ const th = {
 const full = (b, n) => n === '40명' ? `${b} ${n}` : b;
 const jo = {
   cols: () => `<div class="j-cols">${m(C.facts, ([a, b, c, n]) => `<div><h3>${a}</h3><b>${full(b, n)}</b><p>${c}</p></div>`)}</div>`,
-  nums: () => `<div class="j-nums">${m(C.facts, ([a, b, c, n]) => `<div><h3>${n === '40명' ? '모집 인원' : a}</h3><strong>${n.replace(/(\d)([가-힣]+)$/, '$1<i>$2</i>')}</strong><p>${b.endsWith(n) ? b.slice(0, -n.length).replace(/^(팀당|동작하는) $/, '') : `<b>${b}</b><br>`}${c}</p></div>`)}</div>`, // 큰 글자(n)와 같은 말은 밑에서 되풀이하지 않는다
-  text: () => `<p class="j-text"><span><b>KAIST 재학생 40명</b>을 모집합니다. 전공과 학년은 상관없습니다.</span> <span>첫날 현장에서 <b>3~4명</b>씩 팀을 만들고, <b>동작하는 데모</b>를 <b>2박 3일</b> 동안 개발합니다.</span> <span><b>API 크레딧과 GPU</b>, 현업 멘토링을 제공합니다.</span></p>`,
+  nums: () => `<div class="j-nums">${m(C.facts, ([a, b, c, n]) => `<div><h3>${n === '40명' ? '모집 인원' : a}</h3><strong>${n.replace(/(\d)([가-힣]+)$/, '$1<i>$2</i>')}</strong><p>${b.endsWith(n) ? b.slice(0, -n.length).replace(/^(팀당|동작하는) $/, '').replace(/과 $/, ', ') : `<b>${b}</b><br>`}${c}</p></div>`)}</div>`, // 큰 글자(n)와 같은 말은 밑에서 되풀이하지 않는다
+  text: () => `<p class="j-text"><span><b>KAIST 재학생 40명</b>을 모집합니다. 전공과 학년은 상관없습니다.</span> <span>첫날 현장에서 <b>3~4명</b>씩 팀을 만들고, <b>동작하는 데모</b>를 <b>2박 3일</b> 동안 개발합니다.</span> <span><b>API 크레딧과 GPU</b>, 식사, 멘토링을 제공합니다.</span></p>`,
   check: () => `<ul class="j-check">${m(C.facts, ([a, b, c, n]) => `<li><div><small>${a}</small><b>${full(b, n)}</b><p>${c}</p></div></li>`)}</ul>`,
 };
 const ju = {

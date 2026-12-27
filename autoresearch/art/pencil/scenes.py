@@ -17,7 +17,7 @@ def d3():
 def d4():
     P=fine(round_path([(5.0,-.35),(5.0,11.15),(-.35,2.75),(8.75,2.75)],[.75,.8]),120); d=arclen(P); X=d-(d[-1]-(8.75-5.0)); return P,LAY+.98*np.exp(-(X/1.7)**2),(2.35,6.75)
 SH=dict(d2=(d2,8.6,12.6,1.1,1.4),d3=(d3,8.2,12.6,1.1,1.4),d4=(d4,10.8,12.6,.9,1.4))
-# ---------- 마흔 자루: 네 자루 묶음 일곱, 세 자루 묶음 넷
+# ---------- 마흔 자루: 네 자루씩 열 묶음
 def crowd(w,h,rows,pitch,gap,L0,seed=4):
     random.seed(seed); mats=dict(body=lacquer(None),tip=lacquer(cone=True),alu=alu(),rub=rubber(.6)); Ls=[1,.955,.88,.82,.77,.9]
     for y0,G,*o in rows:
@@ -33,8 +33,8 @@ def main():
     n,u,smp,out=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
     if n in SH:
         f,w,h,x,y=SH[n]; setup(w,h,round(w*u),smp); P,z,s0=f(); put(np.asarray(P)+np.array([x,y]),z,np.array(s0)+np.array([x,y]))
-    elif n=='crowdw': w,h=60,18.4; setup(w,h,round(w*u),smp,kd=200); crowd(w,h,[(1.5,[4,3,4,4,3,4,4,3,4,3,4])],1.24,.68,15.2)
-    elif n=='crowdt': w,h=26.6,20.4; setup(w,h,round(w*u),smp,kd=200); crowd(w,h,[(11.4,[4,3,3,4,3,3],.594),(1.4,[4,4,4,4,4],.6925)],1.1,0,7.9)
+    elif n=='crowdw': w,h=60,18.4; setup(w,h,round(w*u),smp,kd=200); crowd(w,h,[(1.5,[4]*10)],1.24,.7556,15.2)
+    elif n=='crowdt': w,h=26.6,20.4; setup(w,h,round(w*u),smp,kd=200); crowd(w,h,[(11.4,[4]*5),(1.4,[4]*5)],1.1,.6925,7.9)
     elif n=='bar': import penlib; penlib.GA=1; w,h=20,4; setup(w,h,round(w*u),smp,kd=200); bar(w,h,1.5,17.5,2.2)
     t=time.time(); render(out); print(n,'초',round(time.time()-t,1))
 if __name__=='__main__': main()

@@ -14,7 +14,7 @@ html{overflow-y:scroll;color-scheme:only light;scroll-behavior:smooth;scroll-pad
 body{margin:0;background:#fff;color:var(--ink);font:400 var(--body)/1.6 Seed,SeedK,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:break-word}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}p,dd{text-wrap:pretty}i{font-style:normal}ul,ol{list-style:none}img,picture{display:block}img{max-width:100%;height:auto}a{color:inherit}h2,h3,b,dt{font-weight:700}
 ::selection{background:var(--ink);color:#fff}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:-9999px;z-index:20;background:#fff;padding:12px 18px}.skip:focus{left:12px;top:12px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 

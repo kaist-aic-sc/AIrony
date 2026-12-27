@@ -17,6 +17,7 @@ int main(int c,char**v){int W=atoi(v[2]),H=atoi(v[3]);F Z=atof(v[4]),PW=atof(v[5
  F gs=getenv("GRAIN")?atof(getenv("GRAIN")):1.f;
  #pragma omp parallel for
  for(int y=0;y<H;y++)for(int x=0;x<W;x++){F X=x/gs,Y=y/gs;F a=fb(X*.36f,Y*.36f,11,2),b=fb(X*.13f+a*1.2f,Y*.15f,31,3),d=fb(X*.05f,Y*.05f,51,2);G[y*W+x]=a*.52f+b*.36f+d*.12f;}
+ vector<F> M;if(getenv("MASK")){M.resize(W*H);FILE*f=fopen(getenv("MASK"),"rb");if(!f||fread(M.data(),4,W*H,f)!=(size_t)W*H)return 1;fclose(f);} // 자리마다 흑연이 묻는 정도(눌러쓴 자국에는 묻지 않는다)
  vector<F> len;F tot=0;for(auto&s:S){F l=0;P o=cr(s,0);for(int i=1;i<=200;i++){P p=cr(s,i/200.f);l+=hypot(p.x-o.x,p.y-o.y);o=p;}len.push_back(l);tot+=l+.35f;}
  int NP=getenv("PASS")?atoi(getenv("PASS")):15;F LW=getenv("LINE")?atof(getenv("LINE")):.17f,PRESS=getenv("PRESS")?atof(getenv("PRESS")):1.f,KD=getenv("KD")?atof(getenv("KD")):.008f;
  F t0=0;for(size_t k=0;k<S.size();k++){F L=len[k],t1=t0+L/tot;
@@ -28,7 +29,7 @@ int main(int c,char**v){int W=atoi(v[2]),H=atoi(v[3]);F Z=atof(v[4]),PW=atof(v[5
      F wb=(vn(u*L*1.7f+q*13.1f,k*7.3f,sd+5)-.5f)*PW*.13f+(vn(u*L*6+q*3.1f,k*2.3f,sd+6)-.5f)*PW*.03f;F of=off+sl*(u-.5f)+wb;
      F cx=(p.x-dy*of)*Z,cy=(p.y+dx*of)*Z,rad=lw*.5f*Z,P0=pr*(.78f+.44f*vn(u*L*3.1f,q*5.7f+k,sd+9));F e=min(1.f,min((u-a0),(a1-u))*L/.10f+.35f);P0*=e;F tm=t0+(t1-t0)*uc+q*.0011f;
      int x0=max(0,(int)(cx-rad-1)),x1=min(W-1,(int)(cx+rad+1)),y0=max(0,(int)(cy-rad-1)),y1=min(H-1,(int)(cy+rad+1));
-     for(int y=y0;y<=y1;y++)for(int x=x0;x<=x1;x++){F d2=((x-cx)*(x-cx)+(y-cy)*(y-cy))/(rad*rad);if(d2>=1)continue;F s=P0*(1-d2*d2);F g=G[y*W+x];F th=.72f-.52f*s;F dep=max(0.f,min(1.f,(g-th)/.16f))*s;int o=y*W+x;D[o]+=dep*KD;if(dep>.02f&&tm<T[o])T[o]=tm;}
+     for(int y=y0;y<=y1;y++)for(int x=x0;x<=x1;x++){F d2=((x-cx)*(x-cx)+(y-cy)*(y-cy))/(rad*rad);if(d2>=1)continue;F s=P0*(1-d2*d2);F g=G[y*W+x];F th=.72f-.52f*s;F dep=max(0.f,min(1.f,(g-th)/.16f))*s;int o=y*W+x;if(!M.empty())dep*=M[o];D[o]+=dep*KD;if(dep>.02f&&tm<T[o])T[o]=tm;}
    }}
   t0=t1+.35f/tot;}
  FILE*f=fopen(v[7],"wb");for(int i=0;i<W*H;i++){F a=1-exp(-D[i]*2.1f);fwrite(&a,4,1,f);}fwrite(T.data(),4,W*H,f);fclose(f);printf("길이 %.2f\n",tot);}

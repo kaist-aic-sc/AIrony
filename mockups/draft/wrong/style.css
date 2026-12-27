@@ -127,7 +127,7 @@ dialog .act{display:flex;width:100%;min-height:52px;font-size:1.125rem}
   .side,#faq h2{position:sticky;top:2rem;align-self:start}
   #theme ul{margin:0;gap:5rem}
   #theme li{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;align-items:baseline}
-  #theme h3{font-size:1.75rem}.fix{grid-column:1/-1;margin:0}.fix span{display:block}
+  .fix{grid-column:1/-1;margin:0}.fix span{display:block}
 
   .facts{gap:3rem;margin-top:3.5rem}
   dt{font-size:1.5rem;letter-spacing:-.03em}

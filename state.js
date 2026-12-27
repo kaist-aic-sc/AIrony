@@ -1,5 +1,6 @@
 // config.js 에 적힌 내용을 화면에 반영한다. 신청 전 / 접수 예정 / 접수 중 / 마감을 시각에 맞춰 스스로 바꾼다.
 //   data-apply="status"  신청 안내 문장
+//   data-apply="when"    같은 문장이지만 신청 기간이 정해진 뒤에만 보이는 요소(<span hidden>)
 //   data-apply="link"    접수 중일 때만 보이는 신청 링크(<a hidden>)
 //   data-apply="wait"    접수 중이 아닐 때 보이는 요소(예: 행사 날짜 저장)
 //   data-apply="notify"  접수 전이고 알림 양식(notifyUrl)이 있을 때만 보이는 링크(<a hidden>)
@@ -25,6 +26,7 @@
     if (document.documentElement.dataset.state === state) return;
     document.documentElement.dataset.state = state;
     $('[data-apply=status]', e => { e.textContent = text; });
+    $('[data-apply=when]', e => { e.textContent = text; e.hidden = state === 'before' && open === null && close === null; });
     $('[data-apply=link]', e => { e.hidden = state !== 'open'; if (state === 'open') { e.href = url; e.target = '_blank'; e.rel = 'noopener'; } });
     $('[data-apply=wait]', e => { e.hidden = state === 'open'; });
     $('[data-apply=notify]', e => { e.hidden = !((state === 'before' || state === 'soon') && bell); if (!e.hidden) { e.href = bell; e.target = '_blank'; e.rel = 'noopener'; } });

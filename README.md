@@ -15,7 +15,7 @@ KAIST 2박 3일 AI 해커톤 AIrony의 홈페이지입니다. 빌드 없이 파�
 | `content.js` | | 시안이 함께 쓰는 행사 내용 |
 | `autoresearch/` | | 비교 실험 기록과 점검 도구. 설명은 `autoresearch/program.md`에 있습니다. |
 
-홈페이지의 글은 `index.html`에 적혀 있습니다. `content.js`를 고쳐도 홈페이지는 바뀌지 않으니, 행사 내용이 바뀌면 `index.html`과 `content.js`를 함께 고쳐 주세요. 날짜나 인원이 바뀌면 `actions.js`(공유 문구), `airony.ics`(캘린더), `pencil/index.html`(미리보기 문구)도 고치고 공유 미리보기 그림 `og.png`를 다시 만듭니다.
+홈페이지의 글은 `index.html`에 적혀 있습니다. `content.js`를 고쳐도 홈페이지는 바뀌지 않으니, 행사 내용이 바뀌면 `index.html`과 `content.js`를 함께 고쳐 주세요. `/one/`, `/site/`와 `mockups/draft/`의 초안도 글을 따로 갖고 있습니다. 날짜나 인원이 바뀌면 `actions.js`(공유 문구), `airony.ics`(캘린더), `pencil/index.html`(미리보기 문구)도 고치고 공유 미리보기 그림 `og.png`를 다시 만듭니다.
 
 ## 정해지면 고칠 곳
 
@@ -42,7 +42,8 @@ KAIST 2박 3일 AI 해커톤 AIrony의 홈페이지입니다. 빌드 없이 파�
 
 | 보이는 것 | 뜻 | 쓰는 곳 |
 | --- | --- | --- |
-| 연필로 쓴 글씨 | AI 때문에 생긴 문제 | 첫 화면의 "문제" |
+| 연필로 쓴 글씨 | AI가 만든 문제 | 첫 화면의 "문제" |
+| 연필로 칠한 자리 | 아직 숨겨 둔 주제 | 해커톤 주제의 "2월 2일 공개" |
 | 굵은 활자 | 그 밖의 모든 글 | 제목과 본문 |
 | 연필 | 사람, 날짜, 배점 | 참가자 40명, 일정의 2일, 3일, 4일, 심사 배점 |
 
@@ -52,7 +53,7 @@ KAIST 2박 3일 AI 해커톤 AIrony의 홈페이지입니다. 빌드 없이 파�
 
 ## 그림을 바꿀 때
 
-연필과 그림자는 Blender로 구웠고, 손글씨는 흑연 가루를 흉내 낸 프로그램으로 그렸습니다. 날짜의 숫자와 참가자 40명도 모두 `img/`에 있는 그림입니다. 다시 그리는 방법은 `autoresearch/art/pencil/render.sh` 앞부분에 있습니다.
+연필과 그림자는 Blender로 구웠고, 손글씨는 흑연 가루를 흉내 낸 프로그램으로 그렸습니다. 날짜의 숫자, "2월 2일 공개", 참가자 40명도 모두 `img/`에 있는 그림입니다. 날짜가 바뀌면 이 그림들도 다시 그려야 합니다. 다시 그리는 방법은 `autoresearch/art/pencil/render.sh` 앞부분에 있습니다.
 
 공유 미리보기 `og.png`는 `node autoresearch/art/pencil/og.mjs`로 다시 만듭니다. playwright가 필요합니다.
 

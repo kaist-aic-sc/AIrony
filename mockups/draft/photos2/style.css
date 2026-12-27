@@ -125,7 +125,7 @@ dialog{border:0;padding:28px;width:min(420px,calc(100vw - 32px));color:#000}dial
   .info{padding-top:26px}
   .play{grid-area:1/3/3/-1;grid-template-columns:repeat(3,1fr);grid-template-rows:var(--bar) 1fr 1fr}
   .ask{grid-area:1/1/2/3}.go{grid-area:1/3/2/4}.ask h2{font-size:clamp(26px,2.9vw,60px)}
-  #t-light,#t-bus{display:none}#t-face{order:1}#t-five{order:2}#t-memo{order:3}#t-mask{order:4}#t-four{order:5}#t-pens{order:6}
+  #t-light,#t-bus{display:none}#t-stair{order:1}#t-h1{order:2}#t-chair{order:3}#t-h3{order:4}#t-hydrant{order:5}#t-h2{order:6}
   .t{font-size:clamp(15px,1.5vw,28px)}
 }
 @media(max-width:900px){

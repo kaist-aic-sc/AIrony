@@ -124,7 +124,7 @@ dialog{border:0;padding:28px;width:min(420px,calc(100vw - 32px));color:#000}dial
   .hero{--u:max(170px,min(calc((100vw - 20px)/6),27*var(--v)));--bar:clamp(88px,11.4*var(--v),150px)}
   .l{height:max(230px,min(calc(100*var(--v) - 60px - var(--bar) - var(--u) - 2*var(--gap)),calc((100vw - 5*var(--gap))/6*2.3)))}
   .play{grid-template-rows:var(--bar) var(--u)}
-  #t-pens,#t-face,#t-memo,#t-four{display:none}#t-light{order:1}#t-five{order:2}#t-bus{order:3}#t-mask{order:4}
+  #t-h2,#t-stair,#t-chair,#t-hydrant{display:none}#t-light{order:1}#t-h1{order:2}#t-bus{order:3}#t-h3{order:4}
   .info{padding:18px var(--m) 20px;gap:12px}
   .lead{font-size:clamp(21px,1.95vw,50px);line-height:1.32}
   .date{font-size:clamp(30px,3.15vw,82px);margin-bottom:8px;line-height:1.15}.date>span{display:inline}.date small{font-size:max(17px,.4em);margin:0 0 2px}.date em{display:inline;white-space:nowrap;font-size:max(17px,.4em);margin-left:.5em}

@@ -6,6 +6,7 @@
 #   hand    손글씨: 첫 화면의 '문제', 목록 사이의 줄, '한 팀' 묶음표 (1분)
 #   pencil  Blender 로 굽는 연필: 첫 화면, 지우개 가루, 날짜 2 3 4, 가로 연필, 마흔 자루 (4코어에서 10분)
 #           하나만 구우려면 pencil:d3 처럼 적는다. 이름은 hoop crumbs d2 d3 d4 bar crowdw crowdt
+#   theme   주제 구역의 그림: 연필로 칠한 자리에 드러난 '2월 2일 공개'. 넓은 화면용과 세로로 긴 화면용 (3분)
 #   motion  첫 화면이 움직이는 125장 (4코어에서 45분). 끊겨도 다시 돌리면 남은 것만 굽는다
 #   pack    구운 그림을 저장소 맨 위의 img/ 에 넣는다. motion 을 구웠으면 play.bin 도 만든다
 #           pack:d3 처럼 하나만 할 수도 있다. 다른 폴더에 넣어 보려면 OUT=<폴더>
@@ -20,6 +21,7 @@
 #   penlib.py   연필 한 자루(육각 몸통, 깎은 자리, 쇠테, 지우개)와 조명, 카메라. 단위는 연필 굵기
 #   hoop.py     첫 화면의 휘어진 연필과 가루       flat.py, scenes.py  종이에 눕힌 연필. 숫자 모양은 scenes.py 의 d2 d3 d4
 #   hand.py     글자마다의 획. 새 글자를 쓰려면 G 와 W 에 더한다   graphite.cpp  획을 흑연 가루로 칠한다
+#   theme.py    칠한 자리와 그 안의 글씨, 옆의 연필. 글과 칠하는 자리는 맨 위의 V 에 적혀 있다
 #   word.py     첫 화면 '문제' 의 획             maps.py    글씨가 지워지고 써지는 때를 적은 그림(map.webp)
 #   anim.py     움직임. 장면마다 연필의 자세      shoot.py   장면 굽기      bin.py  장면을 play.bin 하나로 묶기
 #   slice.py    가로 연필을 셋으로 잘라 길이를 바꿀 수 있게   shade.py  그림자를 가장자리에서 풀기   pack.py  avif, webp 로 담기
@@ -54,6 +56,7 @@ hand)
   has graphite init; PASS=26 LINE=.032 KD=.02 PRESS=.95 run word.py 600 .13 out/wb.png; run maps.py; run rule.py;;
 pencil)   for n in hoop crumbs d2 d3 d4 bar crowdw crowdt; do bake $n; done;;
 pencil:*) bake "${s#*:}";;
+theme)    has out/ai.png init; run theme.py w 51.402 40 fin/rubw.png; run theme.py t 65.73 40 fin/rubt.png;;
 motion)   has out/ai.png init; for k in 0 2 1 3; do run shoot.py fr 1456 20 14 $k/4; done;;
 pack)     run pack.py; if [ -s fr/124.png ]; then run bin.py; fi;;
 pack:*)   run pack.py "${s#*:}";;

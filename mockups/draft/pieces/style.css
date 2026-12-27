@@ -177,9 +177,9 @@ dialog{border:0;padding:28px;width:min(420px,calc(100vw - 32px));color:var(--ink
 
   .plan{--hr:44px}.days{display:block}.plan article{margin-top:40px}.ph{margin:0}.ph p{font-size:17px}
   .plan h3,.plan .d2 h3{min-height:0;font-size:18px;display:flex;align-items:baseline;gap:10px}.plan h3 b{margin:0;font-size:32px}
-  .plan ol{height:calc(var(--n,14)*var(--hr))}.d2{--o:4;--n:10}.d4{--o:1;--n:6}
+  .plan ol{height:calc(var(--n,14)*var(--hr))}.d2,.d3{--o:4;--n:10}.d4{--o:1;--n:6}
   .plan li{top:calc((var(--s) - var(--o,0))*var(--hr));padding:10px 14px}
-  .plan li time,.plan li span,.plan li small{display:inline}.plan li time{display:inline-block;width:52px}.plan li span{font-size:19px}.plan li small{margin-left:6px}
+  .plan li time,.plan li span,.plan li small{display:inline}.plan li time{display:inline-block;width:52px}.plan li span{font-size:19px}.plan li small{margin-left:6px}.plan .d3 li:first-child small,.plan .d4 .c2 small{display:block;margin-left:60px}
 
   .judge .intro{margin-top:12px}
   .score{height:auto;--c:calc(var(--u)*1.2);margin-inline:0}
