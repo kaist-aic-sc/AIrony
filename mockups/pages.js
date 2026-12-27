@@ -1,5 +1,5 @@
 // 시안별 본문. 내용과 제목은 모두 같고, 배치와 색만 시안마다 다르다.
-import { C } from './content.js';
+import { C } from '../content.js';
 const m = (a, f) => a.map(f).join('');
 const dayAll = f => m(C.days, f);
 const sch = {
