@@ -54,16 +54,12 @@ h1{grid-area:3/1/4/13;font-size:calc(var(--u)*2.9);line-height:.8;letter-spacing
 .heads{display:grid;grid-template-columns:repeat(25,var(--u));margin-top:calc(var(--u)*1.2);--white:var(--ink);--pink:var(--green)}
 .heads svg{grid-column:1/5;width:100%;height:calc(var(--u)*1.6);margin-bottom:calc(var(--u)*.5)}.heads svg+svg{grid-column:17/21}
 .pairs{margin-inline:calc(var(--pad)*-1)}
-.pairs li{position:relative;display:grid;grid-template-columns:var(--pad) repeat(25,var(--u)) 1fr;min-height:calc(var(--u)*4);background:var(--sb);color:var(--st)}
-.q{grid-area:1/1/2/17;background:var(--qb);color:var(--qt);padding:calc(var(--u)*.6) calc(var(--u)*4) calc(var(--u)*.6) var(--pad);display:flex;flex-direction:column;justify-content:space-between}
-.q h3{font-size:calc(var(--u)*1.35)}.q p{font-size:calc(var(--b)*1.111);font-weight:600}
-.s{text-wrap:balance;grid-area:1/18/2/27;align-self:center;font-size:calc(var(--u)*.7);font-weight:800;line-height:1.3;letter-spacing:-.02em}
+.pairs li{position:relative;display:grid;grid-template-columns:var(--pad) repeat(25,var(--u)) 1fr;min-height:calc(var(--u)*7);background:var(--sb);color:var(--st)}
+.q{grid-area:1/1/2/17;background:var(--qb);color:var(--qt);padding:calc(var(--u)*.6) calc(var(--u)*4) calc(var(--u)*.6) var(--pad);display:flex;flex-direction:column;justify-content:flex-end}
+.q h3,.s{font-size:calc(var(--u)*2.1);line-height:1.12;word-spacing:-.12em}.s{font-family:Head,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}.pairs span{display:block}
+.s{grid-area:1/18/2/27;align-self:end;padding-bottom:calc(var(--u)*.6)}
 .r1{--qb:var(--green);--qt:var(--white);--sb:var(--red);--st:var(--ink)}
-.r2{--qb:var(--white);--qt:var(--ink);--sb:var(--green);--st:var(--white)}
-.r3{--qb:var(--red);--qt:var(--ink);--sb:var(--white);--st:var(--ink)}
 .r1 .q{clip-path:polygon(0 0,calc(100% - 3*var(--u)) 0,calc(100% - 3*var(--u)) 50%,100% 50%,100% 100%,0 100%)}
-.r2 .q{clip-path:polygon(0 0,calc(100% - 2*var(--u)) 0,calc(100% - 2*var(--u)) 50%,calc(100% - 4*var(--u)) 50%,calc(100% - 4*var(--u)) 100%,0 100%)}
-.r3 .q{clip-path:polygon(0 0,calc(100% - 3*var(--u)) 0,calc(100% - 3*var(--u)) 25%,100% 25%,100% 75%,calc(100% - 3*var(--u)) 75%,calc(100% - 3*var(--u)) 100%,0 100%)}
 
 /* 참가 안내: 칸은 사람, 조각은 팀 */
 .join{--white:var(--green);background:#fff}
@@ -139,7 +135,7 @@ dialog{border:0;padding:28px;width:min(420px,calc(100vw - 32px));color:var(--ink
   .hero{min-height:0;grid-template-rows:72px auto auto auto}.ctl{grid-area:3/1/4/26;margin-top:14px;gap:22px}h1,.hero .go,.info{grid-row:4}.info{padding-top:14px}.info{padding-bottom:92px}
   .etc{row-gap:28px}.etc .v{font-size:24px}
   .solo b{font-size:18px}.solo span{font-size:16px}
-  .q h3{font-size:calc(var(--u)*1.5)}.q p,.theme .intro,.judge .intro{font-size:18px}.s{font-size:max(19px,calc(var(--u)*.52))}
+  .theme .intro,.judge .intro{font-size:18px}
   .faq dt{font-size:24px}
   .score span{font-size:16px}.score li{padding:8px 10px}
 }
@@ -165,11 +161,9 @@ dialog{border:0;padding:28px;width:min(420px,calc(100vw - 32px));color:var(--ink
 
   .theme .intro{margin-top:16px}.heads{display:none}.pairs{margin-top:36px}
   .pairs li{display:block;min-height:0}
-  .q{padding:26px var(--pad) calc(var(--u)*1 + 26px);display:block}.q h3{font-size:44px}.q p{font-size:18px;margin-top:8px}
-  .s{padding:20px var(--pad) 32px;font-size:22px}
+  .q{padding:26px var(--pad) calc(var(--u)*1 + 26px);display:block}.q h3,.s{font-size:min(14vw,60px)}
+  .s{padding:26px var(--pad) 32px}
   .r1 .q{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--u)),calc(var(--pad) + 5*var(--u)) calc(100% - var(--u)),calc(var(--pad) + 5*var(--u)) 100%,0 100%)}
-  .r2 .q{clip-path:polygon(0 0,100% 0,100% 100%,calc(var(--pad) + 7*var(--u)) 100%,calc(var(--pad) + 7*var(--u)) calc(100% - var(--u)),0 calc(100% - var(--u)))}
-  .r3 .q{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--u)),calc(var(--pad) + 8*var(--u)) calc(100% - var(--u)),calc(var(--pad) + 8*var(--u)) 100%,calc(var(--pad) + 3*var(--u)) 100%,calc(var(--pad) + 3*var(--u)) calc(100% - var(--u)),0 calc(100% - var(--u)))}
 
   figure svg{height:calc(var(--u)*4.8)}figcaption{font-size:15px;line-height:1.5}
   .big{margin-top:36px;gap:28px}.big .v{font-size:44px;margin:4px 0 6px}

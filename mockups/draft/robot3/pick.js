@@ -4,7 +4,7 @@
   const hero = document.querySelector('.hero'), head = hero.querySelector('.ask h2'), text = hero.querySelector('.ask p'), got = hero.querySelector('.got'), nose = hero.querySelector('.nose');
   // 파란 줄에 나오는 글: [제목, 설명]. 처음 글은 index.html 에 적힌 그대로 쓴다
   const ASK = [head.textContent, text.textContent], NO = [ASK[0], '틀린 곳이 아닙니다. 다른 곳을 선택하세요.'];
-  const YES = ['정답입니다', 'AI가 거짓말하는 문제도 AI로 해결합니다.'], AUTO = ['틀린 곳을 고쳤습니다', YES[1]];
+  const YES = ['정답입니다', 'AI가 만든 문제를 AI로 해결합니다.'], AUTO = ['틀린 곳을 고쳤습니다', YES[1]];
   const tiles = [...hero.querySelectorAll('.t')], hit = hero.querySelector('[data-hit]'), marks = [...hero.querySelectorAll('.l.on')];
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let wait = 0, busy = 0;

@@ -2,7 +2,6 @@
 # one/ 의 그림을 다시 그린다. 글자나 색을 바꿨을 때만 쓴다.
 #   bash autoresearch/art/one/render.sh <출력 폴더> <그림...> [-k 표본 배율]
 # 그림: lock-w lock-t(첫 화면 글자) en-w en-t(맨 아래 영어 글자) n30 n20(심사 배점) d2 d3 d4(일정의 날짜) p40 p34(참가 인원) team-w team-t(40명)
-#       mask-w mask2-w pens-w pens2-w five-w five2-w 와 끝이 -t 인 휴대폰용 여섯 장(주제)
 # 준비물: g++ (OpenMP), python3 와 numpy, pillow, fonttools, brotli (다른 파이썬을 쓰려면 PY=<경로>)
 # 4코어에서 한 장에 1~5분 걸린다. 빠르게 자리만 볼 때는 -k 0.1
 set -euo pipefail
@@ -25,23 +24,6 @@ letters() {
 sun() { export HT=.11 HA=.42 LS=.35 LX=8 LY=9 LZ=10 RA=.02 RT=.012; unset DIST LE; }
 num() { export HT=.11 HA=.16 LS=.12 LX=3 LY=3.4 LZ=3.8 RA=.012 RT=.012 DIST=8 LE=2; }
 
-# 주제 그림. topic <이름> <w|t>
-topic() {
-  cc topics; local s e v=$1$2 L1="SUN=4.4,4.6,4.4,1" c=$RED G=x.pgm; case $1 in *2) c=$BLUE;; esac
-  case $v in
-  maskw) s=4; e="$L1 SHX=.4 SHY=.28 FOVK=1.34";;                          maskt) s=4; e="$L1 SHX=.06 SHY=.06 FOVK=1.1";;
-  mask2w) s=8; e="$L1 SHX=.44 SHY=.3 FOVK=1.34 PHONE=-.2,-.02,.1";;       mask2t) s=8; e="$L1 SHX=.06 SHY=.06 FOVK=1.1 PHONE=-.2,-.02,.1";;
-  pensw) s=3; e="SUN=4.6,5.4,-3,1 SHX=.24 SHY=.32 FOVK=1.32";;             penst) s=3; e="SUN=4.6,5.4,-3,1 SHX=.1 SHY=.2373 FOVK=1.2272";; # 연필 끝까지 담느라 위로 180px 더 길다
-  pens2w) s=9; e="SUN=4.6,5,-3,1 SHX=.34 SHY=.34 FOVK=1.26";;             pens2t) s=9; e="SUN=4.6,5,-3,1 SHX=.06 SHY=.06 FOVK=1.1";;
-  fivew) s=1; e="ACC=ffffff SUN=5,5,-3.4,1 SHX=.32 SHY=.27 FOVK=1.2";;    fivet) s=1; e="ACC=ffffff SUN=5,5,-3.4,1 SHX=0 SHY=0 FOVK=1.04";;
-  five2w) s=10; e="ACC=$PINK SUN=2.6,4.4,7,1 SHX=.23 SHY=.19 FOVK=1.28";;   five2t) s=10; e="ACC=$PINK SUN=2.6,4.4,7,1 SHX=0 SHY=0 FOVK=1.06";;
-  esac
-  case $s in 3|9) pgm "$HERE/../p$s.png" x.pgm;; 1) font; "$PY" "$HERE/digits.py" big.otf x.pgm 2+2 =5;; *) font; "$PY" "$HERE/digits.py" big.otf x.pgm 4;; esac
-  local z=1440x1200 b=96x80; [ "$2" = t ] && z=1080x1000; [ $v = penst ] && { z=1080x1180; b=88x96; }
-  env BGC=$c ACC=$c $e ./topics $s $z "$(n 36)" r.ppm $G .035; env EMPTY=1 BGC=$c ACC=$c $e ./topics $s $b 260 e.ppm $G .02
-  "$PY" "$HERE/fin.py" r.ppm e.ppm $z $b $c "$OUT/$1-$2.png"
-}
-
 # 탁자 열한 개에 앉은 40명
 team() {
   cc crowd; local z e a; export WHT=1 NOEYES=1 BGC=$PINK C0=ffffff EL=.8
@@ -61,6 +43,5 @@ for j in "${L[@]}"; do case $j in
   p40) font; "$PY" "$HERE/num.py" "40명" 400 L; (num; letters L 1150 160 $PINK,$PINK,$PINK p40);;
   p34) font; "$PY" "$HERE/num.py" "3~4명" 400 L; (num; letters L 1400 160 $PINK,$PINK,$PINK p34);;
   team-*) (team "${j#team-}");;
-  *-w|*-t) (topic "${j%-*}" "${j##*-}");;
   *) echo "모르는 그림: $j"; exit 1;;
 esac; done; ls -la "$OUT"

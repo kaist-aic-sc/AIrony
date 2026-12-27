@@ -10,11 +10,13 @@ const sch = {
   path: () => `<div class="s-path"><svg class="thread" aria-hidden="true" preserveAspectRatio="none"><path/></svg>${dayAll(([d, w, n, r]) => `<article><h3>${d}<small>${w}요일, ${n}</small></h3><ol>${m(r, ([t, a, b]) => `<li><time>${t}</time><b>${a}</b><small>${b}</small></li>`)}</ol></article>`)}</div>`,
   tiles: () => `<div class="s-tiles">${dayAll(([d, w, n, r]) => `<article><h3>${d}<small>${w}요일, ${n}</small></h3><ol>${m(r, ([t, a, b], i) => `<li style="--i:${i}"><time>${t}</time><b>${a}</b><small>${b}</small></li>`)}</ol></article>`)}</div>`,
 };
+// 주제는 당일까지 비공개라, 이 자리에는 슬로건만 크게 쓴다.
+const [M1, M2] = C.motto.map(t => t.replace(/ (\S+)$/, ' <span>$1</span>'));
 const th = {
-  rows: () => `<ul class="t-rows">${m(C.pairs, ([k, p, s]) => `<li><b>${k}</b><p><small class="q">문제 예시</small>${p}</p><p><small>해결 예시</small>${s}</p></li>`)}</ul>`,
-  big: () => `<ul class="t-big">${m(C.pairs, ([k, p, s]) => `<li><b>${k}</b><div><p><small class="q">문제 예시</small>${p}</p><p><small>해결 예시</small>${s}</p></div></li>`)}</ul>`,
-  flip: () => `<ul class="t-flip">${m(C.pairs, ([k, p, s]) => `<li><button aria-pressed="false"><span class="f"><b>${k}</b><i>${p}</i><em>해결 예시 보기</em></span><span class="k"><b>해결 예시</b><i>${s}</i></span></button></li>`)}</ul>`,
-  two: () => `<ul class="t-two">${m(C.pairs, ([k, p, s]) => `<li><p><small>${k}</small>${p}</p><p><small>해결 예시</small>${s}</p></li>`)}</ul>`,
+  rows: () => `<p class="t-motto line"><b>${M1}</b> <b>${M2}</b></p>`,
+  big: () => `<p class="t-motto"><b>${M1}</b> <b>${M2}</b></p>`,
+  flip: () => `<div class="t-flip"><button aria-pressed="false"><span class="f"><b>${M1}</b><em>뒤집기</em></span><span class="k"><b>${M2}</b></span></button></div>`,
+  two: () => `<ul class="t-two"><li><p>${M1}</p><p>${M2}</p></li></ul>`,
 };
 const full = (b, n) => n === '40명' ? `${b} ${n}` : b;
 const jo = {
@@ -84,7 +86,7 @@ export function wire(el) {
     const f = e.target.closest('.t-flip button'); if (f) f.setAttribute('aria-pressed', f.getAttribute('aria-pressed') !== 'true');
     const t = e.target.closest('[data-tab]'); if (t) { const w = t.closest('.s-tabs'); w.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', x === t)); w.querySelectorAll('article').forEach((x, i) => x.hidden = i != t.dataset.tab); } });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: el.querySelector('.pg'), threshold: .18 });
-  el.querySelectorAll('.sec h2,.s-tiles li,.g-bars li,.g-stack,.g-rise li,.t-rows li,.t-big li,.t-flip li,.s-cols article,.s-rows article').forEach(x => io.observe(x)); off.push(() => io.disconnect());
+  el.querySelectorAll('.sec h2,.s-tiles li,.g-bars li,.g-stack,.g-rise li,.s-cols article,.s-rows article').forEach(x => io.observe(x)); off.push(() => io.disconnect());
   const sv = el.querySelector('.thread'); if (sv && el.id === 's-yarn') { const pg = el.querySelector('.pg'), w = sv.parentNode, p = sv.firstElementChild; let L = 0;
     const lay = () => { const R = w.getBoundingClientRect(), li = [...w.querySelectorAll('li')]; const wide = R.width > 600; let d = `M ${-R.left - 60} 30`, px = wide ? 0 : 8, py = 30; li.forEach((x, i) => { const r = x.getBoundingClientRect(), X = r.left - R.left - 24 + (i % 2 ? -8 : 4), Y = r.top - R.top + 17, k = (Y - py) * .5; d += i ? ` C ${px} ${py + k}, ${X} ${Y - k}, ${X} ${Y}` : ` C ${px} 30, ${X} ${Y - 90}, ${X} ${Y}`; px = X; py = Y; if (wide && i % 4 === 2) { d += ` c 0 40, -46 42, -46 14 c 0 -26, 46 -22, 46 22`; py += 36; } }); d += ` C ${px} ${py + 120}, ${px + 74} ${R.height}, ${px + 126} ${R.height + 90}`; sv.setAttribute('viewBox', `0 0 ${R.width} ${R.height}`); p.setAttribute('d', d); L = p.getTotalLength(); p.style.strokeDasharray = L; upd(); };
     const upd = () => { const R = w.getBoundingClientRect(), k = Math.min(1, Math.max(0, (pg.clientHeight * .72 - R.top) / R.height)); p.style.strokeDashoffset = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : L * (1 - k); }; pg.addEventListener('scroll', upd, { passive: true }); const ro = new ResizeObserver(lay); ro.observe(w); off.push(() => ro.disconnect()); }

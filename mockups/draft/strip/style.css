@@ -33,7 +33,7 @@ section{padding-top:var(--gap)}
 .loop svg{display:block;width:100%;height:auto;overflow:visible}
 [data-strip=m]{display:none!important}
 h1{grid-area:name;font-size:min(10.7vw,340px);line-height:.8;letter-spacing:-.01em;margin-left:-.025em;white-space:nowrap}
-.to,.from p,.fold span,.open p{text-wrap:balance}
+.fold span,.open p{text-wrap:balance}
 .what{grid-area:what}.who{grid-area:who}
 .lead{font-size:clamp(1.25rem,1.85vw,2.75rem);font-weight:800;line-height:1.35;letter-spacing:-.02em}
 .when{margin-top:12px;font-size:clamp(1.125rem,1.55vw,1.5rem);font-weight:800;letter-spacing:-.01em}
@@ -43,12 +43,11 @@ h1{grid-area:name;font-size:min(10.7vw,340px);line-height:.8;letter-spacing:-.01
 
 /* 주제: 왼쪽이 문제, 꼬인 곳을 지나면 해결 */
 .pairs{margin-top:clamp(40px,5vw,72px);display:grid;gap:clamp(48px,4.4vw,64px)}
-.pairs li{display:grid;grid-template-columns:1fr clamp(130px,17vw,420px) 1fr;min-height:clamp(150px,14vw,300px);filter:var(--drop)}
+.pairs li{display:grid;grid-template-columns:1fr clamp(130px,17vw,420px) 1fr;min-height:clamp(200px,23vw,460px);filter:var(--drop)}
 .from,.to{background:#fff;display:flex;flex-direction:column;justify-content:center;padding-block:24px}
 .from{padding-left:var(--side)}
-.from h3{font-size:clamp(2rem,4.2vw,4.25rem);line-height:1.05}
-.from p{margin-top:10px;font-size:1.125rem}
-.to{padding:24px var(--side) 24px 12px;font-size:clamp(1.25rem,2.1vw,2rem);font-weight:800;line-height:1.35;letter-spacing:-.02em}
+.pairs h3{font-size:clamp(2.6rem,6.2vw,8rem);line-height:1.08}.pairs span{display:block}
+.to{padding:24px var(--side) 24px 12px}
 .tw,.tv{display:block;width:calc(100% + 2px);margin-inline:-1px!important;height:100%;overflow:visible;margin:0}
 .tw use,.tv use{width:100%;height:100%}
 .tv{display:none}
@@ -157,8 +156,8 @@ h1{font-size:min(24.6vw,7.5rem);line-height:.84;margin:4px 0 0 -.02em}
 .tw{display:none}.tv{display:block;height:92px}
 .from,.to{padding:28px 24px;text-align:center}
 .from{padding-bottom:12px}.to{padding-top:14px}
-.from h3{font-size:2.5rem}.from p{font-size:1.0625rem;margin-top:8px}
-.to{font-size:1.375rem;display:block}
+.pairs h3{font-size:min(14vw,4rem)}
+.to{display:block}
 .facts{display:block}
 .facts div{margin-bottom:36px}
 .facts .big dd:nth-of-type(1){font-size:min(10vw,3rem)}

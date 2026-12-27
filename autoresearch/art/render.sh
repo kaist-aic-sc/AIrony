@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 사이트의 그림을 처음부터 다시 그린다. 외부 모델이나 사진은 쓰지 않고 이 폴더의 코드로만 그린다.
-#   bash render.sh <robot|topics|crowd|mentor> <출력 폴더> [표본 배율. 기본 1, 빠르게 확인할 때는 0.1]
+#   bash render.sh <robot|crowd|mentor> <출력 폴더> [표본 배율. 기본 1, 빠르게 확인할 때는 0.1]
 # 준비물: g++ (OpenMP), python3 와 numpy, pillow (다른 파이썬을 쓰려면 PY=<경로>)
 # 4코어에서 배율 1이면 robot 은 15분쯤, 나머지는 몇 분 걸린다.
 set -euo pipefail
@@ -27,13 +27,6 @@ robot)  # 로봇: 0 시치미 떼는 얼굴, 1 웃는 얼굴(마지막 구역), 
   for s in 0 2; do PART=0 r $s 540x564 "$(n 48)" p$s; done; r 1 540x564 "$(n 48)" pb
   FOV=.215 SHY=0 SHX=.388 PART=3 NL=4.8 AP=.004 CROP=0,.1,.75,.5 r 0 900x540 "$(n 40)" np
   "$PY" "$ART/robot.py" "$OUT" ;;
-topics)  # 주제 구역 여섯 장: 4 가면, 3 연필, 1 2+2=5, 8·9·10 은 각각의 해결
-  cc topics; pgm g5n g4n p3 p9
-  for s in 4 3 1 8 9 10; do
-    g=g5n; case $s in 10) g=g4n;; 3|9) g=p$s;; esac; case $s in 4|8|9) x=.34;; 3) x=.41;; 1) x=.38;; 10) x=.36;; esac
-    SHX=$x ./topics $s 1400x840 "$(n 48)" b$s.ppm $g.pgm .05; SHX=$x EMPTY=1 ./topics $s 160x96 "$(n 300)" e$s.ppm $g.pgm .02
-  done
-  "$PY" "$ART/topics.py" 1400x840 4 3 1 8 9 10; cp ./*.webp "$OUT/" ;;
 crowd)  # 40명. 탁자 11개를 넓은 화면은 6+5, 좁은 화면은 3+3+3+2 로 놓는다
   cc crowd
   FOV=.0605 TAY=.5 DX=3.72 DZ=3.6 ./crowd 6,5 2000x640 "$(n 40)" wide.ppm .045; FOV=.108 TAY=.35 DX=3.75 DZ=3.8 ME=7 ./crowd 3,3,3,2 900x985 "$(n 36)" tall.ppm .045
@@ -44,6 +37,6 @@ mentor)  # 일정표의 멘토와 팀
   MENTOR=1 ME=-1 MX=2.62 MZ=-.4 MA=-2.2 ./crowd 1 1040x500 "$(n 70)" men.ppm .045
   ./crowd 0 104x50 "$(n 400)" floor.ppm .02
   "$PY" "$ART/mentor.py" "$OUT" ;;
-*) echo "robot, topics, crowd, mentor 가운데 하나를 고르세요"; exit 1 ;;
+*) echo "robot, crowd, mentor 가운데 하나를 고르세요"; exit 1 ;;
 esac
 ls -la "$OUT"

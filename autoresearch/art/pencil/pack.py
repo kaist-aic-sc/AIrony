@@ -27,7 +27,5 @@ if go('crowdw'): out(warm(L('crowdw')),'crowdw',(2700,1440))
 if go('crowdt'): out(warm(L('crowdt')),'crowdt',(1170,))
 if go('word'): out(L('word'),'word',(1140,620),62,82)
 if go('full'): out(L('full'),'full',(1140,620),62,82); Image.open(F+'map.png').save(O+'map.webp',lossless=True,quality=100,method=6); print('map',os.path.getsize(O+'map.webp')//1024,'KB')
-for n in ('t1','t2','t3'): # 주제 예시: 손글씨를 그 자리에서 지우고, 구운 연필을 얹는다. 바깥쪽 그림자는 옅게 푼다
-    if go(n): out(fade(L(n),(.01,.03,.16,.03)),n,(L(n).width,996),60,82)
 if go('rule'): out(L('rule'),'rule',(2800,),60,80)
 if go('team'): L('team').save(O+'team.webp',quality=80,method=6,alpha_quality=90)

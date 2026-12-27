@@ -3,7 +3,7 @@
 (() => {
   const hero = document.querySelector('.hero'), say = hero.querySelector('[role=status]'), first = say.textContent;
   const tiles = [...hero.querySelectorAll('.t')], hit = hero.querySelector('[data-hit]'), marks = [...hero.querySelectorAll('.l.on')];
-  const right = '이런 문제를 AI로 해결합니다.';
+  const right = 'AI가 만든 문제를 AI로 해결합니다.';
   let wait = 0, busy = 0;
   // 말 하나의 상태: 0 그대로, 1 고름, 2 고침
   const set = (t, n) => { t.classList.toggle('on', n > 0); t.classList.toggle('done', n > 1); t.setAttribute('aria-pressed', n > 0); if (t === hit) t.parentNode.classList.toggle('fixed', n > 1); };

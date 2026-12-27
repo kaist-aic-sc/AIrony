@@ -65,17 +65,12 @@ h1{display:grid;gap:var(--gap)}.l svg{width:100%;height:100%;padding:5%;fill:cur
 .bad{transform-origin:var(--ox,50%) 50%}.t.done .bad{z-index:5;visibility:hidden;color:#000;background:none;transform:translate(var(--mx,0),var(--my,0)) rotate(var(--tilt,0deg)) scale(.25) scale(.25);animation:eat .6s .12s cubic-bezier(.5,0,.2,1) backwards,ink .72s}
 @keyframes eat{from{transform:none}}@keyframes ink{0%{visibility:visible;color:#fff}14%{color:#000}to{visibility:visible}}.t.done .bad::before{content:"";position:absolute;z-index:-1;width:var(--pw);height:1.12em;background:var(--y);box-shadow:0 0 0 var(--gap) #fff;animation:tear .1s backwards}@keyframes tear{from{transform:scaleY(0)}}
 
-/* 주제: 노란 칸의 문제를 파란 칸이 해결한다 */
-#theme{padding-top:var(--pad)}#theme ul{display:grid;gap:var(--gap)}
+/* 주제: 당일까지 비공개라 슬로건만 크게 쓴다. 노란 칸의 문제를 파란 칸이 해결한다 */
+#theme{padding-top:var(--pad)}
 #theme li{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
-.pr,.so>div{position:relative;container-type:inline-size}.pr{aspect-ratio:5/3;background:var(--y);padding:var(--m)}
-.so{padding:var(--in)}.so>div{height:100%;background:var(--b);color:#fff;padding:calc(var(--m) + 14px) calc(var(--m) - var(--in) + 14px)}
-#theme img{position:absolute;right:0;top:0;height:100%;width:100%;object-fit:cover;object-position:100% 50%}
-#theme h3,#theme h4,#theme p{position:relative}
-#theme h3{font-size:52px;font-size:7.4cqw;line-height:1.2;letter-spacing:-.035em;white-space:nowrap}
-.pr p{font-size:20px;font-size:max(16px,2.9cqw);line-height:1.45;width:11.5em;max-width:34cqw;margin-top:.7em;text-wrap:balance}
-.so h4{color:var(--y);font-size:18px;font-size:max(15px,2.6cqw);line-height:1.4}
-.so p{font-weight:700;font-size:28px;font-size:max(17px,4.1cqw);line-height:1.38;width:7.6em;margin-top:.3em;letter-spacing:-.01em}.so span{display:inline-block}
+.pr,.so>div{position:relative;display:flex;align-items:flex-end;container-type:inline-size;aspect-ratio:5/3}.pr{background:var(--y);padding:var(--m)}
+.so{padding:var(--in)}.so>div{height:100%;width:100%;background:var(--b);color:#fff;padding:calc(var(--m) - var(--in))}
+#theme li p{font-family:Big,BigK,Plex,PlexK,sans-serif;font-weight:400;font-size:clamp(44px,15.4cqw,260px);line-height:1.06;letter-spacing:0}#theme li span{display:inline-block}
 
 /* 참가 안내 */
 #join{margin-top:var(--pad);background:#000;color:#fff;padding:var(--pad) 0}
@@ -164,7 +159,7 @@ dialog{border:0;padding:28px;width:min(420px,calc(100vw - 32px));color:#000}dial
   .pic{position:relative;height:0;z-index:1}.pic .bot{right:4px;bottom:calc(var(--k)*-.33);width:var(--k);--long:translateX(clamp(-35%,calc(100vw - 200px - var(--k)*1.58),-4%)) scale(.97)}.cut .bot{clip-path:polygon(0 -10%,100% -10%,100% 52%,83.3% 52%,83.3% 60.5%,76% 63%,76% 67%,0 67%)}/* 든 손은 조각만 남으므로 가린다 */.who .act{position:relative;z-index:2}/* 코는 단추 앞에서 멈추고, 자리가 모자라면 단추 뒤로 지나간다 */
   .t{height:calc(var(--big)*1.24)}.t[data-hit]{height:calc(var(--big)*1.3)}.t{--in:min(9px,calc(var(--big)*.13))/* 글자가 작은 화면에서는 테두리도 얇게 해서 글자가 잘리지 않게 한다 */}.t.on>b{padding-left:14px}.t:not([data-hit]){--ck:28px}.t:not([data-hit]).on>b{font-size:calc(var(--big)*.82);padding-left:18px}
   .hd h2,#faq h2{width:auto;font-size:clamp(50px,16.4vw,110px)}.hd,#faq{grid-template-columns:1fr;row-gap:12px}.hd{padding-bottom:28px}#join .hd{padding-bottom:0}
-  #theme li{grid-template-columns:1fr}.pr{padding:20px var(--m)}.so>div{padding:31px calc(var(--m) - var(--in)) 20px;aspect-ratio:5/3}
+  #theme li{grid-template-columns:1fr}.pr,.so>div{aspect-ratio:2/1}.pr{padding:20px var(--m)}.so>div{padding:20px calc(var(--m) - var(--in))}#theme li p{font-size:15.2cqw}
   #join dl{grid-template-columns:1fr 1fr;padding-top:0}#join dl div,#join dl div:nth-last-child(-n+3){padding:26px var(--m) 0}
   .days{grid-template-columns:1fr;gap:36px}.days h3{padding-bottom:10px}.days ol{display:grid;grid-template-rows:none;gap:3px;background:none;border:0}.days li,.days li[style*="--n"]{grid-row:auto;margin:0;border:0;padding:12px var(--m);min-height:54px;align-content:center}.days li img{position:static;flex:none;width:calc(100% + var(--m));height:auto;margin:6px calc(var(--m)*-1) -12px 0}
   #judge ul{grid-template-columns:3fr 2fr}#judge li{height:46vw;--n:19vw}#judge li:nth-child(even){--n:11.7vw}#judge li div{padding-top:40px}#faq{row-gap:28px}#faq dl div{grid-template-columns:1fr;gap:8px;padding:20px 0 24px}#faq dd{display:block}#faq dd b{display:block;width:auto;font-size:clamp(34px,10vw,72px);margin-bottom:8px}#faq dd.say b{font-size:clamp(21px,6vw,42px);margin-bottom:4px}footer div{grid-template-columns:4.5em 1fr}footer li{font-size:19px}footer>p{font-size:8.4vw}
@@ -183,7 +178,6 @@ dialog{border:0;padding:28px;width:min(420px,calc(100vw - 32px));color:#000}dial
   #apply h2{font-size:20.2vw}
 }
 @media(max-width:900px) and (max-height:500px){h1{width:52vw}}/* 눕힌 휴대폰에서는 로고를 줄여 날짜가 보이게 한다 */
-@media(max-width:374px){#theme li:nth-child(2) .so img{padding-left:9%;object-fit:cover;object-position:0 50%}}/* 좁은 휴대폰에서 글이 종이에 걸리지 않게 */
 @media(prefers-reduced-motion:no-preference){
   .hero:not(.still) .l.on>b{animation:pick .32s cubic-bezier(.3,0,.2,1) .4s backwards}
   .hero:not(.still) .l:nth-of-type(2)>b{animation-delay:.6s}

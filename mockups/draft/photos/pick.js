@@ -7,7 +7,7 @@
     const done = hits.every(t => t.classList.contains('on'));
     if (done && !play.classList.contains('done')) tiles.forEach(t => { if (!hits.includes(t)) set(t, false); });
     play.classList.toggle('done', done);
-    say.textContent = done ? '모두 골랐습니다. 이런 문제를 AI로 해결합니다.' : msg;
+    say.textContent = done ? '모두 골랐습니다. 주제는 해커톤 당일에 공개합니다.' : msg;
   }
   play.addEventListener('click', e => {
     const t = e.target.closest('.t'); if (!t) return;
@@ -17,7 +17,7 @@
   window.__still = k => {
     hero.classList.add('still');
     marks.forEach((m, i) => m.classList.toggle('on', k > .12 + i * .1));
-    const at = { mask: .4, pens: .7, five: .85 };
+    const at = { h3: .4, h2: .7, h1: .85 };
     tiles.forEach(t => { set(t, k >= (at[t.id.slice(2)] || 9)); });
     check(first);
   };

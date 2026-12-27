@@ -52,15 +52,11 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}p,dd{text-wrap:pretty}i{font-style:nor
 h2{font-size:var(--h2);line-height:1.12;letter-spacing:-.03em} /* 이보다 좁히면 '묻는'처럼 가로획이 긴 글자끼리 붙는다 */
 .head p{font-size:var(--lead);line-height:1.55;letter-spacing:-.025em;max-width:27em;margin-top:-.17em} /* 글자 윗선을 제목과 맞춘다 */
 
-/* 주제: 왼쪽 빨강은 문제, 오른쪽 파랑은 해결 */
+/* 주제: 당일까지 비공개라 슬로건만 크게 쓴다. 왼쪽 빨강은 문제, 오른쪽 파랑은 해결 */
 .pairs li{display:grid;grid-template-columns:1fr 1fr;color:#fff}
-.pairs li>div{position:relative;height:41.7vw;padding:clamp(24px,3.1vw,80px) var(--m);overflow:hidden;isolation:isolate}
-.pairs .q{background:var(--red)}.pairs .a{background:var(--blue)}.pairs li+li>div::after{content:'';position:absolute;inset:0 0 auto;height:8px;background:linear-gradient(#1a002e4d,#1a002e00);pointer-events:none}
-.pairs small{display:block;font-size:var(--small)}.pairs .q small,.pairs .q p{color:var(--ink)}
-.pairs h3{font-size:var(--h2);line-height:1.1;letter-spacing:-.04em;margin:.2em 0 .16em}
-.pairs p{font-size:var(--note);line-height:1.45}.pairs .q p{max-width:12em}
-.pairs .a p{font-weight:700;font-size:var(--h3);line-height:1.28;letter-spacing:-.015em;margin-top:.35em;text-wrap:wrap}
-.pairs img{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%}
+.pairs li>div{display:flex;align-items:flex-end;height:30vw;padding:clamp(24px,3.1vw,80px) var(--m)}
+.pairs .q{background:var(--red)}.pairs .a{background:var(--blue)}
+.pairs p{font-weight:700;font-size:7vw;line-height:1.14;letter-spacing:-.045em}.pairs p span{display:block}
 
 #join{background:linear-gradient(#1a002e4d,#1a002e00) 0 0/100% 8px no-repeat var(--pink)}.crowd img{width:100%}
 .facts{display:grid;grid-template-columns:var(--two);gap:clamp(32px,3.2vw,82px) 0;padding:clamp(24px,2.4vw,60px) var(--m) var(--gap)}.facts>div:nth-child(odd){margin-right:clamp(20px,2.6vw,66px)}
@@ -105,18 +101,18 @@ html:has(dialog[open]){overflow:hidden;scrollbar-gutter:stable;background:#6e6e7
 :root{--two:52.6fr 47.4fr;--bar:8vw;--h2:8.4vw;--lead:3.2vw;--body:2.9vw;--note:2.9vw;--small:2.6vw;--gap:11vw}
 .top{font-size:2.75vw}.top nav{margin-right:-1.1vw}.top nav a{padding:1.6vw 1.1vw}.info{font-size:3.25vw}
 .head,.meet{display:block}.head p{margin-top:.6em;max-width:25em}#faq dl,.meet .act{margin-top:4.4vw}
-.pairs li>div{height:73vw}.pairs h3{font-size:7.2vw}.pairs p{font-size:2.8vw}.pairs .a p{font-size:3.85vw}.pairs .q p{max-width:none}.pairs img{top:auto;height:auto}
+.pairs li>div{height:44vw}.pairs p{font-size:8.6vw}
 .facts dt+dd{font-size:5vw}.facts .big dt+dd{font-size:3.85vw}
 .days{display:block}.days article,.days article:first-child,.days article:last-child{display:grid;grid-template-columns:var(--two);padding:4vw var(--m) 5vw}.days article+article{background-image:linear-gradient(#1a002e4d,#1a002e00);background-size:100% 8px}.days h3{font-size:3.1vw}.days article{--f:19vw}.days ol{margin:0}.days li{font-size:3.1vw}.days li:first-child{border-top:0;padding-top:.3em}
 .score b{font-size:3vw}#faq dt{font-size:3vw}#faq dd{font-size:2.7vw}.meet h2{font-size:9.6vw}footer{font-size:2.2vw}
 dialog{font-size:2.7vw}
 }
 @media(max-width:640px){
-:root{--bar:52px;--h3:28px;--note:18px}.pairs h3,.meet h2{font-size:44px}
+:root{--bar:52px;--h3:28px;--note:18px}.meet h2{font-size:44px}
 .top{height:auto;min-height:var(--bar);flex-wrap:wrap;padding:0 7px 0 var(--m)}.top nav a:nth-child(4){display:none}.top nav{gap:0;margin:0 0 0 auto;flex-wrap:wrap;justify-content:flex-end}.top .logo,.top nav a{flex:none}.top nav a{padding:13px 11px;letter-spacing:-.03em}
 .head,.meet,.info,footer{display:block}.head p{margin-top:16px}
 .info{font-size:min(6.1vw,26px);line-height:1.3}.info p+p{margin-top:.42em}.info .act{display:flex;text-align:left;margin-top:18px;gap:12px}.info .act span{flex:1 1 10em;margin:0;max-width:none}.info .btn{padding:.24em 1.2em 0}
-.pairs li{display:block}.pairs .q p{max-width:none}.pairs li:first-child .a::after{content:'';position:absolute;inset:0 0 auto;height:8px;background:linear-gradient(#1a002e4d,#1a002e00);pointer-events:none}.pairs li>div{height:auto;padding:26px var(--m) 0}.pairs img{position:relative;inset:auto;width:calc(100% + 2*var(--m));max-width:none;margin:0 calc(var(--m)*-1);height:auto}.pairs .tallpic img{margin-top:-16.7vw;line-height:calc(33.4vw + 1.6em)}
+.pairs li{display:block}.pairs li>div{height:auto;padding:44px var(--m) 34px}.pairs p{font-size:min(15.4vw,96px)}
 .facts{grid-template-columns:1fr;gap:24px}.facts>div:nth-child(odd){margin-right:0}.facts .big{--f:26vw}
 .days{display:block}.days article{--f:26vw;padding:26px var(--m) 40px}.days article+article{background-image:linear-gradient(#1a002e4d,#1a002e00);background-size:100% 8px}
 .score{--e:26vw;flex-wrap:wrap}.score li{width:50%}.score li:nth-child(n+3){background:linear-gradient(#1a002e4d,#1a002e00) 0 0/100% 8px no-repeat var(--blue)}
@@ -127,8 +123,7 @@ dialog{font-size:2.7vw}
 @media(min-width:961px) and (max-width:1240px) and (min-aspect-ratio:5/6){.info .act span{max-width:8.6em}}
 /* 눕힌 휴대폰과 폭이 좁은 창 */
 @media print,(min-width:620px) and (max-width:960px) and (min-aspect-ratio:5/6){.top nav{gap:0}.info{display:grid;padding-top:calc(var(--u)*.37 + 14px);font-size:clamp(16px,min(2.45vw,var(--u)*.335),24px)}.info p+p{margin:0}.info .act{display:contents}.info .btn{grid-area:1/3;justify-self:end;min-height:48px;padding:.24em 1.1em 0}.info .act span{grid-column:1/-1;margin:.5em 0 0;max-width:none;text-align:left}}
-@media print,(min-width:641px) and (max-width:719px) and (min-aspect-ratio:5/6){.pairs li>div{padding-top:20px}.pairs h3{font-size:36px}.pairs p{font-size:16px}.pairs li:nth-child(2) .q p{max-width:none}.pairs .a p{font-size:21px}.meet h2{font-size:38px}}
-@media print,(min-width:641px) and (max-width:1300px) and (min-aspect-ratio:5/6){.pairs li:nth-child(3) .q img{scale:.88;transform-origin:100% 100%}} /* 설명이 숫자에 닿지 않게 */
+@media print,(min-width:641px) and (max-width:719px) and (min-aspect-ratio:5/6){.meet h2{font-size:38px}}
 /* 윈도우 고대비: 큰 글자는 흰 글자 그림이라 바탕색을 지킨다 */
 @media(forced-colors:active){.hero,.lock2,.score li{forced-color-adjust:none}.btn,dialog{border:2px solid}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.top nav,.top .btn:not([hidden]){transition:none}.btn:hover{translate:0}}

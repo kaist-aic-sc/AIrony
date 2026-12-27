@@ -52,13 +52,9 @@ h2{font-size:var(--head);line-height:1;margin-left:-.01em;text-wrap:balance}
 .fx .x{position:relative;--line:1;--move:1;--write:1;--v:-.44em;--s:.36}.fx del{width:max-content;text-decoration:none}.fx ins{text-decoration:none;white-space:nowrap}
 .lede{margin-top:1.5rem;max-width:34em;font-size:1.1875rem;line-height:1.6;font-weight:600;text-wrap:pretty}
 
-/* 주제: 왼쪽은 문제, 오른쪽 노란 글자는 해결 예시 */
-.topics{margin-top:3rem}
-.topics li{border-top:4px solid;padding:1.5rem 0 2.25rem;display:grid;gap:1.75rem}
+/* 주제: 당일까지 비공개라 슬로건만 크게 쓴다 */
 h3{font-size:2.5rem;line-height:1.05}
-.topics h3+p{margin-top:.6rem;font-weight:600;text-wrap:balance}
 h4{margin:0;font-size:1rem;font-weight:800}
-.topics div+div{color:var(--y)}.topics h4+p{margin-top:.3rem;font-size:1.75rem;line-height:1.3;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
 
 /* 참가 안내 */
 .state{margin-top:2rem;font-size:clamp(1.75rem,7.6vw,3rem);line-height:1.34;font-weight:500;letter-spacing:-.045em;text-wrap:pretty}.state b{font-weight:800;color:var(--b)}
@@ -141,11 +137,6 @@ dialog .act{display:flex;width:100%;min-height:52px;font-size:1.125rem}
   /* 구역 제목은 화면 폭에 맞춰 커지고, 내용은 같은 세로 기준선(--col의 왼쪽 끝)에서 시작한다 */
   section,footer{padding-block:var(--gap)}.hero{padding-block:4rem 1.75rem;min-height:100svh;align-content:start}
   .lede{font-size:1.5rem;margin-top:1.75rem}
-  .topics{margin-top:4.5rem}
-  .topics li{grid-template-columns:minmax(0,1fr) var(--col);grid-template-rows:auto 1fr;gap:0;padding:1.75rem 0 4rem}
-  .topics div:first-child{display:contents}
-  .topics h3{font-size:4rem;grid-area:1/1}.topics h3+p{grid-area:2/1;margin-top:1rem;font-size:1.375rem;max-width:15em;padding-right:1rem}
-  .topics div+div{grid-area:1/2/3/3}.topics h4{font-size:1.375rem;line-height:1.3}.topics h4+p{font-size:min(4.4vw,calc(var(--col)/18.4));line-height:1.16;letter-spacing:-.045em;margin-top:.4rem}
   .state{margin-top:3rem;font-size:4.6vw;line-height:1.24}
   .facts{grid-template-columns:repeat(4,1fr);gap:3.5rem 2rem;margin-top:6rem}dt{font-size:1.5rem}.facts dd{margin-top:.4rem;padding-right:1.5rem}
   .me{margin:4.5rem 0 5rem}

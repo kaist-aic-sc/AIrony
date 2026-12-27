@@ -73,7 +73,8 @@ function facts(raw, where) {
   has('결과물', /데모/); has('API 크레딧', /API크레딧/); has('GPU', /GPU/); has('멘토링', /멘토링/); has('전공 무관', /전공/); has('기숙사', /기숙사/);
   for (const [d, , , rows] of C.days) for (const [tm, name, sub] of rows) { has(`일정 ${d} ${tm} ${name}`, new RegExp(`${tm}.{0,14}${tight(name)}|${tight(name)}.{0,14}${tm}`)); if (/\d/.test(sub)) has(`일정 ${d} ${sub}`, sub); }
   for (const [a, n] of C.judge) { const i = t.indexOf(tight(a) ), j = new RegExp(`(${tight(a)}.{0,60}${n}%?)|(${n}%?.{0,60}${tight(a)})`); if (i < 0 || !j.test(t)) fail('사실', `${where}: 심사 기준 ${a} ${n} 없음`); }
-  for (const [k, a, b] of C.pairs) { has(`주제 예시 ${k}`, k); has(`문제 설명 ${k}`, a); has(`해결 설명 ${k}`, b); }
+  has('주제는 당일에 공개한다는 안내', /주제는해커톤당일[^.]{0,30}공개합니다/); has('슬로건', tight(C.motto.join('')));
+  if (/사회문제|해결예시|문제예시|관심주제|관심있는문제/.test(t)) fail('비공개', `${where}: 주제를 짐작하게 하는 표현이 남아 있음 (${t.match(/.{0,12}(사회문제|해결예시|문제예시|관심주제|관심있는문제).{0,12}/)[0]})`); // 주제는 해커톤 당일까지 비공개다
   for (const x of C.host) has(`주관 ${x}`, x);
   for (const [q] of C.faq) has(`질문 "${q}"`, q);
   if (/후원사\d|loremipsum|\bTODO\b|\bTBD\b|undefined|NaN|\[object/i.test(t)) fail('사실', `${where}: 임시 문구가 남아 있음 (${t.match(/.{0,12}(후원사\d|loremipsum|TODO|TBD|undefined|NaN|\[object).{0,12}/i)?.[0]})`);

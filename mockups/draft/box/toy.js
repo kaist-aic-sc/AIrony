@@ -1,19 +1,19 @@
-// 첫 화면의 상자. 스위치를 켜면 문제에 불이 들어오고, 손이 나와 끄면 해결 예시가 나온다.
+// 첫 화면의 상자. 스위치를 켜면 문제에 불이 들어오고, 손이 나와 도로 끈다.
 // 장면 그림은 toy/l.bin(넓은 화면), toy/s.bin(휴대폰)에 묶여 있고 위치는 toy/frames.js 에 있다.
 (() => {
   const toy = document.getElementById('toy'), F = window.TOY; if (!toy || !F) return;
   const $ = s => toy.querySelector(s), stage = $('.stage'), end = $('.stage img'), lever = $('.lever'), say = $('[role=status]');
-  const list = [...document.querySelectorAll('.pairs li')].map(li => [li.querySelector('h3'), li.querySelector('div p'), li.querySelector('.paper')].map(e => e.textContent));
+  const list = [[$('.sign b'), $('.sign span'), $('.card b')].map(e => e.textContent)];
   const calm = matchMedia('(prefers-reduced-motion:reduce)'), small = matchMedia('(max-width:700px)').matches, set = small ? F.s : F.l;
   const FPS = 30, ON = 2, SLAM = 15, OFF = 62, LAST = set.f.length - 1;
   let now = 0, playing = false, ready = null, cv, ctx, bases, crops;
 
   const fill = i => { const [a, b, c] = list[i]; $('.sign b').textContent = a; $('.sign span').textContent = b; $('.card b').textContent = c; };
   const light = v => toy.classList.toggle('on', v);
-  const tell = () => { say.textContent = `문제: ${list[now][0]}. 해결 예시: ${list[now][2]}`; };
+  const tell = () => { say.textContent = `${list[now][0]}를 ${list[now][2]}`; };
   const jolt = () => { toy.classList.remove('jolt'); void toy.offsetWidth; toy.classList.add('jolt'); };
 
-  // 멈춘 장면. 0: 켜진 순간, .5: 손이 닿은 순간, 1: 꺼지고 해결 예시가 나온 순간
+  // 멈춘 장면. 0: 켜진 순간, .5: 손이 닿은 순간, 1: 꺼진 순간
   const stills = {}; const still = n => stills[n] ||= (() => { const i = new Image(); i.alt = ''; i.hidden = true; i.src = `toy/${n}${small ? '-s' : ''}.webp`; stage.append(i); return i; })();
   const show = n => { end.style.visibility = n ? 'hidden' : ''; for (const k in stills) stills[k].hidden = k !== n; if (cv) cv.hidden = n !== 'play'; };
   window.__still = k => { playing = false; const n = k < .25 ? 'on' : k < .75 ? 'touch' : ''; if (n) still(n); show(n); light(!!n); };

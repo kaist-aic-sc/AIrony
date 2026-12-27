@@ -54,17 +54,12 @@ h1{display:grid;gap:var(--gap)}.l svg{width:100%;height:100%;fill:currentColor}
 .fixed .got{opacity:1;transform:translateY(-50%);transition:transform .25s .3s cubic-bezier(.2,.8,.3,1),opacity .08s .3s}
 .got s{position:relative}.got s::after{content:"";position:absolute;left:-.1em;right:-.1em;top:.5em;height:.1em;background:#fff}
 
-/* 주제: 노란 칸의 문제를 파란 칸이 해결한다 */
-#theme{padding-top:var(--pad)}#theme ul{display:grid;gap:var(--gap)}
+/* 주제: 당일까지 비공개라 슬로건만 크게 쓴다. 노란 칸의 문제를 파란 칸이 해결한다 */
+#theme{padding-top:var(--pad)}
 #theme li{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
-.pr,.so>div{position:relative;container-type:inline-size}.pr{aspect-ratio:5/3;background:var(--y);padding:var(--m)}
-.so{padding:var(--in)}.so>div{height:100%;background:var(--b);color:#fff;padding:calc(var(--m) + 14px) calc(var(--m) - var(--in) + 14px)}
-#theme img{position:absolute;right:0;top:0;height:100%;width:100%;object-fit:cover;object-position:100% 50%}
-#theme h3,#theme h4,#theme p{position:relative}
-#theme h3{font-size:52px;font-size:7.4cqw;line-height:1.2;letter-spacing:-.035em;white-space:nowrap}
-.pr p{font-size:20px;font-size:max(16px,2.9cqw);line-height:1.45;width:11.5em;max-width:34cqw;margin-top:.7em;text-wrap:balance}
-.so h4{color:var(--y);font-size:18px;font-size:max(15px,2.6cqw);line-height:1.4}
-.so p{font-weight:700;font-size:28px;font-size:max(17px,4.1cqw);line-height:1.38;width:7.6em;margin-top:.3em;letter-spacing:-.01em}.so span{display:inline-block}
+.pr,.so>div{position:relative;display:flex;align-items:flex-end;container-type:inline-size;aspect-ratio:5/3}.pr{background:var(--y);padding:var(--m)}
+.so{padding:var(--in)}.so>div{height:100%;width:100%;background:var(--b);color:#fff;padding:calc(var(--m) - var(--in))}
+#theme li p{font-family:Big,Plex,sans-serif;font-weight:400;font-size:clamp(44px,15.4cqw,260px);line-height:1.06;letter-spacing:0}#theme li span{display:inline-block}
 
 /* 참가 안내 */
 #join{margin-top:var(--pad);background:#000;color:#fff;padding:var(--pad) 0}
@@ -137,7 +132,7 @@ dialog{border:0;padding:28px;width:min(420px,calc(100vw - 32px));color:#000}dial
   .play{--big:18.6vw}.ask{padding:12px var(--m) 13px;gap:2px}.ask h2{font-size:clamp(20px,5.9vw,38px)}.ask p{font-size:16px;line-height:1.45}
   .t{height:23.6vw}.t.on>b{padding-left:16px}.got{font-size:5.7vw;top:9px;transform:scale(1.5)}.fixed .got{transform:none}
   .hd h2,#faq h2{font-size:clamp(40px,13vw,84px)}.hd,#faq{grid-template-columns:1fr;row-gap:12px}.hd{padding-bottom:28px}
-  #theme li{grid-template-columns:1fr}.pr{padding:20px var(--m)}.so>div{padding:31px calc(var(--m) - var(--in)) 20px;aspect-ratio:5/3}
+  #theme li{grid-template-columns:1fr}.pr,.so>div{aspect-ratio:2/1}.pr{padding:20px var(--m)}.so>div{padding:20px calc(var(--m) - var(--in))}#theme li p{font-size:15.2cqw}
   .forty{grid-template-columns:repeat(20,1fr)}#join dl{grid-template-columns:1fr 1fr;padding-top:0}#join dl div{padding:26px var(--m) 0}
   .days{grid-template-columns:1fr;gap:36px}.days h3{padding-bottom:10px}.days ol{display:grid;grid-template-rows:none;gap:3px;background:none;border:0}.days li,.days li[style*="--n"]{grid-row:auto;margin:0;border:0;padding:12px var(--m);min-height:54px;align-content:center}
   #judge ul{grid-template-columns:3fr 2fr}#judge li{height:46vw;--n:19vw}#judge li:nth-child(even){--n:11.7vw}#judge li div{padding-top:40px}#faq{row-gap:28px}#faq dl div{grid-template-columns:1fr}footer div{grid-template-columns:4.5em 1fr}footer li{font-size:19px}footer>p{font-size:8.6vw}

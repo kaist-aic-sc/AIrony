@@ -38,8 +38,7 @@ h1{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px
 .folds li>div{padding:clamp(20px,3.2vw,56px) var(--g);min-height:clamp(210px,23vw,380px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
 .folds li>div:first-child{background:var(--ink);color:var(--paper);transform-origin:100% 50%;transform:skewY(var(--a))}
 .folds li>div:last-child{background:var(--paper);transform-origin:0 50%;transform:skewY(calc(var(--a)*-1))}
-.folds h3{font:400 clamp(27px,6.6vw,112px)/1.02 var(--head);letter-spacing:-.03em}.folds h4{font-size:clamp(15px,1.2vw,19px);font-weight:700}
-.folds p{font-size:clamp(17px,1.7vw,27px);line-height:1.45}.folds div:last-child p{font-size:clamp(19px,2.9vw,48px);font-weight:800;line-height:1.28;letter-spacing:-.035em}
+.folds li>div{min-height:clamp(230px,30vw,520px);justify-content:flex-end}.folds h3{font:400 min(7.8vw,150px)/1.04 var(--head);letter-spacing:-.03em}.folds span{display:block}
 
 @property --a{syntax:"<angle>";inherits:true;initial-value:6deg}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.folds,.towers{animation:fold linear both;animation-timeline:view();animation-range:entry 0% cover 42%}}}
