@@ -1,0 +1,10 @@
+// pencil/ 의 공유 미리보기 그림 og.png(1200x630)와 홈 화면 아이콘 touch.png(180x180)를 다시 만든다. 첫 화면을 미리보기 비율에 맞춰 다시 놓고 찍는다
+//   node autoresearch/art/pencil/og.mjs      playwright 가 필요하다. 다른 곳에 설치했다면 AR_TOOLS=<node_modules가 있는 폴더>
+import path from 'node:path'; import fs from 'node:fs'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url'; import { serve } from '../../serve.mjs';
+const { chromium } = createRequire(process.env.AR_TOOLS ? path.join(process.env.AR_TOOLS, 'x.js') : import.meta.url)('playwright'), root = fileURLToPath(new URL('../../..', import.meta.url)), dir = path.join(root, 'pencil');
+const srv = await serve(root), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 630 }, reducedMotion: 'reduce' });
+await p.goto(`${srv.url}pencil/`); await p.addStyleTag({ content: `nav,.act,.skip{display:none!important}.top{position:absolute!important;inset:0 0 auto;height:auto!important;padding:34px 44px 0!important;background:none!important;border:0!important}.top .logo svg{height:58px;width:auto}
+.hero{--k:10.5px!important;height:630px;min-height:0!important;padding:0 44px 46px!important;margin:0!important}.hero h1{display:block!important}.hero .ln+.ln{margin:.3em 0 0!important;text-align:right}.info{position:absolute;left:46px;bottom:46px;background:none!important;padding:0!important;margin:0!important;font-size:28px!important;line-height:1.5!important;display:block!important;width:max-content}.info p{display:block!important}` });
+await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(500); await p.screenshot({ path: path.join(dir, 'og.png') });
+const q = await b.newPage({ viewport: { width: 180, height: 180 } }); await q.setContent(`<style>body{margin:0}svg{display:block;width:180px;height:180px}</style>${fs.readFileSync(path.join(dir, 'icon.svg'), 'utf8')}`); await q.screenshot({ path: path.join(dir, 'touch.png') });
+await b.close(); srv.close(); for (const f of ['og.png', 'touch.png']) console.log('pencil/' + f, Math.round(fs.statSync(path.join(dir, f)).size / 1024) + 'KB');

@@ -39,7 +39,7 @@ function tipMesh(T) {
   return new THREE.Mesh(g, T.mat({ map, roughness: .5 }));
 }
 
-export default { id: 'pencil', still: 1.41, play: 3.9, eye: .7, tone: '화이트', name: '쓰고 지우는 연필', idea: '스스로 쓴 문제를 제 지우개로 지우는 AI 연필', light: 1, css: `background:#f4f3ef;color:#17171a`, cls: '', sub: `touch-action:pan-y;h1{font:850 var(--name,52px)/.85 Archivo;letter-spacing:-.055em}`,
+export default { id: 'pencil', still: 1.41, play: 3.9, eye: .7, tone: '화이트', name: '쓰고 지우는 연필', idea: '스스로 쓴 문제를 제 지우개로 지우는 AI 연필. 완성안 1의 바탕입니다', light: 1, css: `background:#f4f3ef;color:#17171a`, cls: '', sub: `touch-action:pan-y;h1{font:850 var(--name,52px)/.85 Archivo;letter-spacing:-.055em}`,
   make(c, el) {
     const at = room(el), hero = el.querySelector('.hero'), T = stage(c, { bg: '#f4f3ef', env: .55, ortho: true }), { S, cam } = T, G = new THREE.Group(), V = (x, y, z) => new THREE.Vector3(x, y, z);
     T.R.toneMapping = THREE.NoToneMapping; T.R.shadowMap.type = THREE.VSMShadowMap; G.scale.setScalar(.01); S.add(G); cam.position.z = 10;
