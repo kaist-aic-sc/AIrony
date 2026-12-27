@@ -44,6 +44,7 @@ h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}p,dd{text-wrap:pretty}i{font-style:nor
 .info{position:relative;margin-top:auto;padding-top:calc(var(--u)*.37 + clamp(22px,3vw,80px));display:grid;grid-template-columns:calc(var(--x)*var(--u)) 1fr auto;align-items:start;font-weight:700;font-size:clamp(17px,min(2.9vw,var(--u)*.335),74px);line-height:1.28;letter-spacing:-.015em}
 .info p span,.head p span,.pairs p span{display:inline-block} /* 낱말 묶음째 줄을 바꾼다. nowrap 은 사파리에서 줄이 안 바뀌고 넘친다 */
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:12px clamp(16px,1.6vw,40px);font-size:var(--small);font-weight:400;letter-spacing:-.015em;line-height:1.4}
+[data-apply=status] a{padding:14px 0}
 .info .act{display:block;text-align:right}.info .act span{display:block;max-width:13em;margin:.5em 0 0 auto;line-height:1.35;text-wrap:balance}
 :is(.top,.info) [data-apply=notify]:not([hidden])~[data-apply=wait]{display:none} /* 첫 화면의 버튼은 언제나 하나 */
 

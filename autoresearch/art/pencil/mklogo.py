@@ -1,4 +1,4 @@
-# 이름 'AIrony' 를 그림 글자(SVG 길)로 만든다. I 는 위아래에 가로획을 붙여 소문자 l 로 읽히지 않게 한다(lib.js 의 nameText 와 같은 꼴)
+# 이름 'AIrony' 를 그림 글자(SVG 길)로 만든다. I 는 위아래에 가로획을 붙여 소문자 l 로 읽히지 않게 한다(mockups/lib.js 의 nameText 와 같은 꼴)
 import sys
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen

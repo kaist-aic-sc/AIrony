@@ -9,7 +9,7 @@
 | --- | --- | --- |
 | 저장소 맨 위의 `index.html`, `home.css`, `config.js`, `img/` 등 | 지금 홈페이지. 완성안 1을 옮긴 것이고, 14라운드부터 실험은 이 파일들을 바꾼다. | 예 |
 | `one/` | 완성안 2. 12, 13라운드에서 만들었다. | 잘못된 곳을 고칠 때만 |
-| `site/` | 11라운드까지의 홍보 사이트. 멈춘 상태로 둔다. | 아니요 |
+| `site/` | 11라운드까지의 홍보 사이트. 멈춘 상태로 둔다. | 잘못된 곳을 고칠 때만 |
 | `content.js` (저장소 맨 위) | 행사 사실의 원본. | 사실이 바뀔 때만 |
 | `autoresearch/evaluate.mjs` | 통과와 탈락을 정하는 자동 검사. | 아니요 |
 | `autoresearch/shots.mjs` | 심사용 그림을 항상 같은 조건으로 찍는다. | 아니요 |
@@ -58,6 +58,8 @@ AR_TOOLS=<그 폴더> node autoresearch/fit.mjs .    # 휴대폰 첫 화면에 �
 AR_TOOLS=<그 폴더> node autoresearch/blind.mjs make <작업 폴더> <새 사이트> .    # 심사할 그림과 글을 만들고 args 를 출력한다
 node autoresearch/blind.mjs tally <작업 폴더> <심사 결과.json>
 ```
+
+`one/`과 `site/`는 검색에 나오지 않게 막아 두어서 `noindex`와 Lighthouse 검색 점수 두 건은 늘 걸린다. `one/`은 첫 화면의 문장이 그림이라, 글자만 읽는 첫 화면 검사에서 '주제'도 걸린다. 나머지가 통과하면 된다.
 
 심사는 Claude Code에 "`autoresearch/judge.workflow.js` 워크플로를 이 args로 돌려 줘"라고 하면 된다.
 최종본은 만드는 동안 쓰지 않은 다른 모델로도 한 번 더 심사한다.

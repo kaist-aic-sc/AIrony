@@ -13,9 +13,9 @@
   const say = t => { const p = Object.fromEntries(new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(t).map(x => [x.type, x.value])); return `${p.month}월 ${p.day}일(${p.weekday}) ${p.hour}:${p.minute}`; };
   const url = /^https?:\/\//.test(c.applyUrl || '') ? c.applyUrl : '';
   const state = close !== null && now >= close ? 'closed' : open !== null && now < open ? 'soon' : url ? 'open' : 'before';
-  const text = { before: '신청 기간은 추후 공개합니다.', soon: open !== null ? `${say(open)}부터 신청을 받습니다.` : '', open: close !== null ? `${say(close)}까지 신청할 수 있습니다.` : '지금 신청할 수 있습니다.', closed: '신청이 마감되었습니다.' }[state];
+  const text = { before: '', /* 비어 있으면 index.html 에 적힌 안내(새 홈페이지 링크)를 그대로 둔다 */ soon: open !== null ? `${say(open)}부터 신청을 받습니다.` : '', open: close !== null ? `${say(close)}까지 신청할 수 있습니다.` : '지금 신청할 수 있습니다.', closed: '신청이 마감되었습니다.' }[state];
   document.documentElement.dataset.state = state;
-  $('[data-apply=status]', e => { e.textContent = text; });
+  if (text) $('[data-apply=status]', e => { e.textContent = text; });
   $('[data-apply=link]', e => { e.hidden = state !== 'open'; if (state === 'open') { e.href = url; e.target = '_blank'; e.rel = 'noopener'; } });
   $('[data-apply=wait]', e => { e.hidden = state === 'open'; });
   const web = u => /^https?:\/\//.test(u || ''), early = state === 'before' || state === 'soon';

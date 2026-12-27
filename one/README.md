@@ -51,4 +51,6 @@ python3 autoresearch/fonts.py one
 
 ## 주소를 바꿀 때
 
-공유 미리보기와 캘린더에는 전체 주소가 들어갑니다. 지금은 `https://airony.kaist.ac.kr/one/`입니다. 주소가 바뀌면 `index.html`과 `airony.ics`에서 `airony.kaist.ac.kr/one/`과 `airony.kaist.ac.kr%2Fone%2F`를 모두 찾아 바꾸세요. 정식 홍보 사이트로 쓸 때는 `index.html`에서 검색을 막는 `<meta name="robots" content="noindex">` 한 줄을 지웁니다.
+공유 미리보기에는 이 페이지의 주소(`https://airony.kaist.ac.kr/one/`)가, 캘린더에는 지금 홈페이지의 주소(`https://airony.kaist.ac.kr/`)가 들어갑니다.
+
+이 페이지를 홈페이지로 쓰려면 파일을 저장소 맨 위로 옮기고 `index.html`에서 세 가지를 고칩니다. `airony.kaist.ac.kr/one/`을 `airony.kaist.ac.kr/`로 바꾸고, 검색을 막는 `<meta name="robots" content="noindex">` 한 줄을 지우고, 신청 안내 세 곳의 "새 홈페이지에서 안내합니다"를 "추후 이 페이지에서 공개합니다"로 바꿉니다.
