@@ -1,13 +1,13 @@
-# '문제' 획. 왼쪽 위가 (0,0). 단위는 글씨 높이 1
-import subprocess, numpy as np, sys
-from PIL import Image
+# 첫 화면의 '문제'와 날짜 숫자의 획. 왼쪽 위가 (0,0), 단위는 글씨 높이:  python word.py <full|n2|n3|n4> <픽셀/높이> <출력.png>
+#   '문제'의 획을 고치면 render.sh 의 play 단계가 적어 주는 값을 play.js 의 WORD 에 옮기고, mask 를 다시 돌린다
+import sys; sys.path.insert(0,'.'); from hand import draw
 MUN=[[(.17,.01),(.13,.19),(.16,.38)],[(.09,.05),(.5,.02),(.89,.035),(.87,.2),(.83,.39)],[(.12,.365),(.5,.36),(.9,.34)],[(-.03,.59),(.5,.56),(1.03,.54)],[(.54,.56),(.5,.78)],[(.17,.74),(.14,.87),(.18,.975),(.45,.985),(.95,.95)]]
 JE=[[(-.02,.11),(.25,.09),(.5,.075)],[(.27,.09),(.23,.36),(.12,.63),(-.04,.87)],[(.21,.45),(.35,.66),(.53,.81)],[(.42,.43),(.66,.41)],[(.69,.02),(.675,.5),(.69,.94)],[(1,-.03),(1.015,.5),(1,1.02)]]
-def strokes():
-    a=[[(x*.66+.06,y) for x,y in s] for s in MUN]+[[(x*.70+.84,y) for x,y in s] for s in JE]; return a
-if __name__=='__main__':
-    Z=int(sys.argv[1]); PW=float(sys.argv[2]); out=sys.argv[3]; m=.14; S=strokes(); W,H=1.62+2*m,1.04+2*m
-    open(out+'.txt','w').write('\n'.join(f"{len(s)} "+' '.join(f'{x+m:.4f} {y+m:.4f}' for x,y in s) for s in S))
-    w,h=int(W*Z),int(H*Z); print(subprocess.run(['./graphite',out+'.txt',str(w),str(h),str(Z),str(PW),'5',out+'.f32'],capture_output=True,text=True))
-    d=np.fromfile(out+'.f32',np.float32).reshape(2,h,w); a=d[0]; col=np.array([30,30,34],np.float32)+np.clip(a-.75,0,1)[...,None]*70
-    im=np.dstack([np.broadcast_to(col,(h,w,3)),a*255]).clip(0,255).astype('uint8'); Image.fromarray(im,'RGBA').save(out); np.save(''+out.split('/')[-1]+'_t.npy',d[1]); print(w,h,a.max(),a.mean())
+FULL=[[(x*.66+.06,y) for x,y in s] for s in MUN]+[[(x*.70+.84,y) for x,y in s] for s in JE]
+N={'2':[[(.07,.25),(.19,.07),(.42,.005),(.66,.07),(.73,.27),(.60,.52),(.33,.77),(.02,.985)],[(.02,.985),(.42,.975),(.83,.955)]],
+'3':[[(.06,.10),(.27,.005),(.55,.03),(.68,.20),(.58,.39),(.28,.47)],[(.28,.47),(.60,.50),(.77,.69),(.65,.92),(.34,1.01),(.02,.91)]],
+'4':[[(.56,-.01),(.36,.30),(.17,.55),(-.01,.735)],[(-.01,.735),(.42,.725),(.88,.705)],[(.615,.40),(.61,.72),(.625,1.03)]]}
+if sys.argv[1:]==['play']:
+    f=lambda v: (lambda s: s.replace('0.','.',1) if s.lstrip('-').startswith('0.') else s)(f'{round(v,3):g}'); s=['['+', '.join(f'[{f(x)}, {f(y)}]' for x,y in k)+']' for k in FULL]; print('play.js  const WORD = ['+', '.join(s[:6])+',\n    '+', '.join(s[6:])+'];')
+elif __name__=='__main__':
+    n,Z,out=sys.argv[1],int(sys.argv[2]),sys.argv[3]; S=FULL if n=='full' else N[n[1]]; im,_=draw(S,1.62 if n=='full' else max(x for s in S for x,_ in s),1.04 if n=='full' else 1.02,Z,.13,out,seed=5 if n=='full' else 4+int(n[1])); print(n,im.size)

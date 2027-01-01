@@ -22,7 +22,7 @@ const { C } = await import(pathToFileURL(path.join(here, '..', 'content.js')));
 const fails = [], warns = [], metrics = {};
 const fail = (gate, msg) => fails.push(`[${gate}] ${msg}`), warn = (gate, msg) => warns.push(`[${gate}] ${msg}`);
 const norm = s => s.replace(/[‘’“”"']/g, '').replace(/[–—−]/g, '-').replace(/\s+/g, ' ').trim();
-const tight = s => norm(s).replace(/\s/g, '');
+const tight = s => norm(s).replace(/\s/g, ''), HIDDEN = process.env.AR_HIDDEN ? fs.readFileSync(process.env.AR_HIDDEN, 'utf8').split('\n').map(tight).filter(Boolean) : [];
 
 // ---------- 동시에 여러 실험이 돌아도 화면 그리기가 겹쳐 측정이 흔들리지 않게 자리를 나눠 쓴다 ----------
 async function slot(name, n, fn) {
@@ -66,6 +66,7 @@ const text = p => p.evaluate(() => { document.querySelectorAll('details').forEac
 
 // ---------- 1. 사실 ----------
 // content.js 의 확정 내용이 빠짐없이 들어 있는지, 없는 내용을 지어내지 않았는지
+// 주제는 해커톤 당일까지 비공개다. 짐작하게 하는 낱말은 여기에도 적지 말고, 저장소 밖 파일에 한 줄에 하나씩 적어 AR_HIDDEN 으로 알려 준다
 function facts(raw, where) {
   const t = tight(raw), has = (label, re) => { if (!(typeof re === 'string' ? t.includes(tight(re)) : re.test(t))) fail('사실', `${where}: ${label} 없음`); };
   has('연도', /2027/); has('시작일', /2[.월]2[.일]/); has('종료일', /2[.월]4[.일]|[-~]4일/); has('요일', /\(화\)|화요일|화-목|화~목/); has('기간', /2박3일/);
@@ -74,7 +75,8 @@ function facts(raw, where) {
   for (const [d, , , rows] of C.days) for (const [tm, name, sub] of rows) { has(`일정 ${d} ${tm} ${name}`, new RegExp(`${tm}.{0,14}${tight(name)}|${tight(name)}.{0,14}${tm}`)); if (/\d/.test(sub)) has(`일정 ${d} ${sub}`, sub); }
   for (const [a, n] of C.judge) { const i = t.indexOf(tight(a) ), j = new RegExp(`(${tight(a)}.{0,60}${n}%?)|(${n}%?.{0,60}${tight(a)})`); if (i < 0 || !j.test(t)) fail('사실', `${where}: 심사 기준 ${a} ${n} 없음`); }
   has('주제는 당일에 공개한다는 안내', /주제는해커톤당일[^.]{0,30}공개합니다/); has('슬로건', tight(C.motto.join('')));
-  const hint = t.match(/.{0,12}(사회문제|해결예시|문제예시|주제예시|관심주제|관심있는문제|사실처럼).{0,12}/); if (hint) fail('비공개', `${where}: 주제를 짐작하게 하는 표현이 남아 있음 (${hint[0]})`); // 주제는 해커톤 당일까지 비공개다
+  const hide = ['해결예시', '문제예시', '주제예시', ...HIDDEN];
+  const hint = t.match(new RegExp(`.{0,12}(${hide.join('|')}).{0,12}`)); if (hint) fail('비공개', `${where}: 주제를 짐작하게 하는 표현이 남아 있음 (${hint[0]})`);
   for (const x of C.host) has(`주관 ${x}`, x);
   for (const [q] of C.faq) has(`질문 "${q}"`, q);
   if (/후원사\d|loremipsum|\bTODO\b|\bTBD\b|undefined|NaN|\[object/i.test(t)) fail('사실', `${where}: 임시 문구가 남아 있음 (${t.match(/.{0,12}(후원사\d|loremipsum|TODO|TBD|undefined|NaN|\[object).{0,12}/i)?.[0]})`);
@@ -223,6 +225,7 @@ async function runPerf() {
 
 const t0 = Date.now(), RUN = { facts: runFacts, layout: runLayout, axe: runAxe, behave: () => Promise.all([runBehave(), runClicks()]), states: runStates, perf: runPerf };
 try {
+  if (only.includes('facts') && !HIDDEN.length) warn('비공개', '주제를 짐작하게 하는 낱말은 보지 않았습니다. 낱말을 적은 파일을 AR_HIDDEN 으로 알려 주세요');
   await slot('render', 2, () => Promise.all(only.filter(k => k !== 'perf').map(k => RUN[k]().catch(e => fail(k, `평가 중 오류: ${e.message.split('\n')[0]}`)))));
   if (only.includes('perf')) await slot('perf', 1, () => RUN.perf().catch(e => fail('성능', `평가 중 오류: ${e.message.split('\n')[0]}`)));
 } finally { await browser.close(); srv.close(); }

@@ -87,7 +87,12 @@ def lacquer(img=None,s0=0,L=1,h=.5,col=YEL,ink=INKC,cone=False,lead0=0,foil=Fals
     m=Mat('lacquer'); m.set(Roughness=.38,Coat_Weight=.4,Coat_Roughness=.16,Coat_IOR=1.45,Specular_IOR_Level=.4); c=lin(col); base=None
     uv=m.attr('uvs',True)   # (축을 따라간 길이, 면을 가로지른 자리, 각도)
     nz=m.noise(uv,1.1,3); base=m.mix(m.step(nz,.3,.75),[x*.965 for x in c[:3]]+[1],[min(1,x*1.02) for x in c[:3]]+[1])
-    if img:
+    if img and flip=='both':   # 앞면은 심에서 지우개 쪽으로, 뒷면은 지우개에서 심 쪽으로 읽힌다. 반 바퀴 돌면서 몸통도 반 바퀴 구르면 글자가 늘 바로 선다
+        sx=m.n('ShaderNodeSeparateXYZ'); m.l(uv,sx.inputs[0]); im=bpy.data.images.load(os.path.abspath(img)); im.colorspace_settings.name='Non-Color'; u=m.math('DIVIDE',m.math('SUBTRACT',sx.outputs[0],s0-L/2),L); gs=[]
+        for front in (1,0):
+            v=m.math('ADD',m.math('DIVIDE',m.math('SUBTRACT',sx.outputs[1],0 if front else 40),h),.5); cb=m.n('ShaderNodeCombineXYZ'); m.l(u if front else m.math('SUBTRACT',1,u),cb.inputs[0]); m.l(m.math('SUBTRACT',1,v) if front else v,cb.inputs[1]); t=m.n('ShaderNodeTexImage',extension='CLIP',interpolation='Cubic'); t.image=im; m.l(cb.outputs[0],t.inputs[0]); gs.append(m.step(t.outputs[0],.35,.65))
+        g=m.math('MAXIMUM',*gs); base=m.mix(g,base,lin(ink)); m.l(m.math('ADD',.38,m.math('MULTIPLY',g,.3)),m.b.inputs['Roughness']); m.l(m.math('MULTIPLY',m.math('SUBTRACT',1,g),.4),m.b.inputs['Coat Weight']); m.l(m.math('SUBTRACT',.4,m.math('MULTIPLY',g,.25)),m.b.inputs['Specular IOR Level'])
+    elif img:
         sx=m.n('ShaderNodeSeparateXYZ'); m.l(uv,sx.inputs[0]); u=m.math('SUBTRACT',1,m.math('DIVIDE',m.math('SUBTRACT',sx.outputs[0],s0-L/2),L)) if flip else m.math('DIVIDE',m.math('SUBTRACT',sx.outputs[0],s0-L/2),L); v=m.math('ADD',m.math('DIVIDE',sx.outputs[1],h),.5); cb=m.n('ShaderNodeCombineXYZ'); m.l(u,cb.inputs[0]); m.l(v,cb.inputs[1])
         t=m.n('ShaderNodeTexImage',extension='CLIP',interpolation='Cubic'); t.image=bpy.data.images.load(os.path.abspath(img)); t.image.colorspace_settings.name='Non-Color'; m.l(cb.outputs[0],t.inputs[0])
         g=m.step(t.outputs[0],.35,.65); base=m.mix(g,base,lin(ink)); m.l(m.math('ADD',.38,m.math('MULTIPLY',g,.3)),m.b.inputs['Roughness']); m.l(m.math('MULTIPLY',m.math('SUBTRACT',1,g),.4),m.b.inputs['Coat Weight']); m.l(m.math('SUBTRACT',.4,m.math('MULTIPLY',g,.25)),m.b.inputs['Specular IOR Level'])
@@ -108,12 +113,13 @@ def rubber(dirty=0):
 
 # ---------- 연필 한 자루. P 는 심 끝에서 지우개 끝까지의 길
 CONE,LEADL=2.35,.72; FER,ERA=1.5,1.3
-def pencil(P,up=(0,0,1),img=None,s0=None,L=3,h=.56,cone=CONE,fer=FER,era=ERA,dirty=.7,worn=.12,col=YEL,mats=None,foil=False,ink=INKC,tipr=.035,step=.04,er=.2):
-    P,s=resample(P,step); T,U,W=frames(P,up); tot=s[-1]; M=mats or dict(body=lacquer(img,tot/2 if s0 is None else s0,L,h,col,ink,False,0,foil),tip=lacquer(col=col,cone=True),alu=alu(),rub=rubber(dirty)); obs=[]
+def pencil(P,up=(0,0,1),img=None,s0=None,L=3,h=.56,cone=CONE,fer=FER,era=ERA,dirty=.7,worn=.12,col=YEL,mats=None,foil=False,ink=INKC,tipr=.035,step=.04,er=.2,flip=True):
+    P,s=resample(P,step); T,U,W=frames(P,up); tot=s[-1]; M=mats or dict(body=lacquer(img,tot/2 if s0 is None else s0,L,h,col,ink,False,0,foil,flip),tip=lacquer(col=col,cone=True),alu=alu(),rub=rubber(dirty)); obs=[]
     at=lambda q: [np.stack([np.interp(q,s,A[:,k]) for k in range(3)],-1) for A in (P,T,U,W)]
     # 몸통
     b0,b1=cone*1.08,tot-era-fer*.62; q=np.linspace(b0,b1,max(4,int((b1-b0)/step))); p,t,u,w=at(q); n=len(HP); V=p[:,None]+w[:,None]*HP[None,:,:1]+u[:,None]*HP[None,:,1:]; N=w[:,None]*HN[None,:,:1]+u[:,None]*HN[None,:,1:]
-    topf=(HN[:,1]>.05); uvs=np.stack([np.repeat(q[:,None],n,1),np.where(topf,HP[:,0],9.)[None].repeat(len(q),0),np.arctan2(HP[:,1],HP[:,0])[None].repeat(len(q),0)],-1)
+    topf=(HN[:,1]>.05); ta,ap=(math.tan(math.radians(28)),R*math.cos(math.pi/6)) if flip=='both' else (0,0); sk=np.where(topf,(ap-HP[:,1])*ta,-(ap+HP[:,1])*ta)   # 비스듬한 카메라에서 글자가 옆면으로 넘어가도 곧게 보이게 민다
+    uvs=np.stack([q[:,None]+sk[None],np.where(topf,HP[:,0],40-HP[:,0] if flip=='both' else 9.)[None].repeat(len(q),0),np.arctan2(HP[:,1],HP[:,0])[None].repeat(len(q),0)],-1)
     obs.append(mesh('body',V.reshape(-1,3),grid(len(q),n),M['body'],attrs=dict(uvs=uvs.reshape(-1,3)),N=N.reshape(-1,3)))
     # 깎은 자리
     A=360; an=np.linspace(0,2*np.pi,A,endpoint=False); q=np.r_[np.linspace(0,.05,8)[:-1],np.linspace(.05,cone*1.12,170)]; hr=hexr(an); k=(R*1.02-tipr)/cone

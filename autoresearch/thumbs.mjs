@@ -13,7 +13,7 @@ const AT = { mobius: [2.5, 2.5], solid: [2.5, 2.5], switch: [4, 4], snow: [5, 5]
   pencil0: [1.5, 1.5], ext: [1.5, 1.5], crack: [1.5, 1.5], zipper: [1.4, 1.4], vacuum: [1.5, 1.5], plug: [1.6, 1.6], bricks: [1.2, 1.2],
   // mockups/draft/ 의 페이지는 초 대신 진행 정도: 0 은 처음, 1 은 다 고친 뒤. 셋째 값은 열고 나서 기다릴 시간(ms)
   block: [0, 0], pieces: [0, 0], strip: [0, 0], box: [1, 1, 4500], photos: [1, 1], photos2: [1, 1], letters: [1, 1], letters2: [1, 1], wrong: [1, 1], wrong2: [1, 1], wrong3: [1, 1],
-  tiles: [0, 0], 'tiles-pink': [0, 0], 'tiles-orange': [0, 0], 'tiles-mint': [0, 0], tiles2: [0, 0], king: [0, 0], king2: [0, 0], robot: [0, 0], robot2: [0, 0], robot3: [0, 0], robot4: [0, 0], one: [0, 0], 'pencil-site': [0, 0] }, SITE = { one: 'one/', 'pencil-site': '' };
+  tiles: [0, 0], 'tiles-pink': [0, 0], 'tiles-orange': [0, 0], 'tiles-mint': [0, 0], tiles2: [0, 0], king: [0, 0], king2: [0, 0], robot: [0, 0], robot2: [0, 0], robot3: [0, 0], robot4: [0, 0], bent: [0, 0, 2500], one: [0, 0], 'pencil-site': [0, 0] }, SITE = { one: 'one/', 'pencil-site': '' };
 const root = fileURLToPath(new URL('..', import.meta.url)), ids = process.argv[2]?.split(',') ?? Object.keys(AT), srv = await serve(root), jobs = ids.flatMap(id => [[id, 0], [id, 1]]);
 await Promise.all([0, 1, 2].map(async () => {
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });

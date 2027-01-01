@@ -42,7 +42,7 @@ def rub(v,u,out,pw=.118,hpw=.17,PASS=10,LINE=.075,KD=.0078,PRESS=.8,seed=5):
     subprocess.run(['./graphite','out/h.txt',str(X),str(Y),str(Z),str(hpw),str(seed),'out/h.f32'],check=True,capture_output=True,env=dict(os.environ,MASK='out/mask.f32',PASS=str(PASS),LINE=str(LINE),KD=str(KD*200/Z),PRESS=str(PRESS),GRAIN=os.environ.get('GRAIN','1')))
     a=np.fromfile('out/h.f32',np.float32).reshape(2,Y,X)[0]; col=np.array([30,30,34],np.float32)+np.clip(a-.75,0,1)[...,None]*70; im=Image.fromarray(np.dstack([np.broadcast_to(col,(Y,X,3)),a*255]).clip(0,255).astype('uint8'),'RGBA'); im.save(out); return im
 def bake(v,u,smp,out):
-    import hoop as h, time; c=V[v]; x0,x1,y1,y0=c['box']; se,ce=math.sin(math.radians(52)),math.cos(math.radians(52)); w,hh=x1-x0,y1-y0; Image.open('out/ai.png').rotate(180).save('out/ai180.png')
+    import penlib as h, time; c=V[v]; x0,x1,y1,y0=c['box']; se,ce=math.sin(math.radians(52)),math.cos(math.radians(52)); w,hh=x1-x0,y1-y0; Image.open('out/ai.png').rotate(180).save('out/ai180.png')
     d=np.array(c['d'],float); d/=np.linalg.norm(d); T=np.array([c['end'][0]*c['H'],-c['end'][1]*c['H']/se,0.]); P=np.stack([T+d*c['L']*q for q in np.linspace(0,1,200)]); h.reset(); h.stage(w,hh,round(w*u),52,((x0+x1)/2,(y0+y1)/2/se,0),smp,(-122,60),2700,4.2,22,.85); h.pencil(P,(0,-ce,se),'out/ai180.png',L=2.3,h=.92); t=time.time(); h.render(out); print(v,'연필',round(time.time()-t,1),'초')
 if __name__=='__main__':
     v,u,smp,out=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]),sys.argv[4]; b=out[:-4]; a=rub(v,u,b+'-rub.png')

@@ -55,6 +55,7 @@
 ```
 npm i playwright axe-core lighthouse && npx playwright install chromium    # 저장소 밖 폴더에서. 그 폴더를 AR_TOOLS로 알려 준다
 AR_TOOLS=<그 폴더> node autoresearch/evaluate.mjs .    # . 은 저장소 맨 위, 곧 지금 홈페이지
+AR_HIDDEN=<파일> AR_TOOLS=<그 폴더> node autoresearch/evaluate.mjs . --only facts    # 주제를 짐작하게 하는 낱말이 남았는지도 본다. 낱말은 저장소 밖 파일에 한 줄에 하나씩 적는다. 주지 않으면 이 검사를 건너뛰고 그렇다고 알린다
 AR_TOOLS=<그 폴더> node autoresearch/fit.mjs .    # 휴대폰 첫 화면에 문장이 다 들어오는지
 AR_TOOLS=<그 폴더> node autoresearch/blind.mjs make <작업 폴더> <새 사이트> .    # 심사할 그림과 글을 만들고 args 를 출력한다
 node autoresearch/blind.mjs tally <작업 폴더> <심사 결과.json>

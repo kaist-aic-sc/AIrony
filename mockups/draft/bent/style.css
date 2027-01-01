@@ -1,0 +1,48 @@
+/* 홈페이지의 처음 첫 화면. 연필을 둥글게 휘어 한쪽 끝으로 쓰고 다른 쪽 끝으로 지운다. 아래에는 같은 연필을 휘어 만든 날짜를 둔다 */
+@font-face{font-family:P;src:url(fonts/bold.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:P;src:url(fonts/text.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--paper:#f4f3ef;--ink:#17171a;--yel:#ffc21a;--v:min(1vw,19.2px);--m:max(20px,env(safe-area-inset-left),env(safe-area-inset-right),calc(50vw - 46.8*var(--v)));--bar:max(64px,4.6*var(--v));--h3:max(20px,2.3*var(--v));--lead:max(17px,1.72*var(--v));--sp:calc(7.5*var(--v));--g:calc(2.4*var(--v));--vh:1vh}
+@supports(height:1svh){:root{--vh:1svh}}
+*{box-sizing:border-box;min-width:0}html{color-scheme:only light;-webkit-text-size-adjust:100%;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 max(17px,1.32*var(--v))/1.6 P,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em;word-break:keep-all}main{overflow-x:hidden;overflow-x:clip}
+h1,h2,h3,p{margin:0;font-weight:inherit}h1,h2,h3,b{font-weight:800}img,picture{display:block}img{max-width:100%;height:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:2px}
+.top{display:flex;align-items:center;height:var(--bar);padding:0 var(--m);translate:0 calc(.75*var(--v))}.logo svg{display:block;height:max(38px,3.2*var(--v));width:auto;fill:currentColor}
+.btn{display:inline-flex;align-items:center;min-height:max(52px,3.1em);padding:0 1.55em;border-radius:4px;background:var(--ink);color:#fff;font-weight:800;font-size:max(17px,1.32*var(--v));line-height:1.2;letter-spacing:-.02em;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}.btn:hover{background:var(--yel);color:var(--ink)}
+
+/* 첫 화면. 글자 1em = 9.2k, 연필 굵기 1 = .4293em. 연필은 글자보다 3.4em 높이 솟는다 */
+.hero{--k:min(.6663*var(--v),max((100*var(--vh) - var(--bar) - 12.9*var(--v))/43,.45*var(--v)));min-height:min(100*var(--vh) - var(--bar),60*var(--v));padding:0 var(--m) calc(2.6*var(--v));display:flex;flex-direction:column}
+.hero h1{display:flex;align-items:flex-end;margin-top:auto;padding-top:3.4em;font-size:calc(9.2*var(--k));line-height:1;letter-spacing:-.045em}.ln{display:block;white-space:nowrap}.hero .ln+.ln{margin-left:.42em}
+.w{position:relative;display:inline-block;height:1em;width:3.55em;margin:0 .15em 0 .24em}.w picture{position:absolute;pointer-events:none}.w img{width:100%;max-width:none}
+.w .g{width:3.728em;left:-.275em;bottom:-.4em}.w .c{width:2.576em;left:-.944em;bottom:.112em}.w .p{z-index:9;width:8.5em;left:-1.202em;bottom:-.918em}
+.w canvas{position:absolute;height:auto;pointer-events:none}.w canvas.p{width:7.813em;left:-.944em;bottom:-1.047em}.w:not(.on) canvas,.w.on picture:is(.g,.p){visibility:hidden}
+.hit{position:absolute;z-index:9;left:-.235em;bottom:-.3em;width:3.61em;height:2.3em;touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.info{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:calc(3*var(--v));padding-top:calc(2.4*var(--v));font-weight:800;font-size:max(17px,1.95*var(--v));line-height:1.45;letter-spacing:-.03em}.info p:first-child{display:flex;gap:calc(4*var(--v))}
+
+/* 휘어서 만든 날짜. --u 는 연필 굵기 */
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g);padding:calc(.9*var(--sp)) var(--m) 0}.days p{font-weight:800;font-size:var(--h3);line-height:1.35;letter-spacing:-.035em;margin-top:calc(1.8*var(--v))}.days small{font-size:var(--lead);font-weight:500;letter-spacing:-.02em;margin-right:.35em}
+.num,.num .ln{display:flex;align-items:flex-end}.num{font-size:calc(5.6*var(--v));line-height:1;letter-spacing:-.045em}.num img{flex:none;width:calc(var(--w)*var(--u));max-width:none;margin:0 calc(-1*var(--r,.75)*var(--u)) calc(-.86*var(--u)) calc(-1*var(--l,.62)*var(--u))}.days .num{--u:calc(1.25*var(--v))}
+.bye{padding:var(--sp) var(--m)}.bye h2{--u:calc(1.5*var(--v));--w:8.6;--r:.45;font-size:calc(11.2*var(--v))}.bye .ln{white-space:pre}.bye .ln+.ln{margin-left:.22em}
+
+@media (max-aspect-ratio:19/10),(min-width:2200px) and (min-height:1010px){
+.hero{--k:min(1.15*var(--v),max((100*var(--vh) - var(--bar) - 12.9*var(--v))/53,.6*var(--v)));min-height:min(100*var(--vh) - var(--bar),72*var(--v))}.hero h1{display:block}.hero .ln+.ln{margin:.3em 0 0;text-align:right}
+}
+@media (max-width:1100px){.info p:first-child{display:block}.info b{display:block}}
+@media (max-width:1100px) and (max-aspect-ratio:19/10){.hero{--k:min(1.15*var(--v),max((100*var(--vh) - var(--bar) - 14.6*var(--v))/53,.6*var(--v)))}}
+/* 세로로 긴 화면 */
+@media (max-aspect-ratio:5/6){
+.hero{--e:min(18.6vw,(100*var(--vh) - var(--bar) - 109px)/9.45);min-height:calc(100*var(--vh) - var(--bar));padding:calc(.38*var(--e)) var(--m) calc(.7*var(--e))}
+.hero h1{margin:0;padding:0;font-size:var(--e)}.hero .w{margin:3.7em .13em 0 .1em}.hero .ln+.ln{margin-top:.42em;text-align:left}.br{display:block}.ln+.ln .br{margin-top:.14em}.info{margin-top:auto;padding-top:calc(.3*var(--e))}
+}
+@media (max-aspect-ratio:5/6) and (min-width:641px){
+:root{--bar:8vw;--h3:4.2vw;--lead:3.4vw;--sp:13vw;--g:4vw;--m:4.4vw}.logo svg{height:5.6vw}.hero{--e:min(18.6vw,8.8*var(--vh));padding-top:calc(.25*var(--e))}.info{font-size:3.5vw;line-height:1.5}.btn{font-size:3.2vw}
+.days{display:block}.days article{display:flex;align-items:flex-end;gap:var(--g)}.days article+article{margin-top:9vw}.days .num{--u:2.75vw;font-size:7.4vw;width:38vw}.bye h2{--u:1.55vw;font-size:11.6vw}
+}
+@media (max-width:640px){
+:root{--bar:52px;--h3:23px;--lead:18px;--sp:84px;--g:20px}.top{translate:0 4px}.logo svg{height:min(8.2vw,33px)}.info{font-size:17px;align-items:end;letter-spacing:-.035em}.info b:first-child span{display:block}.info span{white-space:nowrap}.info .btn{padding:0 .95em}
+.days{display:block}.days article{display:flex;align-items:flex-end;gap:14px}.days article+article{margin-top:44px}.days .num{--u:12px;font-size:54px}.days p{margin:0;line-height:1.3}.days small{display:block;font-size:15px;line-height:1.4}
+.bye h2{--u:min(2.7vw,12px);display:block;font-size:min(17.6vw,80px)}.bye h2 .ln+.ln{margin:.16em 0 0}
+}
+@media (max-width:350px){.info,.info .btn{font-size:15px}.days .num{--u:9.4px;font-size:43px}.days p{font-size:18px}}
+@media (forced-colors:active){.w .g{forced-color-adjust:none;background:var(--paper)}.btn{border:1px solid}}
+@media print{.hit,.go{display:none}}
