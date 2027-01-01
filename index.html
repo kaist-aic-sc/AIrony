@@ -24,11 +24,12 @@
 <link rel="apple-touch-icon" href="touch.png">
 <link rel="preload" href="fonts/bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/text.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="home.css?17">
 <script src="config.js" defer fetchpriority="high"></script>
 <script src="state.js" defer fetchpriority="high"></script>
 <script src="actions.js" defer></script>
 <script src="play.js" defer fetchpriority="low"></script>
+<script src="draw.js" defer fetchpriority="low"></script>
 <script>(d=>{d.classList.add("js");const f=()=>d.classList.toggle("down",scrollY>4);addEventListener("scroll",f,{passive:true});f()})(document.documentElement)</script>
 </head>
 <body>
@@ -56,9 +57,13 @@
 <section id="theme">
   <div class="head"><h2>해커톤 주제</h2>
     <p class="do">주제는 해커톤 당일에 <span>공개합니다.</span></p></div>
-  <picture class="rub">
-    <source media="(max-aspect-ratio:5/6),(max-width:640px)" type="image/avif" srcset="img/rubt-s.avif 740w,img/rubt-m.avif 1040w,img/rubt.avif 1400w" sizes="(max-width:640px) 114vw,96vw" width="1400" height="1204"><source media="(max-aspect-ratio:5/6),(max-width:640px)" srcset="img/rubt-s.webp 740w,img/rubt-m.webp 1040w,img/rubt.webp 1400w" sizes="(max-width:640px) 114vw,96vw" width="1400" height="1204">
-    <source type="image/avif" srcset="img/rubw-s.avif 1160w,img/rubw.avif 2300w" sizes="(min-width:1921px) 1859px,97vw"><img src="img/rubw-s.webp" srcset="img/rubw-s.webp 1160w,img/rubw.webp 2300w" sizes="(min-width:1921px) 1859px,97vw" width="2300" height="758" alt="AI 연필로 칠한 자리에 하얗게 드러난 글씨, 2월 2일 공개" loading="lazy"></picture>
+  <div class="rub">
+    <picture class="g"><source media="(max-aspect-ratio:5/6),(max-width:640px)" type="image/avif" srcset="img/rub-t-s.avif 533w,img/rub-t-m.avif 749w,img/rub-t.avif 1008w" sizes="(max-width:640px) 83vw,70vw" width="1008" height="764"><source media="(max-aspect-ratio:5/6),(max-width:640px)" srcset="img/rub-t-s.webp 533w,img/rub-t-m.webp 749w,img/rub-t.webp 1008w" sizes="(max-width:640px) 83vw,70vw" width="1008" height="764">
+      <source type="image/avif" srcset="img/rub-w-s.avif 807w,img/rub-w.avif 1600w" sizes="(min-width:1921px) 1280px,67vw"><img src="img/rub-w-s.webp" srcset="img/rub-w-s.webp 807w,img/rub-w.webp 1600w" sizes="(min-width:1921px) 1280px,67vw" width="1600" height="470" alt="AI 연필로 칠한 자리에 하얗게 드러난 글씨, 2월 2일 공개" loading="lazy"></picture>
+    <picture class="s"><source media="(max-aspect-ratio:5/6),(max-width:640px)" type="image/avif" srcset="img/rub-t-shade.avif" width="456" height="388"><source media="(max-aspect-ratio:5/6),(max-width:640px)" srcset="img/rub-t-shade.webp" width="456" height="388"><source type="image/avif" srcset="img/rub-w-shade.avif"><img src="img/rub-w-shade.webp" width="728" height="381" alt="" loading="lazy"></picture>
+    <picture class="p"><source media="(max-aspect-ratio:5/6),(max-width:640px)" type="image/avif" srcset="img/rub-t-pen-s.avif 430w,img/rub-t-pen.avif 638w" sizes="(max-width:640px) 46vw,38vw" width="638" height="547"><source media="(max-aspect-ratio:5/6),(max-width:640px)" srcset="img/rub-t-pen-s.webp 430w,img/rub-t-pen.webp 638w" sizes="(max-width:640px) 46vw,38vw" width="638" height="547">
+      <source type="image/avif" srcset="img/rub-w-pen-s.avif 560w,img/rub-w-pen.avif 1049w" sizes="(min-width:1921px) 568px,30vw"><img src="img/rub-w-pen-s.webp" srcset="img/rub-w-pen-s.webp 560w,img/rub-w-pen.webp 1049w" sizes="(min-width:1921px) 568px,30vw" width="1049" height="791" alt="" loading="lazy"></picture>
+  </div>
 </section>
 
 <section id="join">

@@ -6,11 +6,11 @@
 #   hand    손글씨: 첫 화면의 '문제', 날짜 2 3 4, 목록 사이의 줄, '한 팀' 묶음표 (1분)
 #   pencil  Blender 로 굽는 연필: 첫 화면의 멈춘 연필과 그림자, 지우개 가루, 심사 배점의 연필, 마흔 자루 (4코어에서 10분)
 #           하나만 구우려면 pencil:bar 처럼 적는다. 이름은 body-w body-t shade-w shade-t crumbs bar crowdw crowdt
-#   theme   주제 구역의 그림: 연필로 칠한 자리에 드러난 '2월 2일 공개'. 넓은 화면용과 세로로 긴 화면용 (3분)
+#   theme   주제 구역의 그림: 연필로 칠한 자리에 드러난 '2월 2일 공개'와 그 옆의 연필, 그림자. 넓은 화면용(w)과 세로로 긴 화면용(t) (2분)
 #   turn    첫 화면의 연필이 반 바퀴 도는 24장씩 두 벌 (4코어에서 6분). 끊겨도 다시 돌리면 남은 것만 굽는다.
 #           색이나 각도, 길이를 바꿨으면 작업 폴더의 fr/ 를 먼저 지운다
 #   pack    구운 그림을 저장소 맨 위의 img/ 에 넣는다. 다른 폴더에 넣어 보려면 OUT=<폴더>
-#           pack:bar 처럼 하나만 할 수도 있다. 이름은 위의 것과 full n2 n3 n4 rule team rubw rubt turn-w turn-t
+#           pack:bar 처럼 하나만 할 수도 있다. 이름은 위의 것과 full n2 n3 n4 rule team rub-w rub-t turn-w turn-t
 #   mask    멈춘 첫 화면에서 글씨가 지워진 모양. play.js 의 지우는 길(RUB)이나 '문제'의 획을 고쳤을 때 (1분 안쪽, playwright 가 필요하다).
 #           그림 파일이 아니라 home.css 의 --gone 에 바로 적는다
 #   logo    이름 AIrony 의 그림 글자를 화면에 적는다. index.html 에 옮겨 적는다
@@ -28,6 +28,8 @@
 #   hero.py     첫 화면의 연필과 가루. 연필의 각도와 길이는 LAY     flat.py, scenes.py  종이에 눕힌 연필
 #   word.py     '문제'와 날짜 숫자의 획          hand.py     획을 흑연 글씨로 그리기. 주제 구역의 글자는 G 와 W 에 있다   graphite.cpp  획을 흑연 가루로 칠한다
 #   theme.py    칠한 자리와 그 안의 글씨, 옆의 연필. 글과 칠하는 자리는 맨 위의 V 에 적혀 있다      mask.mjs  지워진 모양 꺼내기
+#   저장소 맨 위의 draw.js 는 본문의 그림을 움직인다. 숫자의 획(N)은 word.py, 칠하는 자리(LAY)는 theme.py, 마흔 자루를 나누는 자리(cut)는 scenes.py 와
+#   같은 값이라 한쪽을 고치면 다른 쪽도 고친다. 'python theme.py css' 가 home.css 와 draw.js 에 옮겨 적을 값을 화면에 적는다
 #   slice.py    가로 연필을 셋으로 잘라 길이를 바꿀 수 있게   pack.py  avif, webp 로 담기
 #   mkfont.py   글꼴 파일(-ko)을 만든다. 글을 고친 뒤에는 이것 말고 autoresearch/fonts.py 를 돌린다
 #   mklogo.py   이름의 그림 글자                 og.mjs     공유 미리보기 그림. 첫 화면을 바꾼 뒤에 돌린다
@@ -64,7 +66,9 @@ hand)
   has graphite init; run word.py full 600 fin/full.png; for n in n2 n3 n4; do run word.py $n 580 fin/$n.png; done; run rule.py;;
 pencil)   for n in body-w body-t shade-w shade-t crumbs bar crowdw crowdt; do bake $n; done;;
 pencil:*) bake "${s#*:}";;
-theme)    has out/ai.png init; run theme.py w 51.402 40 fin/rubw.png; run theme.py t 65.73 40 fin/rubt.png;;
+theme)
+  has out/ai.png init; has graphite init; run theme.py w rub 51.402 0 fin/rub-w.png; run theme.py t rub 65.73 0 fin/rub-t.png
+  for n in w t; do run theme.py $n pen 76 72 fin/rub-$n-pen.png; run theme.py $n shade 34 72 fin/rub-$n-shade.png; done;;
 turn)     has out/ai.png init; for n in w t; do job=(); for k in 0 1 2; do run hero.py fr 80 40 turn:$n:$k/3 & job+=($!); done; for j in "${job[@]}"; do wait "$j"; done; done;;
 pack)     run pack.py;;
 pack:*)   run pack.py "${s#*:}";;

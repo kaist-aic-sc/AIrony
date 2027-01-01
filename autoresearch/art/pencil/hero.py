@@ -38,8 +38,8 @@ def shoot(sc,obs,kind,out): # 연필만(body), 또는 그림자만(shade)
     Image.fromarray((o.clip(0,1)*255+.5).astype('uint8'),'RGBA').save(out)
 # 칠의 윤기. 모서리를 따라 빛줄기가 서고, 보는 쪽 면은 길이를 따라 조금 밝아진다. 쇠테에는 영향이 없게 칠에만 넣는다
 GLINT=((30,.5),(-30,.12)); FACE=.05   # (면의 법선에서 잰 각도, 세기)
-def gloss(m,lam):
-    a=axis(lam,AL); n0=unit(VW-(VW@a)*a); sd=unit(np.cross(a,n0)); sd=sd if sd@UPV>0 else -sd; t=m.node_tree; b=[n for n in t.nodes if n.type=='BSDF_PRINCIPLED'][0]; M=Mat.__new__(Mat); M.m=m; M.t=t; M.b=b
+def gloss(m,a): # a 는 연필의 축
+    n0=unit(VW-(VW@a)*a); sd=unit(np.cross(a,n0)); sd=sd if sd@UPV>0 else -sd; t=m.node_tree; b=[n for n in t.nodes if n.type=='BSDF_PRINCIPLED'][0]; M=Mat.__new__(Mat); M.m=m; M.t=t; M.b=b
     N=M.n('ShaderNodeNewGeometry').outputs['Normal']; sx=M.n('ShaderNodeSeparateXYZ'); M.l(M.attr('uvs',True),sx.inputs[0]); cc=M.n('ShaderNodeCombineXYZ'); M.l(sx.outputs[0],cc.inputs[0]); nz=M.math('ADD',.55,M.math('MULTIPLY',.9,M.noise(cc.outputs[0],.28,2)))
     def toward(v): x=M.n('ShaderNodeVectorMath',operation='DOT_PRODUCT'); M.l(N,x.inputs[0]); x.inputs[1].default_value=tuple(v); return x.outputs['Value']
     tot=None
@@ -49,11 +49,11 @@ def gloss(m,lam):
     if im: g=M.math('MAXIMUM',*[M.step(i.outputs[0],.35,.65) for i in im]); keep=M.math('SUBTRACT',1,M.math('MULTIPLY',g,.86))
     else: keep=M.math('SUBTRACT',1,M.step(M.attr('wood'),-.02,-.006))
     b.inputs['Emission Color'].default_value=lin('#fff3d0'); M.l(M.math('MULTIPLY',tot,keep),b.inputs['Emission Strength'])
-def draw(T,E,up,lam): # 'AI' 는 마주 보는 두 면에 서로 반대로 찍는다. 반 바퀴 돌면서 몸통도 반 바퀴 구르니 글자가 늘 바로 선다
-    L=float(np.linalg.norm(np.asarray(E)-T)); M=dict(body=lacquer('out/ai.png',L/2,2.3,.92,flip='both'),tip=lacquer(cone=True),alu=alu(),rub=rubber(.7)); gloss(M['body'],lam); gloss(M['tip'],lam); return pencil(np.linspace(T,E,40),up,'out/ai.png',L=2.3,h=.92,flip='both',mats=M)[0]
+def draw(T,E,up,a): # a 는 윤기를 맞출 축. 'AI' 는 마주 보는 두 면에 서로 반대로 찍는다. 반 바퀴 돌면서 몸통도 반 바퀴 구르니 글자가 늘 바로 선다
+    L=float(np.linalg.norm(np.asarray(E)-T)); M=dict(body=lacquer('out/ai.png',L/2,2.3,.92,flip='both'),tip=lacquer(cone=True),alu=alu(),rub=rubber(.7)); gloss(M['body'],a); gloss(M['tip'],a); return pencil(np.linspace(T,E,40),up,'out/ai.png',L=2.3,h=.92,flip='both',mats=M)[0]
 def turn(i,lam,LEN,U,smp,out): # 카메라를 연필과 함께 돌려 늘 가로로 눕혀 담는다. 느리게 도는 처음과 끝은 촘촘하게 나눈다
     HX=LEN/2+.45; k=.5-.5*math.cos(math.pi*i/(NT-1)); ps=180*k; l=math.radians(lam+ps); a=math.radians(AL*math.cos(math.radians(ps))); d=math.cos(a)*(math.cos(l)*RX+math.sin(l)*UPV)+math.sin(a)*VW; mid=lambda end: sum(place(lam,AL,end,LEN))[2]/2
-    c=np.array([0,0,mid('T')*(1-k)+mid('E')*k+3.2*math.sin(math.pi*k)]); sc=scene((-HX,HX,HY,-HY),round(2*HX*U),smp,c,lam+ps); shoot(sc,draw(c-d*LEN/2,c+d*LEN/2,roll(VW,d,ps),lam),'body',out)
+    c=np.array([0,0,mid('T')*(1-k)+mid('E')*k+3.2*math.sin(math.pi*k)]); sc=scene((-HX,HX,HY,-HY),round(2*HX*U),smp,c,lam+ps); shoot(sc,draw(c-d*LEN/2,c+d*LEN/2,roll(VW,d,ps),axis(lam,AL)),'body',out)
 # 지우개 가루. 왼쪽과 위아래 자리, 크기. 지우개가 닿은 곳이 (0,0)
 CRUMBS=[(-.98,-.30,.27),(-.64,-.74,.23),(-.16,-.95,.29),(.24,-1.16,.16),(.60,-.84,.24),(1.02,-.48,.21),(1.46,-.26,.24),(-1.42,-.66,.19),(-1.26,.20,.17),(.92,-1.22,.16),(1.94,-.42,.17),(-1.98,-.18,.14),(-.72,-1.42,.14),(2.55,-.16,.13),(-.30,-1.60,.12)]; CBOX=(-3.2,3.6,1.4,-2.2)
 def crumb(rs,x,y,s,mat):   # 살짝 말린 짧은 부스러기 하나
@@ -65,8 +65,8 @@ def crumbs(px,smp,out):
     for c in ('#dc8292','#c8788a','#a76f7c','#7b636b'): m=Mat('cr'); m.set(Base_Color=lin(c),Roughness=.9,Specular_IOR_Level=.2); M.append(m.m)
     for (x,y,s),i in zip(CRUMBS,(0,2,0,1,3,0,1,2,0,3,1,0,2,0,1)): crumb(rs,x,y,s,M[i])
     render(out)
+penlib.GA=1; penlib.HP,penlib.HN=hexprof(k=.22)   # 몸통의 면마다 밝기를 다르게, 모서리는 조금 더 둥글게
 if __name__=='__main__':
-    penlib.GA=1; penlib.HP,penlib.HN=hexprof(k=.22)   # 몸통의 면마다 밝기를 다르게, 모서리는 조금 더 둥글게
     D,U,smp=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]); os.makedirs(D,exist_ok=True)
     for job in sys.argv[4:]:
         k,n,r=(job+'::').split(':')[:3]; t=time.time()
@@ -79,4 +79,4 @@ if __name__=='__main__':
                 o=f'{D}/{n}{i:02d}.png'
                 if not os.path.exists(o): turn(i,lam,L,U,smp,o); print(n,i,round(time.time()-t),'초',flush=True)
             continue
-        end=r or 'E'; T,E=place(lam,AL,end,L); box=g[k]; shoot(scene(box,round((box[1]-box[0])*U),smp,(T+E)/2),draw(T,E,VW if end=='T' else roll(VW,E-T,180),lam),k,f'{D}/{k}-{n}{"-"+r if r else ""}.png'); print(job,round(time.time()-t),'초',flush=True)
+        end=r or 'E'; T,E=place(lam,AL,end,L); box=g[k]; shoot(scene(box,round((box[1]-box[0])*U),smp,(T+E)/2),draw(T,E,VW if end=='T' else roll(VW,E-T,180),axis(lam,AL)),k,f'{D}/{k}-{n}{"-"+r if r else ""}.png'); print(job,round(time.time()-t),'초',flush=True)

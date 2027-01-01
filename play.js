@@ -3,8 +3,8 @@
 //   지울 때는 멈춘 그림(.p 와 그림자 .s)을 그대로 옮긴다. 쓸 때와 돌 때만 구워 둔 장면 24장(img/turn-*)을 각도에 맞춰 돌려 그린다.
 //   움직임 줄이기, 데이터 절약, 느린 연결에서는 멈춘 그림 그대로다. 그래도 빠지는 내용은 없다.
 (() => {
-  const w = document.querySelector('.hero .w'), net = navigator.connection || {}, wait = ms => new Promise(r => setTimeout(r, ms));
-  if (!w || matchMedia('(prefers-reduced-motion: reduce)').matches || net.saveData || /[23]g$/.test(net.effectiveType || '') || !window.IntersectionObserver || !window.createImageBitmap) return;
+  const w = document.querySelector('.hero .w'), net = navigator.connection || {}, calm = matchMedia('(prefers-reduced-motion: reduce)'), wait = ms => new Promise(r => setTimeout(r, ms));
+  if (!w || calm.matches || net.saveData || /[23]g$/.test(net.effectiveType || '') || !window.IntersectionObserver || !window.createImageBitmap) return;
 
   // 길이의 단위는 셋이다. 연필: 연필 굵기(--u), 글씨: 글씨 높이(1.962em), 화면: px. 연필과 화면의 세로는 위가 +, 글씨의 세로는 아래가 +
   const LAY = { w: { a: 38, L: 12.5, T: [4.349, 3.41], E: [4.349, 3.539], h: 4.53 }, t: { a: 65, L: 11, T: [2.052, 4.414], E: [2.052, 4.488], h: 4.82 } };   // 기운 각도, 길이, 닿은 끝(심, 지우개)에서 연필 가운데까지, 가운데의 높이
@@ -35,11 +35,11 @@
 
   const mq = matchMedia('(max-aspect-ratio:5/6)'); let kill = () => {}, round = 0, done = false;
   const boot = async () => {
-    kill(); kill = () => {}; const me = ++round, n = mq.matches ? 't' : 'w', P = LAY[n], HX = P.L / 2 + .45, img = w.querySelector('.g img'), pen = w.querySelector('.p'), css = getComputedStyle(w), thick = () => pen.getBoundingClientRect().width / parseFloat(getComputedStyle(pen).getPropertyValue('--n'));
+    kill(); kill = () => {}; const me = ++round; if (calm.matches) return; const n = mq.matches ? 't' : 'w', P = LAY[n], HX = P.L / 2 + .45, img = w.querySelector('.g img'), pen = w.querySelector('.p'), css = getComputedStyle(w), thick = () => pen.getBoundingClientRect().width / parseFloat(getComputedStyle(pen).getPropertyValue('--n'));
     const pic = (name, big) => new Promise((ok, no) => { const i = new Image(); i.fetchPriority = 'low'; i.onload = () => ok(i); i.onerror = no; i.src = `img/${name}${big ? '' : '-s'}.${/avif$/.test(img.currentSrc) ? 'avif' : 'webp'}`; });   // 형식은 멈춘 글씨가 이미 고른 것을 따른다
     let sheet, shade, full;
-    try { [sheet, shade, full] = await Promise.all([pic('turn-' + n, 2 * HX * thick() * Math.min(devicePixelRatio, 3) > (n === 't' ? 775 : 864)).then(createImageBitmap), pic('shade-' + n + '-T', true), (img.complete ? Promise.resolve() : new Promise((a, b) => { img.onload = a; img.onerror = b; })).then(() => createImageBitmap(img)).then(b => { const a = Math.max(620, Math.ceil(img.getBoundingClientRect().width * Math.min(devicePixelRatio, 3))); return a < b.width ? createImageBitmap(b, { resizeWidth: a, resizeHeight: Math.round(a * b.height / b.width), resizeQuality: 'high' }).catch(() => b) : b; })]); } catch { return; }   // 글씨는 화면에 보이는 크기로 줄여 둔다
-    await wait(0); if (me !== round) return;
+    try { [sheet, shade, full] = await Promise.all([pic('turn-' + n, 2 * HX * thick() * Math.min(devicePixelRatio, 3) > (n === 't' ? 775 : 864)).then(createImageBitmap), pic('shade-' + n + '-T', true), (img.complete ? Promise.resolve() : new Promise((a, b) => { img.onload = a; img.onerror = b; })).then(() => createImageBitmap(img)).then(b => { const a = Math.max(620, Math.ceil(img.getBoundingClientRect().width * Math.min(devicePixelRatio, 3))); return a < b.width ? createImageBitmap(b, { resizeWidth: a, resizeHeight: Math.round(a * b.height / b.width), resizeQuality: 'high' }).then(c => (b.close(), c), () => b) : b; })]); } catch { return; }   // 글씨는 화면에 보이는 크기로 줄여 둔다
+    await wait(0); if (me !== round) { sheet.close(); full.close(); return; }
 
     const cv = (c, a, b) => { const e = document.createElement('canvas'); e.width = a; e.height = b; e.className = c; e.setAttribute('aria-hidden', 'true'); return e; };
     const sw = sheet.width, sh = sheet.height / N, body = cv('t', sw, sh), B = body.getContext('2d'), word = cv('g', full.width, full.height), X = word.getContext('2d'), air = cv('a', 160, 32), A = air.getContext('2d');
@@ -126,9 +126,9 @@
     // 화면에 절반 넘게 들어와 있을 때 한 번만 시작하고, 화면 밖으로 나가거나 창 크기가 바뀌면 멈춘 그림으로 돌아간다
     const io = new IntersectionObserver(([e]) => { seen = e.intersectionRatio >= .5; if (!e.isIntersecting) { if (mode !== 'rest') rest(); } else if (seen && !done) setTimeout(() => { if (seen && !done && mode === 'rest' && me === round) { done = true; go('play'); } }, 700); }, { threshold: [0, .5] });
     const size0 = () => { if (mode !== 'rest' && Math.abs(parseFloat(css.fontSize) - fs) > .5) rest(); }; addEventListener('resize', size0);
-    kill = () => { rest(); io.disconnect(); removeEventListener('resize', size0); for (const e of [word, air, shade, body, hit]) e.remove(); };
+    kill = () => { rest(); io.disconnect(); removeEventListener('resize', size0); for (const e of [word, air, shade, body, hit]) e.remove(); for (const e of [word, air, body]) e.width = 0; sheet.close(); full.close(); };   // 크기를 0으로 줄이고 닫아야 메모리가 바로 비워진다
     io.observe(word);
   };
-  const first = async () => { if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true })); await wait(300); mq.addEventListener('change', boot); await boot(); };
+  const first = async () => { if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true })); await wait(300); for (const q of [mq, calm]) q.addEventListener?.('change', boot); await boot(); };
   first();
 })();

@@ -34,8 +34,9 @@ L=lambda n: Image.open(F+n+'.png').convert('RGBA')
 if __name__!='__main__': only=['-']
 for c,ws in (('w',(1180,620)),('t',(780,420))):
     if go('body-'+c): [save(bleed(small(L('body-'+c),w)),'pen-'+c+x,q) for w,q,x in zip(ws,(62,60),('','-s'))]
-for n in ('shade-w-E','shade-w-T','shade-t-E','shade-t-T'):   # 그림자는 흐려서 작은 그림 하나로 충분하다
-    if go(n): a=np.asarray(fade(L(n),(.05,.10,.22,.08))).copy(); a[...,3]=(a[...,3]*.84+.5).astype('uint8'); a[...,:3]=0; save(Image.fromarray(a,'RGBA'),n,80,80)
+def cast(n,m): a=np.asarray(fade(L(n),m)).copy(); a[...,3]=(a[...,3]*.84+.5).astype('uint8'); a[...,:3]=0; save(Image.fromarray(a,'RGBA'),n,80,80)   # 그림자는 흐려서 작은 그림 하나로 충분하다
+for n in ('shade-w-E','shade-w-T','shade-t-E','shade-t-T'):
+    if go(n): cast(n,(.05,.10,.22,.08))
 for c,ws in (('w',(1072,720)),('t',(952,646))):   # play.js 는 작은 것 너비의 1.2배(864, 775)보다 크게 보일 때만 큰 것을 받는다
     if want('turn-'+c) and (only or any(os.path.exists(f'fr/{c}{i:02d}.png') for i in range(24))): [strips(c,w,'turn-'+c+x,q) for w,q,x in zip(ws,(50,48),('','-s'))]
 if go('crumbs'): save(bleed(fade(L('crumbs'),(.03,.03,.03,.03))),'crumbs',60)
@@ -52,7 +53,10 @@ if go('crowdw'): out(warm(L('crowdw')),'crowdw',(2700,1440))
 if go('crowdt'): out(warm(L('crowdt')),'crowdt',(1170,))
 if go('full'): out(L('full'),'full',(1140,620),62,82)
 if go('rule'): out(L('rule'),'rule',(2800,),0,80)
-if go('rubw'): out(fade(L('rubw'),(1e-6,1e-6,.05,1e-6)),'rubw',(2300,1160),44,62,'4:4:4')
-if go('rubt'): out(fade(L('rubt'),(1e-6,1e-6,.05,.04)),'rubt',(1400,740,1040),44,62,'4:4:4')
+for c,g,ws in (('w',(1600,807),(1049,560)),('t',(1008,533,749),(638,430))):   # 주제 구역: 칠한 자국, 연필, 그림자
+    n='rub-'+c
+    if go(n): out(L(n),n,g,44,62,'4:4:4')
+    if go(n+'-pen'): [save(bleed(small(L(n+'-pen'),w)),n+'-pen'+x,62) for w,x in zip(ws,('','-s'))]
+    if go(n+'-shade'): cast(n+'-shade',(.05,.06,.10,.08))
 if go('team'): done.append('team'); L('team').save(O+'team.webp',quality=80,method=6,alpha_quality=90)
 if __name__=='__main__' and only and not done: sys.exit('모르는 이름이거나 아직 굽지 않은 그림입니다: '+' '.join(only))
