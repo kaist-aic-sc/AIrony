@@ -9,7 +9,7 @@
 <!-- 없는 주소로 들어오면 GitHub Pages 가 보여 준다. 어느 폴더의 주소에서 열릴지 모르니 경로는 모두 / 로 시작한다 -->
 <!-- 시안을 mockups/ 로 옮기기 전의 주소는 새 자리로 보낸다 -->
 <script>{const p=location.pathname,to=p.startsWith("/draft/")?"/mockups"+p:p==="/pencil/airony.ics"?"/airony.ics":"";to&&location.replace(to+location.search+location.hash)}</script>
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="/home.css">
 <style>
 body{min-height:calc(100*var(--vh));display:flex;flex-direction:column}

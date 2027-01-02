@@ -22,7 +22,7 @@ const full = (b, n) => n === '40명' ? `${b} ${n}` : b;
 const jo = {
   cols: () => `<div class="j-cols">${m(C.facts, ([a, b, c, n]) => `<div><h3>${a}</h3><b>${full(b, n)}</b><p>${c}</p></div>`)}</div>`,
   nums: () => `<div class="j-nums">${m(C.facts, ([a, b, c, n]) => `<div><h3>${n === '40명' ? '모집 인원' : a}</h3><strong>${n.replace(/(\d)([가-힣]+)$/, '$1<i>$2</i>')}</strong><p>${b.endsWith(n) ? b.slice(0, -n.length).replace(/^(팀당|동작하는) $/, '').replace(/과 $/, ', ') : `<b>${b}</b><br>`}${c}</p></div>`)}</div>`, // 큰 글자(n)와 같은 말은 밑에서 되풀이하지 않는다
-  text: () => `<p class="j-text"><span><b>KAIST 재학생 40명</b>을 모집합니다. 전공과 학년은 상관없습니다.</span> <span>첫날 현장에서 <b>3~4명</b>씩 팀을 만들고, <b>동작하는 데모</b>를 <b>2박 3일</b> 동안 개발합니다.</span> <span><b>API 크레딧과 GPU</b>, 식사, 멘토링을 제공합니다.</span></p>`,
+  text: () => `<p class="j-text"><span><b>KAIST 학부생 40명</b>을 모집합니다. 전공과 학년은 상관없습니다.</span> <span>첫날 현장에서 <b>3~4명</b>씩 팀을 만들고, <b>동작하는 데모</b>를 <b>2박 3일</b> 동안 개발합니다.</span> <span><b>API 크레딧과 GPU</b>, 식사, 멘토링을 제공합니다.</span></p>`,
   check: () => `<ul class="j-check">${m(C.facts, ([a, b, c, n]) => `<li><div><small>${a}</small><b>${full(b, n)}</b><p>${c}</p></div></li>`)}</ul>`,
 };
 const ju = {
@@ -77,7 +77,7 @@ export function body(id) {
 const logo = 'A<i><s>I</s></i>rony';
 // 첫 화면 글. 모든 시안이 같은 내용을 같은 순서로 보여 준다: 이름, 한 줄 소개, 날짜와 대상, 신청 버튼.
 // named: 그림이 이름을 보여 주는 시안. 이름은 화면 읽기 프로그램과 WebGL 이 없는 화면에만 글자로 남긴다.
-export const hero = d => `${d.tip ? `<p class="tip">${d.tip}</p>` : ''}${d.box || ''}<div class="t"><h1${d.named ? ' class="hid"' : ''} aria-label="AIrony">${logo}</h1><p class="ln">AI가 만든 문제를<br>AI로 해결하는 해커톤</p><div class="go"><p><b>${C.date}</b><br>KAIST 재학생 대상</p><a class="cta" href="#${d.id}" data-to="${d.id}-apply">참가 신청</a></div></div>`;
+export const hero = d => `${d.tip ? `<p class="tip">${d.tip}</p>` : ''}${d.box || ''}<div class="t"><h1${d.named ? ' class="hid"' : ''} aria-label="AIrony">${logo}</h1><p class="ln">AI가 만든 문제를<br>AI로 해결하는 해커톤</p><div class="go"><p><b>${C.date}</b><br>KAIST 학부생 대상</p><a class="cta" href="#${d.id}" data-to="${d.id}-apply">참가 신청</a></div></div>`;
 // 메뉴. 넓은 화면에서는 첫 화면 위에 있고, 휴대폰에서는 첫 화면을 비우고 아래로 내릴 때 위에 붙는다.
 export const nav = d => `<nav class="top">${d.named ? `<b role="img" aria-label="AIrony">${logo}</b>` : ''}<span class="mn"><a href="#${d.id}" data-to="${d.id}-theme">주제</a><a href="#${d.id}" data-to="${d.id}-plan">일정</a><a href="#${d.id}" data-to="${d.id}-judge">심사</a><a href="#${d.id}" data-to="${d.id}-ask">질문</a></span><a class="ap" href="#${d.id}" data-to="${d.id}-apply">참가 신청</a></nav>`;
 export function wire(el) {

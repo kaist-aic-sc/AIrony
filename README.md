@@ -32,6 +32,8 @@ KAIST 2박 3일 AI 해커톤 AIrony의 홈페이지입니다. 빌드 없이 파�
 
 잘못 적은 값은 화면에 나오지 않습니다. 무엇이 틀렸는지는 브라우저의 개발자 도구 콘솔에 나옵니다.
 
+멘토가 더 정해지면 `index.html`에서 "어떤 멘토를 만날 수 있나요?"의 답에 `<li>` 한 줄을 더합니다.
+
 장소가 정해지면 캘린더에도 넣어 주세요. `airony.ics`의 `SUMMARY` 줄 아래에 `LOCATION:장소` 줄을 더하고, `index.html`의 Google 캘린더 주소 끝에 `&amp;location=장소`를 붙이면 됩니다.
 
 이 저장소는 공개되어 있습니다. 아직 알리면 안 되는 내용은 주석으로도 적지 마세요.
@@ -64,7 +66,7 @@ KAIST 2박 3일 AI 해커톤 AIrony의 홈페이지입니다. 빌드 없이 파�
 
 연필과 그림자는 Blender로 구웠고, 손글씨는 흑연 가루를 흉내 낸 프로그램으로 그렸습니다. 날짜의 숫자, "2월 2일 공개", 참가자 40명도 모두 `img/`에 있는 그림입니다. 날짜가 바뀌면 이 그림들도 다시 그려야 합니다. 숫자의 획, 칠하는 자리, 마흔 자루의 간격은 `draw.js`에도 적혀 있으니 함께 고칩니다. 다시 그리는 방법은 `autoresearch/art/pencil/render.sh` 앞부분에 있습니다.
 
-공유 미리보기 `og.png`는 `node autoresearch/art/pencil/og.mjs`로 다시 만듭니다. playwright가 필요합니다.
+공유 미리보기 `og.png`는 `node autoresearch/art/pencil/og.mjs`로 다시 만듭니다. playwright가 필요합니다. 그림이 달라지면 이 도구가 `index.html`, `pencil/index.html`, `mockups/index.html`에 적힌 `og.png?v=2`의 숫자를 하나 올립니다. 숫자가 그대로면 카카오톡이 전에 저장한 그림을 계속 보여 주니, 그림만 직접 바꿨을 때는 숫자도 손으로 올려 주세요. 탭 아이콘 `icon.svg?v=2`도 같습니다.
 
 ## 글을 고친 뒤
 

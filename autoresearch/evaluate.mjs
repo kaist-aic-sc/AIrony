@@ -70,7 +70,7 @@ const text = p => p.evaluate(() => { document.querySelectorAll('details').forEac
 function facts(raw, where) {
   const t = tight(raw), has = (label, re) => { if (!(typeof re === 'string' ? t.includes(tight(re)) : re.test(t))) fail('사실', `${where}: ${label} 없음`); };
   has('연도', /2027/); has('시작일', /2[.월]2[.일]/); has('종료일', /2[.월]4[.일]|[-~]4일/); has('요일', /\(화\)|화요일|화-목|화~목/); has('기간', /2박3일/);
-  has('대상', /KAIST재학생/); has('인원', /40명/); has('팀 인원', /3[~-]4명/); has('현장 팀 구성', /현장/); has('개인 신청', /개인/);
+  has('대상', /KAIST학부생/); has('인원', /40명/); has('팀 인원', /3[~-]4명/); has('현장 팀 구성', /현장/); has('개인 신청', /개인/);
   has('결과물', /데모/); has('API 크레딧', /API크레딧/); has('GPU', /GPU/); has('멘토링', /멘토링/); has('전공 무관', /전공/); has('기숙사', /기숙사/);
   for (const [d, , , rows] of C.days) for (const [tm, name, sub] of rows) { has(`일정 ${d} ${tm} ${name}`, new RegExp(`${tm}.{0,14}${tight(name)}|${tight(name)}.{0,14}${tm}`)); if (/\d/.test(sub)) has(`일정 ${d} ${sub}`, sub); }
   for (const [a, n] of C.judge) { const i = t.indexOf(tight(a) ), j = new RegExp(`(${tight(a)}.{0,60}${n}%?)|(${n}%?.{0,60}${tight(a)})`); if (i < 0 || !j.test(t)) fail('사실', `${where}: 심사 기준 ${a} ${n} 없음`); }
@@ -136,7 +136,7 @@ async function runLayout() {
     if (w < 900 && r.tap.length) fail('화면', `${at}: 누르는 영역이 44px보다 작음 ${r.tap.slice(0, 4).join(', ')}`); if (r.small.length) fail('화면', `${at}: 13px보다 작은 글자 ${r.small.slice(0, 4).join(', ')}`);
     if (errs.length) fail('오류', `${at}: ${errs.slice(0, 2).join(' / ')}`);
     // 첫 화면에서 스크롤 없이 확인되는 정보
-    if ((w === 390 && h === 844) || (w === 1440 && h === 900)) { const v = await p.evaluate(() => { const H = innerHeight, o = []; const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (tw.nextNode()) { const n = tw.currentNode; if (!n.data.trim() || n.parentElement.closest('script,style,noscript,[aria-hidden=true]')) continue; const r = document.createRange(); r.selectNodeContents(n); const b = r.getBoundingClientRect(); if (b.width && b.bottom <= H + 1 && b.top >= 0 && getComputedStyle(n.parentElement).visibility !== 'hidden') o.push(n.data.trim()); } return o.join(' '); }); const t = tight(v), miss = [['이름', /AIrony/i], ['해커톤', /해커톤/], ['날짜', /2[.월]2/], ['대상', /KAIST/], ['재학생', /재학생/], ['주제', /AI가만든문제|AI-madeProblems/]].filter(([, re]) => !re.test(t)).map(x => x[0]); metrics[`firstView_${w}`] = 6 - miss.length; if (miss.length) fail('첫 화면', `${at}: 스크롤 없이 보여야 할 정보가 없음 — ${miss.join(', ')}`); }
+    if ((w === 390 && h === 844) || (w === 1440 && h === 900)) { const v = await p.evaluate(() => { const H = innerHeight, o = []; const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (tw.nextNode()) { const n = tw.currentNode; if (!n.data.trim() || n.parentElement.closest('script,style,noscript,[aria-hidden=true]')) continue; const r = document.createRange(); r.selectNodeContents(n); const b = r.getBoundingClientRect(); if (b.width && b.bottom <= H + 1 && b.top >= 0 && getComputedStyle(n.parentElement).visibility !== 'hidden') o.push(n.data.trim()); } return o.join(' '); }); const t = tight(v), miss = [['이름', /AIrony/i], ['해커톤', /해커톤/], ['날짜', /2[.월]2/], ['대상', /KAIST/], ['학부생', /학부생/], ['주제', /AI가만든문제|AI-madeProblems/]].filter(([, re]) => !re.test(t)).map(x => x[0]); metrics[`firstView_${w}`] = 6 - miss.length; if (miss.length) fail('첫 화면', `${at}: 스크롤 없이 보여야 할 정보가 없음 — ${miss.join(', ')}`); }
     await ctx.close();
   });
   // 글자 크기 200%
